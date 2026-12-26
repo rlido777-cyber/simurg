@@ -68,14 +68,15 @@
       /* ---------- hero ---------- */
       .hero{position:relative;min-height:96svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--bg)}
       .hero-slides{position:absolute;inset:0}
-      .hslide{position:absolute;inset:0;opacity:0;animation:heroFade 48s ease-in-out infinite;will-change:opacity}
+      .hslide{position:absolute;inset:0;opacity:0;animation:heroFade 56s ease-in-out infinite;will-change:opacity}
       .hslide img{width:100%;height:100%;object-fit:cover;animation:heroKB 11s ease-in-out infinite alternate;will-change:transform}
       .hslide:nth-child(2){animation-delay:8s}.hslide:nth-child(2) img{animation-delay:-3s}
       .hslide:nth-child(3){animation-delay:16s}.hslide:nth-child(3) img{animation-delay:-6s}
       .hslide:nth-child(4){animation-delay:24s}.hslide:nth-child(4) img{animation-delay:-2s}
       .hslide:nth-child(5){animation-delay:32s}.hslide:nth-child(5) img{animation-delay:-7s}
       .hslide:nth-child(6){animation-delay:40s}.hslide:nth-child(6) img{animation-delay:-4s}
-      @keyframes heroFade{0%{opacity:0}3%{opacity:1}16.7%{opacity:1}20.5%{opacity:0}100%{opacity:0}}
+      .hslide:nth-child(7){animation-delay:48s}.hslide:nth-child(7) img{animation-delay:-5s}
+      @keyframes heroFade{0%{opacity:0}2.7%{opacity:1}14.3%{opacity:1}18%{opacity:0}100%{opacity:0}}
       @keyframes heroKB{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.12) translateY(-1.4%)}}
       .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(79deg,rgba(8,12,22,.94) 0%,rgba(8,12,22,.66) 46%,rgba(8,12,22,.1) 79%),linear-gradient(to top,var(--bg) 0%,rgba(9,13,23,0) 34%)}
       .hero-in{position:relative;z-index:2;width:100%;padding:130px 0 54px}
@@ -146,6 +147,21 @@
       .punkt p a:hover{border-bottom-color:var(--gold-2)}
       .mapa .strip-logos{margin-top:52px}
       @media (max-width:820px){ .punkty{grid-template-columns:1fr} }
+      /* prawdziwe zdjęcia przy punktach mapy */
+      .punkt .p-foto{flex:none;width:172px;margin:2px 0 0}
+      .punkt .p-foto img,.punkt .p-foto video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:13px;border:1px solid var(--line-strong);box-shadow:0 18px 34px -16px rgba(0,0,0,.65);background:#000}
+      .punkt .p-foto figcaption{font-family:var(--serif);font-style:italic;font-size:14.5px;color:var(--muted);margin-top:7px;line-height:1.35}
+      @media (max-width:560px){ .punkt{flex-wrap:wrap} .punkt .p-foto{width:calc(100% - 56px);margin:4px 0 0 56px} .punkt .p-foto img,.punkt .p-foto video{aspect-ratio:16/9} }
+
+      /* grupy: wieczory w ogrodzie */
+      .grupy-eve{margin-top:60px}
+      .eve-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;margin-top:26px}
+      .eve-grid figure{margin:0}
+      .eve-grid .eve-ph{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 56px -30px rgba(0,0,0,.7)}
+      .eve-grid img{width:100%;height:330px;object-fit:cover;filter:saturate(.97);transition:transform 1.6s var(--ease)}
+      .eve-grid figure:hover img{transform:scale(1.04)}
+      .eve-grid figcaption{font-family:var(--serif);font-style:italic;font-size:16.5px;color:var(--muted);margin-top:11px;line-height:1.4}
+      @media (max-width:820px){ .eve-grid{grid-template-columns:1fr} .eve-grid img{height:250px} }
 
       /* ---------- pokoje: siatka ---------- */
       .rooms-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
@@ -406,7 +422,7 @@
       }
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
-        .room-card,.room-card .ph img,.ig-grid img,.room-gallery img,.btn{transition:none}
+        .room-card,.room-card .ph img,.ig-grid img,.room-gallery img,.btn,.eve-grid img{transition:none}
         .room-card:hover{transform:none}
       }
 
@@ -445,6 +461,7 @@
     <section class="hero">
       <div class="hero-slides">
         <div class="hslide"><img src="assets/a51.webp" alt="Simurg z lotu ptaka — budynek, basen i boisko Orlik w jednym kadrze" data-i18n-alt="alt.heroA" fetchpriority="high" /></div>
+        <div class="hslide"><img src="assets/a58.webp" alt="Basen Simurga z leżakami i parasolami, a za nim budynek — jasny, całościowy kadr za dnia" data-i18n-alt="alt.heroG" /></div>
         <div class="hslide"><img src="assets/a52.webp" alt="Budynek i ogród Simurga z lotu ptaka — basen między drzewami" data-i18n-alt="alt.heroB" /></div>
         <div class="hslide"><img src="assets/a54.webp" alt="Basen Simurga z drona z bliska — leżaki i parasole wokół wody" data-i18n-alt="alt.heroD" loading="lazy" /></div>
         <div class="hslide"><img src="assets/a55.webp" alt="Boisko Orlik przy Simurgu z poziomu murawy" data-i18n-alt="alt.heroF" loading="lazy" /></div>
@@ -528,7 +545,7 @@
           </div>
         </div>
         <figure class="mapa-frame" style="margin:0">
-          <img src="assets/a58.jpg" alt="Mapa obiektu Simurg z lotu ptaka — punkty: 1 budynek główny i recepcja, 2 parking, 3 basen podgrzewany, 4 boisko Orlik, 5 altana z grillem, 6 białe altanki, 7 miejsce na ognisko, 8 boisko do siatkówki, 9 oczko wodne i plac zabaw" data-i18n-alt="alt.mapa" loading="lazy" />
+          <img src="assets/a59.jpg" alt="Mapa obiektu Simurg z lotu ptaka — punkty: 1 budynek główny i recepcja, 2 parking, 3 basen podgrzewany, 4 boisko Orlik, 5 altana z grillem, 6 białe altanki, 7 miejsce na ognisko, 8 boisko do siatkówki, 9 oczko wodne i plac zabaw" data-i18n-alt="alt.mapa" loading="lazy" />
         </figure>
 
         <h3 class="punkty-h" data-i18n="mapa.g1">Punkty na mapie</h3>
@@ -544,23 +561,45 @@
           <div class="punkt"><span class="pnum">3</span><div>
             <h3 data-i18n="mapa.3t">Basen odkryty, podgrzewany</h3>
             <p data-i18n="mapa.3p">10 × 5 m, głębokość 120 cm. Czynny od maja do września; wokół basenu leżaki i parasole.</p>
-          </div></div>
+          </div>
+          <figure class="p-foto">
+            <img src="assets/a60.webp" alt="Basen Simurga w dzień — widok od strony kwietnika: rabaty kwiatowe, leżaki i parasole" data-i18n-alt="alt.mapaBasen" loading="lazy" />
+            <figcaption data-i18n="mapa.capBasen">Basen od strony kwietnika</figcaption>
+          </figure></div>
           <div class="punkt"><span class="pnum">4</span><div>
             <h3 data-i18n="mapa.4t">Boisko Orlik</h3>
             <p data-i18n="mapa.4p">18 × 11 m, sztuczna trawa. Ogrodzone i oświetlone — gra możliwa także po zmroku.</p>
-          </div></div>
+          </div>
+          <figure class="p-foto">
+            <img src="assets/a61.webp" alt="Boisko Orlik przy Simurgu w dzień — ogrodzona sztuczna murawa i biała pergola obok" data-i18n-alt="alt.mapaOrlik" loading="lazy" />
+            <figcaption data-i18n="mapa.capOrlik">Boisko Orlik w dzień</figcaption>
+          </figure></div>
           <div class="punkt"><span class="pnum">5</span><div>
             <h3 data-i18n="mapa.5t">Altana z grillem</h3>
             <p data-i18n="mapa.5p">Zadaszona wiata ze stołami i ławami — miejsce wieczornych spotkań i kolacji grup.</p>
-          </div></div>
+          </div>
+          <figure class="p-foto">
+            <img src="assets/a62.webp" alt="Altana z grillem nocą — dach i wnętrze oświetlone girlandami świateł" data-i18n-alt="alt.mapaAltana" loading="lazy" />
+            <figcaption data-i18n="mapa.capAltana">Altana nocą, w girlandach świateł</figcaption>
+          </figure></div>
           <div class="punkt"><span class="pnum">6</span><div>
             <h3 data-i18n="mapa.6t">Białe altanki</h3>
             <p data-i18n="mapa.6p">Małe zadaszone altanki do wypoczynku na trawniku działki wschodniej.</p>
-          </div></div>
+          </div>
+          <figure class="p-foto">
+            <img src="assets/a63.webp" alt="Ogród Simurga o zmierzchu — podświetlane drzewo, lampy przy basenie i biała altanka w tle" data-i18n-alt="alt.mapaWschod" loading="lazy" />
+            <figcaption data-i18n="mapa.capWschod">Działka wschodnia o zmierzchu (punkty 6–9)</figcaption>
+          </figure></div>
           <div class="punkt"><span class="pnum">7</span><div>
             <h3 data-i18n="mapa.11t">Miejsce na ognisko</h3>
             <p data-i18n="mapa.11p">Wydzielone miejsce na ognisko obok boiska do siatkówki; ogniska dla grup po ustaleniu w recepcji.</p>
-          </div></div>
+          </div>
+          <figure class="p-foto">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/a64.jpg" aria-label="Film w pętli: ognisko w Simurgu nocą — płomienie i zawieszony ruszt nad paleniskiem" data-i18n-label="alt.mapaOgnisko">
+              <source src="assets/a65.webm" type="video/webm" />
+            </video>
+            <figcaption data-i18n="mapa.capOgnisko">Ognisko na działce wschodniej</figcaption>
+          </figure></div>
           <div class="punkt"><span class="pnum">8</span><div>
             <h3 data-i18n="mapa.12t">Boisko do siatkówki</h3>
             <p data-i18n="mapa.12p">Trawiaste boisko z siatką na żółtych słupkach, na działce wschodniej.</p>
@@ -717,6 +756,21 @@
             <button class="btn" type="submit" style="width:100%" data-i18n="form.send">Wyślij zapytanie grupowe</button>
             <p class="form-note" data-i18n="form.note">Formularz otworzy Twoją pocztę z gotową wiadomością na adres rezerwacja@simurg.pl. Potwierdzamy termin mailem zwrotnym; fakturę zaliczkową wystawiamy, gdy potwierdzisz gotowość do wpłaty.</p>
           </form>
+        </div>
+
+        <div class="grupy-eve">
+          <h3 class="g-sub" data-i18n="grp.eveT">Wieczory w ogrodzie</h3>
+          <p class="g-lead" style="max-width:62ch" data-i18n="grp.eveP">Gdy zapada zmrok, ogród zostaje z grupą: stoły na trawie, pochodnie przy alejkach, drzewa podświetlone na kolorowo i altana w girlandach świateł. Tak wyglądają u nas wieczorne spotkania, kolacje i ogniska.</p>
+          <div class="eve-grid">
+            <figure>
+              <div class="eve-ph"><img src="assets/a66.webp" alt="Ogród Simurga wieczorem — stoły i grill na trawie, pochodnie przy alejce, drzewa podświetlone na kolorowo" data-i18n-alt="alt.grpOgrod" loading="lazy" /></div>
+              <figcaption data-i18n="grp.eve1cap">Ogród wieczorem — stoły, pochodnie i kolorowe światła na drzewach</figcaption>
+            </figure>
+            <figure>
+              <div class="eve-ph"><img src="assets/a62.webp" alt="Altana z grillem nocą — dach i wnętrze oświetlone girlandami świateł" data-i18n-alt="alt.mapaAltana" loading="lazy" /></div>
+              <figcaption data-i18n="grp.eve2cap">Altana nocą — miejsce wieczornych spotkań grup</figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="grupy-more">
@@ -1109,7 +1163,15 @@
       'foot.seller':"Sprzedawca", 'foot.nip':"NIP 5792017058 · REGON 220337350 · wpis do CEIDG", 'foot.online':"Rezerwacja online", 'foot.payBy':"Płatności online obsługuje",
       'legal.regulamin':"Regulamin sprzedaży", 'legal.platnosci':"Płatności online", 'legal.prywatnosc':"Polityka prywatności",
       'alt.hero':"Dom Wypoczynkowy Simurg od strony ogrodu — budynek, alejki i basen",
-      'alt.heroE':"Basen Simurga po zmroku — woda podświetlana na kolorowo, leżaki i budynek w ciepłym świetle", 'alt.heroA':"Simurg z lotu ptaka — budynek, basen i boisko Orlik w jednym kadrze", 'alt.heroB':"Budynek i ogród Simurga z lotu ptaka — basen między drzewami", 'alt.heroC':"Simurg w jednym kadrze — budynek, basen i boisko", 'alt.heroD':"Basen Simurga z drona z bliska — leżaki i parasole wokół wody", 'alt.heroF':"Boisko Orlik przy Simurgu z poziomu murawy",
+      'alt.heroE':"Basen Simurga po zmroku — woda podświetlana na kolorowo, leżaki i budynek w ciepłym świetle", 'alt.heroA':"Simurg z lotu ptaka — budynek, basen i boisko Orlik w jednym kadrze", 'alt.heroB':"Budynek i ogród Simurga z lotu ptaka — basen między drzewami", 'alt.heroC':"Simurg w jednym kadrze — budynek, basen i boisko", 'alt.heroD':"Basen Simurga z drona z bliska — leżaki i parasole wokół wody", 'alt.heroF':"Boisko Orlik przy Simurgu z poziomu murawy", 'alt.heroG':"Basen Simurga z leżakami i parasolami, a za nim budynek — jasny, całościowy kadr za dnia",
+      'alt.mapaBasen':"Basen Simurga w dzień — widok od strony kwietnika: rabaty kwiatowe, leżaki i parasole", 'mapa.capBasen':"Basen od strony kwietnika",
+      'alt.mapaOrlik':"Boisko Orlik przy Simurgu w dzień — ogrodzona sztuczna murawa i biała pergola obok", 'mapa.capOrlik':"Boisko Orlik w dzień",
+      'alt.mapaAltana':"Altana z grillem nocą — dach i wnętrze oświetlone girlandami świateł", 'mapa.capAltana':"Altana nocą, w girlandach świateł",
+      'alt.mapaWschod':"Ogród Simurga o zmierzchu — podświetlane drzewo, lampy przy basenie i biała altanka w tle", 'mapa.capWschod':"Działka wschodnia o zmierzchu (punkty 6–9)",
+      'alt.mapaOgnisko':"Film w pętli: ognisko w Simurgu nocą — płomienie i zawieszony ruszt nad paleniskiem", 'mapa.capOgnisko':"Ognisko na działce wschodniej",
+      'grp.eveT':"Wieczory w ogrodzie", 'grp.eveP':"Gdy zapada zmrok, ogród zostaje z grupą: stoły na trawie, pochodnie przy alejkach, drzewa podświetlone na kolorowo i altana w girlandach świateł. Tak wyglądają u nas wieczorne spotkania, kolacje i ogniska.",
+      'grp.eve1cap':"Ogród wieczorem — stoły, pochodnie i kolorowe światła na drzewach", 'grp.eve2cap':"Altana nocą — miejsce wieczornych spotkań grup",
+      'alt.grpOgrod':"Ogród Simurga wieczorem — stoły i grill na trawie, pochodnie przy alejce, drzewa podświetlone na kolorowo",
       'alt.mapka':"Mapka dojścia z Simurga do ścieżki rowerowej EuroVelo 9 — ul. Wiślaną i leśną drogą, 103 m w linii prostej od bramy",
       'ev9.h':"Rowerem stąd wszędzie", 'ev9.p':"Ścieżka rowerowa EuroVelo 9 — Wiślana Trasa Rowerowa (R9) — biegnie 100 m od bramy Simurga: z bramy na ul. Wiślaną, dalej leśną drogą i jesteś na wale Wisły. Stąd cała okolica jest w zasięgu roweru:", 'ev9.d1':"rowerem na keję i prom do Świbna", 'ev9.d2':"rowerem na plażę — wejście 88", 'ev9.d3':"rowerem wałem Wisły do rezerwatu Mewia Łacha", 'ev9.s1':"Brama Simurga — ul. Wiślana 9B", 'ev9.s2':"Ul. Wiślana — w stronę lasu", 'ev9.s3':"Leśna droga do toru", 'ev9.s4':"Tor EuroVelo 9 / R9 — wzdłuż Wisły", roomWord:"POKÓJ", upTo:"do", personsWord:"os.", bathInRoom:"łazienka w pokoju", fromWord:"od", perNight:"/ doba", seeRoom:"Zobacz pokój",
       distLabel:"dystans w jedną stronę", timeLabel:"czas w jedną stronę", navigate:"Nawiguj", partnerLabel:"Partner trasy: ",
@@ -1216,7 +1278,15 @@
       'foot.seller':"Seller", 'foot.nip':"Tax ID (NIP) 5792017058 · REGON 220337350 · CEIDG entry", 'foot.online':"Online booking", 'foot.payBy':"Online payments are handled by",
       'legal.regulamin':"Terms of sale", 'legal.platnosci':"Online payments", 'legal.prywatnosc':"Privacy policy",
       'alt.hero':"The Simurg Guest House from the garden side — the building, the paths and the pool",
-      'alt.heroE':"The Simurg pool after dark — colour-lit water, loungers and the house in warm light", 'alt.heroA':"Simurg from above — the house, the pool and the Orlik pitch in one frame", 'alt.heroB':"The Simurg house and garden from above — the pool among the trees", 'alt.heroC':"Simurg in one frame — the house, the pool and the pitch", 'alt.heroD':"The Simurg pool from a drone, close up — loungers and parasols around the water", 'alt.heroF':"The Orlik pitch by Simurg at turf level",
+      'alt.heroE':"The Simurg pool after dark — colour-lit water, loungers and the house in warm light", 'alt.heroA':"Simurg from above — the house, the pool and the Orlik pitch in one frame", 'alt.heroB':"The Simurg house and garden from above — the pool among the trees", 'alt.heroC':"Simurg in one frame — the house, the pool and the pitch", 'alt.heroD':"The Simurg pool from a drone, close up — loungers and parasols around the water", 'alt.heroF':"The Orlik pitch by Simurg at turf level", 'alt.heroG':"The Simurg pool with loungers and parasols and the house behind it — a bright, wide daytime frame",
+      'alt.mapaBasen':"The Simurg pool by day — seen from the flower bed: planted borders, loungers and parasols", 'mapa.capBasen':"The pool from the flower-bed side",
+      'alt.mapaOrlik':"The Orlik pitch at Simurg by day — the fenced artificial turf and a white pergola beside it", 'mapa.capOrlik':"The Orlik pitch by day",
+      'alt.mapaAltana':"The grill gazebo at night — its roof and interior lit with strings of lights", 'mapa.capAltana':"The gazebo at night, strung with lights",
+      'alt.mapaWschod':"The Simurg garden at dusk — a floodlit tree, lamps by the pool and a white gazebo behind", 'mapa.capWschod':"The east plot at dusk (points 6–9)",
+      'alt.mapaOgnisko':"Looping video: the Simurg bonfire at night — flames and a hanging grill over the fire pit", 'mapa.capOgnisko':"The bonfire on the east plot",
+      'grp.eveT':"Evenings in the garden", 'grp.eveP':"When dusk falls, the garden stays with the group: tables on the lawn, torches along the paths, trees lit in colour and the gazebo strung with lights. This is what our evening gatherings, dinners and bonfires look like.",
+      'grp.eve1cap':"The garden in the evening — tables, torches and coloured lights in the trees", 'grp.eve2cap':"The gazebo at night — where groups gather in the evening",
+      'alt.grpOgrod':"The Simurg garden in the evening — tables and a grill on the lawn, torches by the path, trees lit in colour",
       'alt.mapka':"Map of the walk from Simurg to the EuroVelo 9 cycle path — via Wiślana Street and a forest track, 103 m as the crow flies from the gate",
       'ev9.h':"Everywhere by bike from here", 'ev9.p':"The EuroVelo 9 cycle path — the Vistula Cycle Route (R9) — runs 100 m from Simurg's gate: out onto Wiślana Street, then along a forest track, and you are on the Vistula embankment. From here, the whole area is within cycling reach:", 'ev9.d1':"by bike to the pier and the Świbno ferry", 'ev9.d2':"by bike to the beach — entrance 88", 'ev9.d3':"by bike along the Vistula embankment to the Mewia Łacha reserve", 'ev9.s1':"The Simurg gate — 9B Wiślana Street", 'ev9.s2':"Wiślana Street — towards the forest", 'ev9.s3':"Forest track to the route", 'ev9.s4':"The EuroVelo 9 / R9 route — along the Vistula", roomWord:"ROOM", upTo:"up to", personsWord:"pers.", bathInRoom:"bathroom in the room", fromWord:"from", perNight:"/ night", seeRoom:"See the room",
       distLabel:"one-way distance", timeLabel:"one-way time", navigate:"Navigate", partnerLabel:"Route partner: ",
@@ -1323,7 +1393,15 @@
       'foot.seller':"Verkäufer", 'foot.nip':"USt-IdNr. (NIP) 5792017058 · REGON 220337350 · Eintrag im CEIDG", 'foot.online':"Online-Buchung", 'foot.payBy':"Online-Zahlungen wickelt ab",
       'legal.regulamin':"Verkaufsbedingungen", 'legal.platnosci':"Online-Zahlung", 'legal.prywatnosc':"Datenschutzerklärung",
       'alt.hero':"Das Gästehaus Simurg von der Gartenseite — Gebäude, Wege und Pool",
-      'alt.heroE':"Der Simurg-Pool nach Einbruch der Dunkelheit — farbig beleuchtetes Wasser, Liegen und das Haus in warmem Licht", 'alt.heroA':"Simurg aus der Vogelperspektive — Haus, Pool und Orlik-Platz in einem Bild", 'alt.heroB':"Haus und Garten des Simurg von oben — der Pool zwischen den Bäumen", 'alt.heroC':"Simurg in einem Bild — Haus, Pool und Platz", 'alt.heroD':"Der Simurg-Pool aus der Drohne aus der Nähe — Liegen und Sonnenschirme rund ums Wasser", 'alt.heroF':"Der Orlik-Platz beim Simurg auf Rasenniveau",
+      'alt.heroE':"Der Simurg-Pool nach Einbruch der Dunkelheit — farbig beleuchtetes Wasser, Liegen und das Haus in warmem Licht", 'alt.heroA':"Simurg aus der Vogelperspektive — Haus, Pool und Orlik-Platz in einem Bild", 'alt.heroB':"Haus und Garten des Simurg von oben — der Pool zwischen den Bäumen", 'alt.heroC':"Simurg in einem Bild — Haus, Pool und Platz", 'alt.heroD':"Der Simurg-Pool aus der Drohne aus der Nähe — Liegen und Sonnenschirme rund ums Wasser", 'alt.heroF':"Der Orlik-Platz beim Simurg auf Rasenniveau", 'alt.heroG':"Der Simurg-Pool mit Liegen und Sonnenschirmen, dahinter das Haus — ein helles, weites Tagesbild",
+      'alt.mapaBasen':"Der Simurg-Pool bei Tag — Blick von der Blumenrabatte: bepflanzte Beete, Liegen und Sonnenschirme", 'mapa.capBasen':"Der Pool von der Blumenrabatte aus",
+      'alt.mapaOrlik':"Der Orlik-Platz beim Simurg bei Tag — der eingezäunte Kunstrasen und eine weiße Pergola daneben", 'mapa.capOrlik':"Der Orlik-Platz bei Tag",
+      'alt.mapaAltana':"Die Grilllaube bei Nacht — Dach und Innenraum mit Lichterketten beleuchtet", 'mapa.capAltana':"Die Laube bei Nacht, mit Lichterketten",
+      'alt.mapaWschod':"Der Simurg-Garten in der Dämmerung — ein angestrahlter Baum, Lampen am Pool und eine weiße Laube im Hintergrund", 'mapa.capWschod':"Das Ostgrundstück in der Dämmerung (Punkte 6–9)",
+      'alt.mapaOgnisko':"Video in Endlosschleife: das Lagerfeuer im Simurg bei Nacht — Flammen und ein hängender Rost über der Feuerstelle", 'mapa.capOgnisko':"Das Lagerfeuer auf dem Ostgrundstück",
+      'grp.eveT':"Abende im Garten", 'grp.eveP':"Wenn die Dämmerung fällt, bleibt der Garten bei der Gruppe: Tische auf dem Rasen, Fackeln an den Wegen, farbig beleuchtete Bäume und die Laube mit Lichterketten. So sehen bei uns abendliche Treffen, Abendessen und Lagerfeuer aus.",
+      'grp.eve1cap':"Der Garten am Abend — Tische, Fackeln und bunte Lichter in den Bäumen", 'grp.eve2cap':"Die Laube bei Nacht — Treffpunkt der Gruppen am Abend",
+      'alt.grpOgrod':"Der Simurg-Garten am Abend — Tische und Grill auf dem Rasen, Fackeln am Weg, farbig beleuchtete Bäume",
       'alt.mapka':"Karte des Weges vom Simurg zum Radweg EuroVelo 9 — über die Wiślana-Straße und einen Waldweg, 103 m Luftlinie vom Tor",
       'ev9.h':"Von hier überallhin mit dem Rad", 'ev9.p':"Der Radweg EuroVelo 9 — die Weichsel-Radroute (R9) — verläuft 100 m vom Tor des Simurg: hinaus auf die Wiślana-Straße, dann über einen Waldweg, und Sie sind auf dem Weichseldamm. Von hier ist die ganze Umgebung mit dem Rad erreichbar:", 'ev9.d1':"mit dem Rad zur Anlegestelle und Fähre nach Świbno", 'ev9.d2':"mit dem Rad zum Strand — Zugang 88", 'ev9.d3':"mit dem Rad über den Weichseldamm ins Naturschutzgebiet Mewia Łacha", 'ev9.s1':"Tor des Simurg — Wiślana-Straße 9B", 'ev9.s2':"Wiślana-Straße — Richtung Wald", 'ev9.s3':"Waldweg zur Route", 'ev9.s4':"Route EuroVelo 9 / R9 — entlang der Weichsel", roomWord:"ZIMMER", upTo:"bis", personsWord:"Pers.", bathInRoom:"Bad im Zimmer", fromWord:"ab", perNight:"/ Nacht", seeRoom:"Zimmer ansehen",
       distLabel:"Strecke (einfache Richtung)", timeLabel:"Zeit (einfache Richtung)", navigate:"Route planen", partnerLabel:"Routenpartner: ",
@@ -1364,6 +1442,10 @@
       document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
         var k = el.getAttribute('data-i18n-alt');
         if (d[k] != null) el.setAttribute('alt', d[k]);
+      });
+      document.querySelectorAll('[data-i18n-label]').forEach(function (el) {
+        var k = el.getAttribute('data-i18n-label');
+        if (d[k] != null) el.setAttribute('aria-label', d[k]);
       });
       document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
         var k = el.getAttribute('data-i18n-ph');
