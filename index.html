@@ -106,14 +106,6 @@
       .hero-logo{width:clamp(200px,23vw,280px);height:auto;margin-bottom:32px;filter:drop-shadow(0 16px 38px rgba(0,0,0,.65))}
       @media (max-width:640px){ .hero-logo{width:min(80vw,300px);max-width:100%;margin:0 auto 30px} .hero-in{padding-bottom:42px} }
 
-      /* miniaturka mapki EuroVelo 9 w hero — szkło */
-      .hero-map{position:absolute;right:28px;bottom:54px;display:flex;align-items:center;gap:13px;background:rgba(13,20,36,.55);border:1px solid var(--glass-brd);border-radius:16px;padding:9px 18px 9px 9px;backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);box-shadow:0 24px 48px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.09);text-decoration:none;color:var(--text);transition:border-color .4s var(--ease)}
-      .hero-map:hover{border-color:rgba(201,162,75,.55)}
-      .hero-map img{width:78px;height:78px;object-fit:cover;border-radius:10px;flex:none}
-      .hero-map .hm-t{display:block;font-family:var(--serif);font-size:21px;font-weight:600;color:var(--gold-2);line-height:1.1}
-      .hero-map .hm-s{display:block;font-size:13px;color:#C6CFDF;margin-top:3px}
-      @media (max-width:1250px){ .hero-map{position:static;margin-top:22px;width:fit-content;max-width:100%} }
-
       /* ---------- sekcje ---------- */
       section.blk{padding:112px 0}
       section.blk.tight{padding:72px 0}
@@ -212,7 +204,7 @@
       .modes button{background:transparent;border:none;color:var(--muted);font-family:var(--sans);font-weight:700;font-size:14px;padding:8px 17px;border-radius:999px;cursor:pointer;min-height:38px;transition:background .3s var(--ease),color .3s var(--ease)}
       .modes button.on{background:linear-gradient(180deg,#DCB961,#C39C40);color:#181106}
       .modes button:disabled{opacity:.32;cursor:default}
-      .r-stats{display:flex;gap:30px;margin-bottom:18px}
+      .r-stats{display:flex;flex-wrap:wrap;gap:22px 30px;margin-bottom:18px}
       .r-stats .st strong{font-size:25px;font-weight:800;color:var(--text);display:block;line-height:1.15}
       .r-stats .st span{font-size:13px;color:var(--muted)}
       .r-stops{list-style:none;margin:0 0 20px;padding:0}
@@ -461,8 +453,8 @@
       </div>
       <div class="wrap hero-in">
         <img class="hero-logo" src="assets/a02.png" alt="Dom Wypoczynkowy Simurg — złote logo 3D" />
-        <h1 data-i18n-html="hero.h1">Dom Wypoczynkowy Simurg,<br />sto metrów do <em>ścieżki rowerowej</em></h1>
-        <p class="lead" data-i18n="hero.lead">15 pokoi w Mikoszewie, przy Wiślanej Trasie Rowerowej EuroVelo 9. Podgrzewany basen, duży ogród i cisza lasu — a do plaży w Mikoszewie jeden leśny spacer.</p>
+        <h1 data-i18n-html="hero.h1">Dom Wypoczynkowy Simurg</h1>
+        <p class="lead" data-i18n="hero.lead">Mikoszewo, nad Wisłą i przy lesie — z basenem, boiskiem i własną kuchnią</p>
         <div class="hero-cta">
           <a class="btn ghost" href="#pokoje" data-i18n="hero.rooms">Zobacz pokoje</a>
           <span class="hero-note" data-i18n-html="hero.note">Rezerwując bezpośrednio, płacisz <strong>10% mniej</strong> niż na Booking.com</span>
@@ -495,10 +487,6 @@
           <div class="badge"><span class="score num">9,1/10</span><span class="blab"><strong>Booking.com</strong><span data-i18n="hero.badgeBooking">145 opinii · personel 9,6</span></span></div>
           <div class="badge"><span class="score num">1 IV</span><span class="blab"><strong data-i18n="hero.badgeSeasonT">Sezon 2027</strong><span data-i18n="hero.badgeSeason">sprzedaż otwarta od 1 kwietnia</span></span></div>
         </div>
-        <a class="hero-map" href="#okolica">
-          <img src="assets/a56.jpg" alt="Mapka dojścia z Simurga do ścieżki rowerowej EuroVelo 9 — ul. Wiślaną i leśną drogą, 103 m w linii prostej od bramy" data-i18n-alt="alt.mapka" />
-          <span><span class="hm-t">EuroVelo 9</span><span class="hm-s" data-i18n="hero.mapCap">100 m od bramy</span></span>
-        </a>
       </div>
     </section>
 
@@ -662,11 +650,12 @@
         <article class="route ev9">
           <div class="r-map contain"><img src="assets/a56.jpg" alt="Mapka dojścia z Simurga do ścieżki rowerowej EuroVelo 9 — ul. Wiślaną i leśną drogą, 103 m w linii prostej od bramy" data-i18n-alt="alt.mapka" loading="lazy" /></div>
           <div class="r-body">
-            <h3 data-i18n="ev9.h">Ścieżka EuroVelo 9 — sto metrów od bramy</h3>
-            <p class="r-desc" data-i18n="ev9.p">Z bramy Simurga ul. Wiślaną i leśną drogą prosto na tor Wiślanej Trasy Rowerowej EuroVelo 9 (R9). W linii prostej od bramy do toru jest 103 m — na trasie jesteś, zanim zdążysz się rozpędzić.</p>
+            <h3 data-i18n="ev9.h">Rowerem stąd wszędzie</h3>
+            <p class="r-desc" data-i18n="ev9.p">Ścieżka rowerowa EuroVelo 9 — Wiślana Trasa Rowerowa (R9) — biegnie 100 m od bramy Simurga: z bramy na ul. Wiślaną, dalej leśną drogą i jesteś na wale Wisły. Stąd cała okolica jest w zasięgu roweru:</p>
             <div class="r-stats">
-              <div class="st"><strong class="num">103 m</strong><span data-i18n="ev9.d1">w linii prostej od bramy</span></div>
-              <div class="st"><strong>EuroVelo 9</strong><span data-i18n="ev9.d2">Wiślana Trasa Rowerowa (R9)</span></div>
+              <div class="st"><strong class="num">4 min</strong><span data-i18n="ev9.d1">rowerem na keję i prom do Świbna</span></div>
+              <div class="st"><strong class="num">9 min</strong><span data-i18n="ev9.d2">rowerem na plażę — wejście 88</span></div>
+              <div class="st"><strong class="num">15 min</strong><span data-i18n="ev9.d3">rowerem wałem Wisły do rezerwatu Mewia Łacha</span></div>
             </div>
             <ul class="r-stops">
               <li data-i18n="ev9.s1">Brama Simurga — ul. Wiślana 9B</li>
@@ -1039,8 +1028,8 @@
     var I18N = {
     pl: {
       'nav.map':"Mapa obiektu", 'nav.rooms':"Pokoje", 'nav.groups':"Grupy", 'nav.area':"Odkryj okolicę", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ekosystem M&K", 'nav.contact':"Kontakt", 'nav.book':"Rezerwuję",
-      'hero.h1':"Dom Wypoczynkowy Simurg,<br />sto metrów do <em>ścieżki rowerowej</em>",
-      'hero.lead':"15 pokoi w Mikoszewie, przy Wiślanej Trasie Rowerowej EuroVelo 9. Podgrzewany basen, duży ogród i cisza lasu — a do plaży w Mikoszewie jeden leśny spacer.",
+      'hero.h1':"Dom Wypoczynkowy Simurg",
+      'hero.lead':"Mikoszewo, nad Wisłą i przy lesie — z basenem, boiskiem i własną kuchnią",
       'hero.cta':"Sprawdź cenę i rezerwuj", 'hero.rooms':"Zobacz pokoje",
       'hero.note':"Rezerwując bezpośrednio, płacisz <strong>10% mniej</strong> niż na Booking.com",
       'hero.engine':"Rezerwacja online rusza wraz z aktywacją płatności online. Do tego czasu termin najszybciej potwierdzisz telefonicznie: <strong>501 338 585</strong>.",
@@ -1121,8 +1110,8 @@
       'legal.regulamin':"Regulamin sprzedaży", 'legal.platnosci':"Płatności online", 'legal.prywatnosc':"Polityka prywatności",
       'alt.hero':"Dom Wypoczynkowy Simurg od strony ogrodu — budynek, alejki i basen",
       'alt.heroE':"Basen Simurga po zmroku — woda podświetlana na kolorowo, leżaki i budynek w ciepłym świetle", 'alt.heroA':"Simurg z lotu ptaka — budynek, basen i boisko Orlik w jednym kadrze", 'alt.heroB':"Budynek i ogród Simurga z lotu ptaka — basen między drzewami", 'alt.heroC':"Simurg w jednym kadrze — budynek, basen i boisko", 'alt.heroD':"Basen Simurga z drona z bliska — leżaki i parasole wokół wody", 'alt.heroF':"Boisko Orlik przy Simurgu z poziomu murawy",
-      'alt.mapka':"Mapka dojścia z Simurga do ścieżki rowerowej EuroVelo 9 — ul. Wiślaną i leśną drogą, 103 m w linii prostej od bramy", 'hero.mapCap':"100 m od bramy",
-      'ev9.h':"Ścieżka EuroVelo 9 — sto metrów od bramy", 'ev9.p':"Z bramy Simurga ul. Wiślaną i leśną drogą prosto na tor Wiślanej Trasy Rowerowej EuroVelo 9 (R9). W linii prostej od bramy do toru jest 103 m — na trasie jesteś, zanim zdążysz się rozpędzić.", 'ev9.d1':"w linii prostej od bramy", 'ev9.d2':"Wiślana Trasa Rowerowa (R9)", 'ev9.s1':"Brama Simurga — ul. Wiślana 9B", 'ev9.s2':"Ul. Wiślana — w stronę lasu", 'ev9.s3':"Leśna droga do toru", 'ev9.s4':"Tor EuroVelo 9 / R9 — wzdłuż Wisły", roomWord:"POKÓJ", upTo:"do", personsWord:"os.", bathInRoom:"łazienka w pokoju", fromWord:"od", perNight:"/ doba", seeRoom:"Zobacz pokój",
+      'alt.mapka':"Mapka dojścia z Simurga do ścieżki rowerowej EuroVelo 9 — ul. Wiślaną i leśną drogą, 103 m w linii prostej od bramy",
+      'ev9.h':"Rowerem stąd wszędzie", 'ev9.p':"Ścieżka rowerowa EuroVelo 9 — Wiślana Trasa Rowerowa (R9) — biegnie 100 m od bramy Simurga: z bramy na ul. Wiślaną, dalej leśną drogą i jesteś na wale Wisły. Stąd cała okolica jest w zasięgu roweru:", 'ev9.d1':"rowerem na keję i prom do Świbna", 'ev9.d2':"rowerem na plażę — wejście 88", 'ev9.d3':"rowerem wałem Wisły do rezerwatu Mewia Łacha", 'ev9.s1':"Brama Simurga — ul. Wiślana 9B", 'ev9.s2':"Ul. Wiślana — w stronę lasu", 'ev9.s3':"Leśna droga do toru", 'ev9.s4':"Tor EuroVelo 9 / R9 — wzdłuż Wisły", roomWord:"POKÓJ", upTo:"do", personsWord:"os.", bathInRoom:"łazienka w pokoju", fromWord:"od", perNight:"/ doba", seeRoom:"Zobacz pokój",
       distLabel:"dystans w jedną stronę", timeLabel:"czas w jedną stronę", navigate:"Nawiguj", partnerLabel:"Partner trasy: ",
       modeWalk:"Pieszo", modeBike:"Rower", modeCar:"Auto",
       backRooms:"← Wszystkie pokoje", roomTitleWord:"Pokój", privateBath:"prywatna łazienka", upToPersons:"do",
@@ -1146,8 +1135,8 @@
     },
     en: {
       'nav.map':"Site map", 'nav.rooms':"Rooms", 'nav.groups':"Groups", 'nav.area':"Explore the area", 'nav.cinema':"Simurg Cinema", 'nav.eco':"The M&K Ecosystem", 'nav.contact':"Contact", 'nav.book':"Book now",
-      'hero.h1':"Dom Wypoczynkowy Simurg,<br />a hundred metres to the <em>cycle path</em>",
-      'hero.lead':"15 rooms in Mikoszewo, on the Vistula Cycle Route EuroVelo 9. A heated pool, a large garden and the quiet of the forest — and the beach at Mikoszewo is one walk through the woods away.",
+      'hero.h1':"Dom Wypoczynkowy Simurg",
+      'hero.lead':"Mikoszewo, by the Vistula and the forest — with a pool, a sports pitch and our own kitchen",
       'hero.cta':"Check the price and book", 'hero.rooms':"See the rooms",
       'hero.note':"Book direct and pay <strong>10% less</strong> than on Booking.com",
       'hero.engine':"Online booking goes live once online payments are activated. Until then, the fastest way to confirm your dates is by phone: <strong>+48 501 338 585</strong>.",
@@ -1228,8 +1217,8 @@
       'legal.regulamin':"Terms of sale", 'legal.platnosci':"Online payments", 'legal.prywatnosc':"Privacy policy",
       'alt.hero':"The Simurg Guest House from the garden side — the building, the paths and the pool",
       'alt.heroE':"The Simurg pool after dark — colour-lit water, loungers and the house in warm light", 'alt.heroA':"Simurg from above — the house, the pool and the Orlik pitch in one frame", 'alt.heroB':"The Simurg house and garden from above — the pool among the trees", 'alt.heroC':"Simurg in one frame — the house, the pool and the pitch", 'alt.heroD':"The Simurg pool from a drone, close up — loungers and parasols around the water", 'alt.heroF':"The Orlik pitch by Simurg at turf level",
-      'alt.mapka':"Map of the walk from Simurg to the EuroVelo 9 cycle path — via Wiślana Street and a forest track, 103 m as the crow flies from the gate", 'hero.mapCap':"100 m from the gate",
-      'ev9.h':"The EuroVelo 9 cycle path — a hundred metres from the gate", 'ev9.p':"From the Simurg gate, along Wiślana Street and a forest track, straight onto the Vistula Cycle Route EuroVelo 9 (R9). It is 103 m from the gate to the route as the crow flies — you are on it before you pick up speed.", 'ev9.d1':"as the crow flies from the gate", 'ev9.d2':"Vistula Cycle Route (R9)", 'ev9.s1':"The Simurg gate — 9B Wiślana Street", 'ev9.s2':"Wiślana Street — towards the forest", 'ev9.s3':"Forest track to the route", 'ev9.s4':"The EuroVelo 9 / R9 route — along the Vistula", roomWord:"ROOM", upTo:"up to", personsWord:"pers.", bathInRoom:"bathroom in the room", fromWord:"from", perNight:"/ night", seeRoom:"See the room",
+      'alt.mapka':"Map of the walk from Simurg to the EuroVelo 9 cycle path — via Wiślana Street and a forest track, 103 m as the crow flies from the gate",
+      'ev9.h':"Everywhere by bike from here", 'ev9.p':"The EuroVelo 9 cycle path — the Vistula Cycle Route (R9) — runs 100 m from Simurg's gate: out onto Wiślana Street, then along a forest track, and you are on the Vistula embankment. From here, the whole area is within cycling reach:", 'ev9.d1':"by bike to the pier and the Świbno ferry", 'ev9.d2':"by bike to the beach — entrance 88", 'ev9.d3':"by bike along the Vistula embankment to the Mewia Łacha reserve", 'ev9.s1':"The Simurg gate — 9B Wiślana Street", 'ev9.s2':"Wiślana Street — towards the forest", 'ev9.s3':"Forest track to the route", 'ev9.s4':"The EuroVelo 9 / R9 route — along the Vistula", roomWord:"ROOM", upTo:"up to", personsWord:"pers.", bathInRoom:"bathroom in the room", fromWord:"from", perNight:"/ night", seeRoom:"See the room",
       distLabel:"one-way distance", timeLabel:"one-way time", navigate:"Navigate", partnerLabel:"Route partner: ",
       modeWalk:"On foot", modeBike:"Bike", modeCar:"Car",
       backRooms:"← All rooms", roomTitleWord:"Room", privateBath:"private bathroom", upToPersons:"up to",
@@ -1253,8 +1242,8 @@
     },
     de: {
       'nav.map':"Geländeplan", 'nav.rooms':"Zimmer", 'nav.groups':"Gruppen", 'nav.area':"Umgebung entdecken", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ökosystem M&K", 'nav.contact':"Kontakt", 'nav.book':"Buchen",
-      'hero.h1':"Dom Wypoczynkowy Simurg,<br />hundert Meter bis zum <em>Radweg</em>",
-      'hero.lead':"15 Zimmer in Mikoszewo, an der Weichsel-Radroute EuroVelo 9. Beheizter Pool, großer Garten und die Ruhe des Waldes — und zum Strand in Mikoszewo ist es ein Waldspaziergang.",
+      'hero.h1':"Dom Wypoczynkowy Simurg",
+      'hero.lead':"Mikoszewo, an der Weichsel und am Wald — mit Pool, Sportplatz und eigener Küche",
       'hero.cta':"Preis prüfen und buchen", 'hero.rooms':"Zimmer ansehen",
       'hero.note':"Bei Direktbuchung zahlen Sie <strong>10 % weniger</strong> als auf Booking.com",
       'hero.engine':"Die Online-Buchung startet mit der Aktivierung der Online-Zahlung. Bis dahin bestätigen Sie Ihren Termin am schnellsten telefonisch: <strong>+48 501 338 585</strong>.",
@@ -1335,8 +1324,8 @@
       'legal.regulamin':"Verkaufsbedingungen", 'legal.platnosci':"Online-Zahlung", 'legal.prywatnosc':"Datenschutzerklärung",
       'alt.hero':"Das Gästehaus Simurg von der Gartenseite — Gebäude, Wege und Pool",
       'alt.heroE':"Der Simurg-Pool nach Einbruch der Dunkelheit — farbig beleuchtetes Wasser, Liegen und das Haus in warmem Licht", 'alt.heroA':"Simurg aus der Vogelperspektive — Haus, Pool und Orlik-Platz in einem Bild", 'alt.heroB':"Haus und Garten des Simurg von oben — der Pool zwischen den Bäumen", 'alt.heroC':"Simurg in einem Bild — Haus, Pool und Platz", 'alt.heroD':"Der Simurg-Pool aus der Drohne aus der Nähe — Liegen und Sonnenschirme rund ums Wasser", 'alt.heroF':"Der Orlik-Platz beim Simurg auf Rasenniveau",
-      'alt.mapka':"Karte des Weges vom Simurg zum Radweg EuroVelo 9 — über die Wiślana-Straße und einen Waldweg, 103 m Luftlinie vom Tor", 'hero.mapCap':"100 m vom Tor",
-      'ev9.h':"Der Radweg EuroVelo 9 — hundert Meter vom Tor", 'ev9.p':"Vom Tor des Simurg über die Wiślana-Straße und einen Waldweg direkt auf die Weichsel-Radroute EuroVelo 9 (R9). Luftlinie sind es 103 m vom Tor zur Route — Sie sind darauf, bevor Sie richtig in Fahrt kommen.", 'ev9.d1':"Luftlinie vom Tor", 'ev9.d2':"Weichsel-Radroute (R9)", 'ev9.s1':"Tor des Simurg — Wiślana-Straße 9B", 'ev9.s2':"Wiślana-Straße — Richtung Wald", 'ev9.s3':"Waldweg zur Route", 'ev9.s4':"Route EuroVelo 9 / R9 — entlang der Weichsel", roomWord:"ZIMMER", upTo:"bis", personsWord:"Pers.", bathInRoom:"Bad im Zimmer", fromWord:"ab", perNight:"/ Nacht", seeRoom:"Zimmer ansehen",
+      'alt.mapka':"Karte des Weges vom Simurg zum Radweg EuroVelo 9 — über die Wiślana-Straße und einen Waldweg, 103 m Luftlinie vom Tor",
+      'ev9.h':"Von hier überallhin mit dem Rad", 'ev9.p':"Der Radweg EuroVelo 9 — die Weichsel-Radroute (R9) — verläuft 100 m vom Tor des Simurg: hinaus auf die Wiślana-Straße, dann über einen Waldweg, und Sie sind auf dem Weichseldamm. Von hier ist die ganze Umgebung mit dem Rad erreichbar:", 'ev9.d1':"mit dem Rad zur Anlegestelle und Fähre nach Świbno", 'ev9.d2':"mit dem Rad zum Strand — Zugang 88", 'ev9.d3':"mit dem Rad über den Weichseldamm ins Naturschutzgebiet Mewia Łacha", 'ev9.s1':"Tor des Simurg — Wiślana-Straße 9B", 'ev9.s2':"Wiślana-Straße — Richtung Wald", 'ev9.s3':"Waldweg zur Route", 'ev9.s4':"Route EuroVelo 9 / R9 — entlang der Weichsel", roomWord:"ZIMMER", upTo:"bis", personsWord:"Pers.", bathInRoom:"Bad im Zimmer", fromWord:"ab", perNight:"/ Nacht", seeRoom:"Zimmer ansehen",
       distLabel:"Strecke (einfache Richtung)", timeLabel:"Zeit (einfache Richtung)", navigate:"Route planen", partnerLabel:"Routenpartner: ",
       modeWalk:"Zu Fuß", modeBike:"Rad", modeCar:"Auto",
       backRooms:"← Alle Zimmer", roomTitleWord:"Zimmer", privateBath:"eigenes Bad", upToPersons:"bis",
