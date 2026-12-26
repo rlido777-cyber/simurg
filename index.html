@@ -148,7 +148,7 @@
       .atut{padding:32px 28px;border-left:1px solid var(--line)}
       .atut:first-child{border-left:none;padding-left:0}
       .atut .a-ico{color:var(--gold);margin-bottom:14px}
-      .atut h3{font-size:20px;font-family:var(--sans);font-weight:800;letter-spacing:.005em}
+      .atut h3{font-size:20px;font-family:var(--sans);font-weight:800;letter-spacing:.005em;color:#fff}
       .atut p{margin:7px 0 0;color:var(--muted);font-size:14.5px}
       @media (max-width:900px){ .atuty-in{grid-template-columns:1fr 1fr} .atut{padding:24px 18px} .atut:nth-child(odd){border-left:none;padding-left:0} }
       @media (max-width:520px){ .atuty-in{grid-template-columns:1fr} .atut{border-left:none;padding-left:0;border-top:1px solid var(--line)} .atut:first-child{border-top:none} }
@@ -199,7 +199,7 @@
       .room-card:hover .ph img{transform:scale(1.055);filter:saturate(1.02) contrast(1.03)}
       .room-card .ph .rnum{position:absolute;left:14px;bottom:12px;background:rgba(9,13,23,.55);border:1px solid var(--glass-brd);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--gold-2);font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:999px;letter-spacing:.08em}
       .room-card .rc-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
-      .room-card h3{font-size:27px;font-weight:600}
+      .room-card h3{font-size:27px;font-weight:600;line-height:1.22}
       .room-card .rc-meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:14px}
       .room-card .rc-foot{margin-top:auto;padding-top:15px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}
       .room-card .price{font-size:15px;color:var(--muted)}
@@ -256,7 +256,7 @@
       .r-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
       .partner{font-size:14px;color:var(--muted)}
       .partner a{font-weight:700}
-      @media (max-width:860px){ .route{grid-template-columns:1fr} .route .r-map{min-height:230px;position:relative;height:230px} .route .r-body{padding:24px 22px} }
+      @media (max-width:860px){ .route{grid-template-columns:1fr} .route .r-map{min-height:230px;position:relative;height:230px;background:#18251a} .route .r-map img{object-fit:contain} .route .r-body{padding:24px 22px} }
 
       /* ---------- grupy ---------- */
       .grupy-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
@@ -2288,12 +2288,25 @@
   var bar = document.getElementById('kinoBar');
   var kinoActive = false, kinoDead = false, kinoPrimed = false;
 
+  /* iOS Safari nie potrafi oprzeć scruba na naszym trailerze (WebM/VP9):
+     zdarzenie loadedmetadata nigdy nie przychodzi, więc scrub nie uzbrajał
+     się wcale, a awaryjny .no-scrub po 8 s chował pasek postępu i zostawiał
+     martwy poster w scenie 320svh. Na iOS wymuszamy więc .no-scrub od razu
+     (zwykły autoplay loop), a na pozostałych platformach uzbrajamy scrub
+     tylko, gdy przeglądarka deklaruje odtwarzanie WebM. */
+  var ua = navigator.userAgent || '';
+  var isIOS = /iP(hone|ad|od)/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var canWebm = !!(video && video.canPlayType &&
+    (video.canPlayType('video/webm; codecs="vp9"') || video.canPlayType('video/webm')));
+
   function kinoFallback() {
     if (kinoDead) return;
     kinoDead = true; kinoActive = false;
     if (stage) stage.classList.add('no-scrub');
     if (video) {
       video.loop = true;
+      if (!video.hasAttribute('autoplay')) video.setAttribute('autoplay', '');
       var pr = video.play();
       if (pr && pr.catch) pr.catch(function () {});
     }
@@ -2307,21 +2320,34 @@
     kinoActive = true;
   }
   if (!reduceMotion && stage && video) {
-    video.preload = 'auto';
-    var src = video.querySelector('source');
-    video.addEventListener('error', kinoFallback);
-    if (src) src.addEventListener('error', kinoFallback);
-    if (video.readyState >= 1) kinoSetup();
-    else video.addEventListener('loadedmetadata', kinoSetup);
-    setTimeout(function () { if (!kinoActive && video.readyState < 1) kinoFallback(); }, 8000);
-    var prime = function () {
-      if (kinoPrimed || !kinoActive) return;
-      kinoPrimed = true;
-      var pr = video.play();
-      if (pr && pr.then) pr.then(function () { if (kinoActive) video.pause(); }).catch(function () {});
-    };
-    window.addEventListener('touchstart', prime, { passive: true });
-    window.addEventListener('pointerdown', prime);
+    if (isIOS || !canWebm) {
+      kinoFallback();
+    } else {
+      video.preload = 'auto';
+      var src = video.querySelector('source');
+      video.addEventListener('error', kinoFallback);
+      if (src) src.addEventListener('error', kinoFallback);
+      if (video.readyState >= 1) kinoSetup();
+      else {
+        video.addEventListener('loadedmetadata', kinoSetup);
+        video.addEventListener('canplay', kinoSetup);
+      }
+      setTimeout(function () {
+        if (kinoActive || kinoDead) return;
+        if (video.duration && isFinite(video.duration)) kinoSetup();
+        else kinoFallback();
+      }, 6000);
+      var prime = function () {
+        if (kinoPrimed || !kinoActive) return;
+        kinoPrimed = true;
+        var pr = video.play();
+        if (pr && pr.then) pr.then(function () { if (kinoActive) video.pause(); }).catch(function () {});
+      };
+      window.addEventListener('touchstart', prime, { passive: true });
+      window.addEventListener('pointerdown', prime);
+      window.addEventListener('wheel', prime, { passive: true });
+      window.addEventListener('scroll', prime, { passive: true });
+    }
   }
   function kinoTick() {
     if (!kinoActive || !stage || !video) return;
@@ -2431,17 +2457,29 @@
 
   function cardProgress(rect) {
     var vh = window.innerHeight || 800;
-    return clamp01((vh * 0.95 - rect.top) / (vh * 0.6));
+    /* Długie okno rysowania: linia zaczyna się, gdy karta wchodzi w dolną
+       krawędź ekranu, a kończy dopiero, gdy dół karty minie ~40% wysokości
+       ekranu — ruch jest rozciągnięty na niemal cały przejazd karty przez
+       widok (wcześniej: okno 0,6 vh + easeOut, więc linia była „już pełna",
+       zanim karta zdążyła się pokazać). */
+    return clamp01((vh - rect.top) / (rect.height + vh * 0.6));
   }
   function tick() {
     if (!document.hidden) {
       kinoTick();
+      var vh = window.innerHeight || 800;
       for (var i = 0; i < cards.length; i++) {
         var c = cards[i];
         if (!c.el.isConnected) continue;
         var rect = c.el.getBoundingClientRect();
+        /* Bezpiecznik reveal: karta widoczna w widoku, a IntersectionObserver
+           jeszcze nie odpalił (np. szybki przeskok po stronie) — odsłaniamy ją
+           sami, żeby żadna karta nie została na stałe przy opacity:0. */
+        if (!c.el.classList.contains('is-in') && rect.top < vh * 0.92 && rect.bottom > 0) {
+          c.el.classList.add('is-in');
+        }
         var p = cardProgress(rect);
-        c.path.style.strokeDashoffset = String(1 - easeOut(p));
+        c.path.style.strokeDashoffset = String(1 - p);
         if (!c.released) {
           for (var j = 0; j < c.stats.length; j++) {
             if (!c.stats[j].done) writeStat(c.stats[j], p);
