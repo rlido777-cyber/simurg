@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="description" content="Dom Wypoczynkowy Simurg w Mikoszewie — 15 pokoi, podgrzewany basen, 100 m od Wiślanej Trasy Rowerowej EuroVelo 9. Rezerwacja bezpośrednia 10% taniej niż na Booking.com." />
 <link rel="canonical" href="https://simurgmikoszewo.pl/" />
 <meta property="og:type" content="website" />
@@ -451,6 +452,29 @@
         .room-card:hover{transform:none}
       }
 
+      /* ---------- scrolltide: kino scroll-film ---------- */
+      .kino-stage{position:relative;height:320svh}
+      .kino-pin{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+      .kino-progress{height:2px;margin-top:16px;border-radius:2px;background:rgba(201,162,75,.16);overflow:hidden}
+      .kino-progress span{display:block;height:100%;width:0;background:var(--gold)}
+      .kino-stage.no-scrub{height:auto}
+      .kino-stage.no-scrub .kino-pin{position:static;min-height:0;padding:0}
+      .kino-stage.no-scrub .kino-progress{display:none}
+
+      /* ---------- scrolltide: trasy — linia postępu, liczniki, reveal ---------- */
+      .route{position:relative}
+      .route-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+      .route-line path{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.85}
+      .route .r-stats strong{font-variant-numeric:tabular-nums}
+      .js .route[data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s cubic-bezier(0.16,1,0.3,1),transform .8s cubic-bezier(0.16,1,0.3,1);transition-delay:calc(var(--i,0)*70ms)}
+      .js .route[data-reveal].is-in{opacity:1;transform:none}
+      @media (prefers-reduced-motion:reduce){
+        .kino-stage{height:auto}
+        .kino-pin{position:static;min-height:0;padding:0}
+        .kino-progress{display:none}
+        .js .route[data-reveal]{opacity:1;transform:none;transition:none}
+      }
+
     </style>
   </head>
   <body>
@@ -681,14 +705,19 @@
           <h2 data-i18n="kino.h">Kino Simurg</h2>
           <p data-i18n="kino.p">Dom, ogród i Wisła z lotu ptaka — nasz własny film z drona, nagrany nad Mikoszewem. Poniżej gra krótki zwiastun; pełny film trwa nieco ponad minutę.</p>
         </div>
-        <div class="kino-frame" aria-label="Zwiastun filmu z drona o Domu Wypoczynkowym Simurg">
-          <video id="kinoVideo" autoplay muted loop playsinline preload="metadata" poster="assets/a04.webp" aria-label="Zwiastun filmu z drona — Simurg z lotu ptaka">
-            <source src="assets/a05.webm" type="video/webm" />
-          </video>
-          <div class="kino-shade"></div>
-          <div class="kino-cap">
-            <img src="assets/a02.png" alt="Złote logo Simurg" />
-            <p data-i18n="kino.quote">„Las za płotem, Wisła za rogiem, morze za lasem."</p>
+        <div class="kino-stage" id="kinoStage">
+          <div class="kino-pin">
+            <div class="kino-frame" aria-label="Zwiastun filmu z drona o Domu Wypoczynkowym Simurg">
+              <video id="kinoVideo" autoplay muted loop playsinline preload="metadata" poster="assets/a04.webp" aria-label="Zwiastun filmu z drona — Simurg z lotu ptaka">
+                <source src="assets/a05.webm" type="video/webm" />
+              </video>
+              <div class="kino-shade"></div>
+              <div class="kino-cap">
+                <img src="assets/a02.png" alt="Złote logo Simurg" />
+                <p data-i18n="kino.quote">„Las za płotem, Wisła za rogiem, morze za lasem."</p>
+              </div>
+            </div>
+            <div class="kino-progress" aria-hidden="true"><span id="kinoBar"></span></div>
           </div>
         </div>
         <div class="kino-actions">
@@ -711,7 +740,7 @@
           <h2 data-i18n="routes.h">Odkryj okolicę</h2>
           <p data-i18n="routes.p">Sześć tras spod naszych drzwi — policzonych na prawdziwej mapie, co do metra. Wybierz środek transportu, a pokażemy dystans i czas. Przycisk „Nawiguj” otworzy trasę w Google Maps.</p>
         </div>
-        <article class="route ev9">
+        <article class="route ev9" data-reveal style="--i:0">
           <div class="r-map contain"><img src="assets/a56.jpg" alt="Mapka dojścia z Simurga do ścieżki rowerowej EuroVelo 9 — ul. Wiślaną i leśną drogą, 103 m w linii prostej od bramy" data-i18n-alt="alt.mapka" loading="lazy" /></div>
           <div class="r-body">
             <h3 data-i18n="ev9.h">Rowerem stąd wszędzie</h3>
@@ -1539,7 +1568,7 @@
         de:{ beds:"2 Einzelbetten + kleine Klappsofa (Zustellbett)", extra:"Eigenes Bad im Zimmer. Balkon.", desc:"Ein Doppelzimmer mit kleiner Klappsofa für eine dritte Person und Bad im Zimmer. Die Sofa eignet sich am besten als Kinderbett." } },
       { slug:"zlota-rybka", nr:"107", name:"Złota Rybka", persons:6, m2:"20,7", from:800, img:"assets/a25.webp",
         photos:[
-          { img:"assets/a26.webp", cap:{ pl:"Wnętrze pokoju Złota Rybka", en:"Inside the Złota Rybka room", de:"Innenansicht des Zimmers Złota Rybka" } } }
+          { img:"assets/a26.webp", cap:{ pl:"Wnętrze pokoju Złota Rybka", en:"Inside the Złota Rybka room", de:"Innenansicht des Zimmers Złota Rybka" } }
         ],
         beds:"2 łóżka pojedyncze + 2 łóżka piętrowe (4 miejsca)", extra:"Piętro — wejście po schodach. Balkon.",
         desc:"Pokój na piętrze dla dużej rodziny albo grupy: dwa łóżka pojedyncze i aż cztery miejsca na dwóch łóżkach piętrowych. Dzieci zwykle zajmują piętrowe w ciągu pierwszej minuty od wejścia.",
@@ -2245,6 +2274,186 @@
       }
     })();
   </script>
+<script>
+/* ================= SCROLLTIDE: kino scroll-film + trasy ================= */
+(function () {
+  'use strict';
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
+
+  /* ---------- KINO: film sterowany scrollem ---------- */
+  var stage = document.getElementById('kinoStage');
+  var video = document.getElementById('kinoVideo');
+  var bar = document.getElementById('kinoBar');
+  var kinoActive = false, kinoDead = false, kinoPrimed = false;
+
+  function kinoFallback() {
+    if (kinoDead) return;
+    kinoDead = true; kinoActive = false;
+    if (stage) stage.classList.add('no-scrub');
+    if (video) {
+      video.loop = true;
+      var pr = video.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    }
+  }
+  function kinoSetup() {
+    if (kinoDead || kinoActive) return;
+    if (!video.duration || !isFinite(video.duration)) return;
+    video.removeAttribute('autoplay');
+    video.loop = false;
+    video.pause();
+    kinoActive = true;
+  }
+  if (!reduceMotion && stage && video) {
+    video.preload = 'auto';
+    var src = video.querySelector('source');
+    video.addEventListener('error', kinoFallback);
+    if (src) src.addEventListener('error', kinoFallback);
+    if (video.readyState >= 1) kinoSetup();
+    else video.addEventListener('loadedmetadata', kinoSetup);
+    setTimeout(function () { if (!kinoActive && video.readyState < 1) kinoFallback(); }, 8000);
+    var prime = function () {
+      if (kinoPrimed || !kinoActive) return;
+      kinoPrimed = true;
+      var pr = video.play();
+      if (pr && pr.then) pr.then(function () { if (kinoActive) video.pause(); }).catch(function () {});
+    };
+    window.addEventListener('touchstart', prime, { passive: true });
+    window.addEventListener('pointerdown', prime);
+  }
+  function kinoTick() {
+    if (!kinoActive || !stage || !video) return;
+    var r = stage.getBoundingClientRect();
+    var total = stage.offsetHeight - window.innerHeight;
+    var p = total > 0 ? clamp01(-r.top / total) : 0;
+    if (bar) bar.style.width = (p * 100).toFixed(2) + '%';
+    var d = video.duration;
+    if (d && isFinite(d)) {
+      var t = p * d;
+      if (!video.seeking && Math.abs(t - video.currentTime) > 0.04) {
+        try { video.currentTime = t; } catch (e) {}
+      }
+    }
+  }
+
+  /* ---------- TRASY: linia rysowana scrollem + liczniki + reveal ---------- */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var cards = [];
+
+  function parseStat(el) {
+    var txt = el.textContent.replace(/\s+/g, ' ').trim();
+    var tokens = txt.match(/\d[\d\u00A0\u202F ]*(?:[.,]\d+)?/g);
+    if (!tokens || tokens.length !== 1) return null;
+    var tok = tokens[0].trim();
+    var idx = txt.indexOf(tok);
+    if (idx < 0) return null;
+    var m, num = null, decSep = null, decPlaces = 0, thouSep = null;
+    if ((m = tok.match(/^(\d{1,3})[ \u00A0\u202F](\d{3})$/)) || (m = tok.match(/^(\d{1,3}),(\d{3})$/))) {
+      thouSep = tok.charAt(m[1].length);
+      num = parseInt(m[1] + m[2], 10);
+    } else if ((m = tok.match(/^(\d+)[.,](\d{1,2})$/))) {
+      decSep = tok.charAt(m[1].length);
+      decPlaces = m[2].length;
+      num = parseFloat(m[1] + '.' + m[2]);
+    } else if (/^\d+$/.test(tok)) {
+      num = parseInt(tok, 10);
+    } else return null;
+    return { el: el, target: num, prefix: txt.slice(0, idx), suffix: txt.slice(idx + tok.length),
+             decSep: decSep, decPlaces: decPlaces, thouSep: thouSep, final: txt, maxP: 0, done: false };
+  }
+  function fmtInt(n, sep) {
+    var s = String(Math.round(n));
+    if (!sep) return s;
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  }
+  function writeStat(st, p) {
+    if (p > st.maxP) st.maxP = p;
+    var e = easeOut(st.maxP);
+    if (st.maxP >= 1) { st.el.textContent = st.final; st.done = true; return; }
+    var v = st.target * e;
+    var numStr = st.decSep ? v.toFixed(st.decPlaces).replace('.', st.decSep) : fmtInt(v, st.thouSep);
+    st.el.textContent = st.prefix + numStr + st.suffix;
+  }
+
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    });
+  }, { rootMargin: '0px 0px -10% 0px' }) : null;
+
+  function initCard(card, idx) {
+    if (card.getAttribute('data-st-init')) return;
+    card.setAttribute('data-st-init', '1');
+    if (!card.hasAttribute('data-reveal')) card.setAttribute('data-reveal', '');
+    if (!card.style.getPropertyValue('--i')) card.style.setProperty('--i', String(idx % 4));
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('class', 'route-line');
+    svg.setAttribute('viewBox', '0 0 1000 1000');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS(SVGNS, 'path');
+    path.setAttribute('d', 'M14 0 L14 1000');
+    path.setAttribute('pathLength', '1');
+    path.style.strokeDasharray = '1';
+    path.style.strokeDashoffset = reduceMotion ? '0' : '1';
+    svg.appendChild(path);
+    card.appendChild(svg);
+    var stats = [];
+    if (!reduceMotion) {
+      card.querySelectorAll('.r-stats strong').forEach(function (el) {
+        var st = parseStat(el);
+        if (st) stats.push(st);
+      });
+    }
+    cards.push({ el: card, path: path, stats: stats, released: reduceMotion });
+    if (io) io.observe(card); else card.classList.add('is-in');
+  }
+  function initCards() {
+    var list = document.querySelectorAll('#okolica .route');
+    list.forEach(function (card, i) { initCard(card, i); });
+  }
+  initCards();
+  var routesList = document.getElementById('routesList');
+  if (routesList && 'MutationObserver' in window) {
+    new MutationObserver(function () { initCards(); }).observe(routesList, { childList: true });
+  }
+  if (routesList) {
+    /* Po kliknięciu trybu transportu liczniki oddają pole handlerowi kart. */
+    routesList.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-route]');
+      if (!b) return;
+      var card = b.closest('.route');
+      cards.forEach(function (c) { if (c.el === card) c.released = true; });
+    });
+  }
+
+  function cardProgress(rect) {
+    var vh = window.innerHeight || 800;
+    return clamp01((vh * 0.95 - rect.top) / (vh * 0.6));
+  }
+  function tick() {
+    if (!document.hidden) {
+      kinoTick();
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i];
+        if (!c.el.isConnected) continue;
+        var rect = c.el.getBoundingClientRect();
+        var p = cardProgress(rect);
+        c.path.style.strokeDashoffset = String(1 - easeOut(p));
+        if (!c.released) {
+          for (var j = 0; j < c.stats.length; j++) {
+            if (!c.stats[j].done) writeStat(c.stats[j], p);
+          }
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!reduceMotion) requestAnimationFrame(tick);
+})();
+</script>
 <a class="wa-float" href="https://wa.me/48501338585" target="_blank" rel="noopener" aria-label="Napisz do nas na WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 </body>
 </html>
