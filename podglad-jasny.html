@@ -69,6 +69,24 @@
 }
 
 
+
+      /* --- kafelek Uklad spania (probka, standard macierzy) --- */
+      .sleep-tile{margin:0 0 18px;padding:18px 18px 14px;border-radius:18px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.45);backdrop-filter:blur(14px) saturate(1.45);border:1px solid rgba(184,145,47,.38);box-shadow:0 12px 32px rgba(28,36,52,.10);animation:stIn .6s var(--ease) both}
+      @keyframes stIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+      .sleep-tile h3{margin:0 0 12px;font-family:var(--serif);font-size:19px;color:var(--text);letter-spacing:.01em}
+      .sleep-tile h3 span{color:var(--gold-2)}
+      .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      @media(max-width:560px){.st-grid{grid-template-columns:1fr}}
+      .st-item{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.65);border:1px solid rgba(28,36,52,.08);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+      .st-item:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(28,36,52,.10)}
+      .st-item svg{flex:0 0 auto;color:var(--gold-2)}
+      .st-item b{display:block;font-size:14.5px;color:var(--text)}
+      .st-item small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+      .st-limits{margin-top:13px;padding-top:11px;border-top:1px solid rgba(184,145,47,.30);font-weight:800;color:var(--gold-2);font-size:14.5px;letter-spacing:.01em}
+      .st-scen{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      .st-scen .sc{padding:4px 10px;border-radius:999px;background:rgba(28,36,52,.06);border:1px solid rgba(28,36,52,.10);font-size:12.5px;font-weight:700;color:var(--text)}
+      .st-scen small{color:var(--muted);font-size:12px;margin-left:2px}
+      .st-note{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.45}
 </style>
     <style>
       :root{
@@ -2264,6 +2282,22 @@
 
     function fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
 
+
+    /* --- kafelek Uklad spania: probka dla pokoju 107 (standard macierzy sprzedazy) --- */
+    function sleepTile(r) {
+      if (r.nr !== '107') return '';
+      var bed = '<svg width="46" height="34" viewBox="0 0 46 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 26 V12"/><path d="M4 20 H42 V26"/><path d="M42 26 V22"/><rect x="7" y="15" width="10" height="5" rx="2"/></svg>';
+      var bunk = '<svg width="46" height="34" viewBox="0 0 46 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4 V30"/><path d="M38 4 V30"/><path d="M4 12 H38"/><path d="M4 24 H38"/><path d="M30 12 V24"/><path d="M26 15 H34 M26 19 H34"/></svg>';
+      return '<div class="sleep-tile"><h3>Układ spania <span>· kto gdzie śpi</span></h3>' +
+        '<div class="st-grid">' +
+        '<div class="st-item">' + bed + '<div><b>Łóżka pojedyncze × 2</b><small>można zestawiać parami w układ podwójny</small></div></div>' +
+        '<div class="st-item">' + bunk + '<div><b>Łóżka piętrowe × 2</b><small>dół: także osoba dorosła · góra: dziecko od 6 lat</small></div></div>' +
+        '</div>' +
+        '<div class="st-limits">Dorośli maks. 4 &nbsp;·&nbsp; Dzieci maks. 6 &nbsp;·&nbsp; Razem maks. 6 os.</div>' +
+        '<div class="st-scen"><span class="sc">2 + 4</span><span class="sc">4 + 2</span><span class="sc">3 + 3</span><span class="sc">4 + 0</span><small>(dorośli + dzieci)</small></div>' +
+        '<p class="st-note">Skład gości z rezerwacji jest wiążący — przy zameldowaniu weryfikujemy liczbę dorosłych i wiek dzieci. Dodatkowy dorosły nie ma w tym pokoju swojego łóżka: górne łóżka piętrowe są dziecięce.</p>' +
+        '</div>';
+    }
     function renderRoom(r) {
       var d = I18N[LANG];
       var rt = roomText(r);
@@ -2286,7 +2320,7 @@
         '<p class="rh-desc">' + rt.desc + '</p><p class="rh-desc" style="font-size:15px;color:var(--muted)">' + rt.extra + '</p>' +
         '<div class="chips">' + chips + '</div></div></section>' +
         '<div class="wrap"><div class="room-cols">' +
-          '<div>' + (ownPhotos ? '<div class="room-gallery">' + ownPhotos + '</div>' : '') +
+          '<div>' + sleepTile(r) + (ownPhotos ? '<div class="room-gallery">' + ownPhotos + '</div>' : '') +
           '<div class="room-gallery" style="margin-top:' + (ownPhotos ? '14px' : '0') + '">' + gallery + '</div>' +
           '<div class="room-about" style="margin-top:34px"><h2>' + d.aboutH + '</h2>' +
           '<p>' + d.about1 + '</p>' +
