@@ -584,6 +584,28 @@
       .ud-tile:hover img{transform:scale(1.05)}
       .ud-tile span{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;font-weight:800;font-size:16.5px;color:#fff;background:linear-gradient(to top,rgba(10,16,28,.78),rgba(10,16,28,0))}
 
+
+      /* Sciana opinii — plywajace kafelki glass (podglad 27.12.2026) */
+      .rev-wall{margin-top:44px;border-radius:24px;padding:30px 0 26px;background:linear-gradient(135deg,#16233F 0%,#1C2434 55%,#274435 100%);overflow:hidden;box-shadow:0 30px 60px -30px rgba(28,36,52,.55)}
+      .rev-wall-h{padding:0 30px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+      .rev-wall-h h3{color:#F3F0E8;font-size:26px;margin:0}
+      .rev-wall-h p{color:rgba(243,240,232,.72);margin:0;font-size:14.5px}
+      .rev-marquee{margin-top:22px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+      .rev-track{display:flex;gap:16px;width:max-content;padding:6px 30px 10px;animation:revscroll 46s linear infinite}
+      .rev-marquee:hover .rev-track{animation-play-state:paused}
+      @keyframes revscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      @media (prefers-reduced-motion: reduce){.rev-track{animation:none;flex-wrap:wrap;width:auto}}
+      .rev-tile{flex:0 0 270px;border-radius:18px;padding:18px 18px 15px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);color:#F3F0E8;box-shadow:0 18px 34px -18px rgba(0,0,0,.5)}
+      .rev-tile .src{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0E1626;background:#E2C078;border-radius:999px;padding:3px 9px;margin-bottom:10px}
+      .rev-tile .big{font-size:34px;font-weight:800;line-height:1;color:#fff}
+      .rev-tile .big small{font-size:16px;color:rgba(243,240,232,.75);font-weight:600}
+      .rev-tile p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:rgba(243,240,232,.92)}
+      .rev-tile .who{margin-top:10px;font-size:12.5px;color:rgba(243,240,232,.65)}
+      .rev-tile .stars{color:#E2C078;font-size:15px;letter-spacing:2px}
+      .rev-links{padding:16px 30px 4px;display:flex;flex-wrap:wrap;gap:10px}
+      .rev-links a{color:#F3F0E8;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;text-decoration:none}
+      .rev-links a:hover{border-color:#E2C078;color:#E2C078}
+      .rev-note{padding:10px 30px 0;font-size:12px;color:rgba(243,240,232,.55);margin:0}
       .hero .btn.ghost{background:rgba(13,20,36,.38);color:#F3F0E8;border-color:rgba(255,255,255,.35)}
       .hero .btn.ghost:hover{color:#E2C078;border-color:rgba(201,162,75,.65)}
     </style>
@@ -1229,6 +1251,18 @@
       </div>
     </section>
 
+
+          <div class="rev-wall">
+            <div class="rev-wall-h"><h3 data-i18n="rev.wall.h">Polecajki gości</h3><p data-i18n="rev.wall.p">Oceny i najczęstsze pochwały z portali — kafelki przesuwają się same, najedź, żeby zatrzymać.</p></div>
+            <div class="rev-marquee"><div class="rev-track"><div class="rev-tile"><span class="src">Booking.com</span><span class="big">9,1<small> / 10</small></span><p>Ocena ogólna ze 145 opinii gości. Personel najwyżej: 9,6.</p><div class="who">Booking.com · ocena zweryfikowana</div></div><div class="rev-tile"><span class="src">Google</span><span class="stars">★★★★★</span><p>92 opinie na pięć gwiazdek — goście najczęściej wracają do nas za obsługę i spokój.</p><div class="who">Google · 4,6/5 ze 113 opinii</div></div><div class="rev-tile"><span class="src">Booking.com</span><span class="big">10<small> / 10</small></span><p>Śniadanie — maksymalna ocena kategorii. Od sezonu 2027 w sezonie letnim w cenie pobytu.</p><div class="who">Booking.com · ocena kategorii</div></div><div class="rev-tile"><span class="src">Booking.com</span><span class="big">10<small> / 10</small></span><p>Basen — maksymalna ocena kategorii. Odkryty, podgrzewany, czynny maj–wrzesień.</p><div class="who">Booking.com · ocena kategorii</div></div><div class="rev-tile"><span class="src">Goście chwalą</span><span class="stars">★★★★★</span><p>„Miła i pomocna obsługa" — to najczęstszy motyw pozytywnych opinii na Google i Bookingu.</p><div class="who">Tematy z opinii Google i Booking.com</div></div><div class="rev-tile"><span class="src">Booking.com</span><span class="big">10<small> / 10</small></span><p>Magdalena oceniła pobyt na 10/10 we wszystkich kategoriach: czystość, komfort, personel, lokalizacja.</p><div class="who">Booking.com · opinia gościa, 11.10.2026</div></div><div class="rev-tile"><span class="src">Goście chwalą</span><span class="stars">★★★★★</span><p>Smaczne śniadania i obiadokolacje z własnej kuchni — powtarzają się w opiniach z obu portali.</p><div class="who">Tematy z opinii Google i Booking.com</div></div><div class="rev-tile"><span class="src">Goście chwalą</span><span class="stars">★★★★★</span><p>Duża, zielona i zadbana działka: basen, altana z grillem i miejsce na ognisko.</p><div class="who">Tematy z opinii Google i Booking.com</div></div><div class="rev-tile"><span class="src">Google</span><span class="stars">★★★★★</span><p>„Spokój, las i rozlewisko za płotem" — goście wybierają nas za naturę i ciszę Mierzei.</p><div class="who">Tematy z opinii Google</div></div><div class="rev-tile"><span class="src">Booking.com</span><span class="big">9,6<small> / 10</small></span><p>Personel — najwyższa ocena cząstkowa obiektu na Booking.com.</p><div class="who">Booking.com · ocena kategorii</div></div><div class="rev-tile"><span class="src">Booking.com</span><span class="big">9,1<small> / 10</small></span><p>Ocena ogólna ze 145 opinii gości. Personel najwyżej: 9,6.</p><div class="who">Booking.com · ocena zweryfikowana</div></div><div class="rev-tile"><span class="src">Google</span><span class="stars">★★★★★</span><p>92 opinie na pięć gwiazdek — goście najczęściej wracają do nas za obsługę i spokój.</p><div class="who">Google · 4,6/5 ze 113 opinii</div></div><div class="rev-tile"><span class="src">Booking.com</span><span class="big">10<small> / 10</small></span><p>Śniadanie — maksymalna ocena kategorii. Od sezonu 2027 w sezonie letnim w cenie pobytu.</p><div class="who">Booking.com · ocena kategorii</div></div><div class="rev-tile"><span class="src">Booking.com</span><span class="big">10<small> / 10</small></span><p>Basen — maksymalna ocena kategorii. Odkryty, podgrzewany, czynny maj–wrzesień.</p><div class="who">Booking.com · ocena kategorii</div></div><div class="rev-tile"><span class="src">Goście chwalą</span><span class="stars">★★★★★</span><p>„Miła i pomocna obsługa" — to najczęstszy motyw pozytywnych opinii na Google i Bookingu.</p><div class="who">Tematy z opinii Google i Booking.com</div></div><div class="rev-tile"><span class="src">Booking.com</span><span class="big">10<small> / 10</small></span><p>Magdalena oceniła pobyt na 10/10 we wszystkich kategoriach: czystość, komfort, personel, lokalizacja.</p><div class="who">Booking.com · opinia gościa, 11.10.2026</div></div><div class="rev-tile"><span class="src">Goście chwalą</span><span class="stars">★★★★★</span><p>Smaczne śniadania i obiadokolacje z własnej kuchni — powtarzają się w opiniach z obu portali.</p><div class="who">Tematy z opinii Google i Booking.com</div></div><div class="rev-tile"><span class="src">Goście chwalą</span><span class="stars">★★★★★</span><p>Duża, zielona i zadbana działka: basen, altana z grillem i miejsce na ognisko.</p><div class="who">Tematy z opinii Google i Booking.com</div></div><div class="rev-tile"><span class="src">Google</span><span class="stars">★★★★★</span><p>„Spokój, las i rozlewisko za płotem" — goście wybierają nas za naturę i ciszę Mierzei.</p><div class="who">Tematy z opinii Google</div></div><div class="rev-tile"><span class="src">Booking.com</span><span class="big">9,6<small> / 10</small></span><p>Personel — najwyższa ocena cząstkowa obiektu na Booking.com.</p><div class="who">Booking.com · ocena kategorii</div></div></div></div>
+            <div class="rev-links">
+              <a href="https://www.booking.com/Share-dL0Apft" target="_blank" rel="noopener">Wszystkie opinie: Booking.com</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Dom+Wypoczynkowy+Simurg+Mikoszewo" target="_blank" rel="noopener">Wszystkie opinie: Google</a>
+              <a href="https://www.facebook.com/domwypoczynkowysimurg" target="_blank" rel="noopener">Simurg na Facebooku</a>
+            </div>
+            <p class="rev-note" data-i18n="rev.wall.n">Pokazujemy oceny zbiorcze portali i tematy pochwał, które powtarzają się w opiniach. Pełne treści opinii — w tym krytyczne — znajdziesz na Booking.com i Google; odpowiadamy na nie na bieżąco.</p>
+          </div>
+
     <!-- EKOSYSTEM M&K -->
     <section class="blk alt-bg" id="ekosystem">
       <div class="wrap">
@@ -1482,7 +1516,7 @@
       'grp.layoutNote':"(+1) = miejsce dostawkowe (fotel lub kanapa rozkładana) — na życzenie, jako rezerwa. Pokoje Drwal i Motyl to studia dwupokojowe z własną łazienką.",
       'form.name':"Imię i nazwisko", 'form.phone':"Telefon", 'form.term':"Termin pobytu", 'form.termPh':"np. 14–18 czerwca 2027", 'form.people':"Liczba osób", 'form.notes':"Uwagi", 'form.notesPh':"Wyżywienie, faktura, dodatkowe potrzeby grupy…", 'form.send':"Wyślij zapytanie grupowe",
       'form.note':"Formularz otworzy Twoją pocztę z gotową wiadomością na adres mik@simurgmikoszewo.pl. Potwierdzamy termin mailem zwrotnym; fakturę zaliczkową wystawiamy, gdy potwierdzisz gotowość do wpłaty.",
-      'rev.h':"Goście oceniają nas wysoko", 'rev.score':"/ 10 na Booking.com<br />145 opinii gości",
+      'rev.h':"Goście oceniają nas wysoko", 'rev.wall.h':"Polecajki gości", 'rev.wall.p':"Oceny i najczęstsze pochwały z portali — kafelki przesuwają się same, najedź, żeby zatrzymać.", 'rev.wall.n':"Pokazujemy oceny zbiorcze portali i tematy pochwał, które powtarzają się w opiniach. Pełne treści opinii — w tym krytyczne — znajdziesz na Booking.com i Google; odpowiadamy na nie na bieżąco.", 'rev.score':"/ 10 na Booking.com<br />145 opinii gości",
       'rev.staff':"Personel", 'rev.pool':"Basen", 'rev.breakfast':"Śniadanie", 'rev.facilities':"Udogodnienia", 'rev.clean':"Czystość", 'rev.location':"Lokalizacja",
       'rev.google':"Na Google mamy <strong style=\"color:var(--text)\">4,6/5</strong> ze 113 opinii. W recenzjach powtarzają się: pomocna obsługa, smaczne śniadania i obiadokolacje, zadbany ogród z basenem oraz spokój — las i rozlewisko za płotem.",
       'ig.h':"Simurg na Instagramie", 'ig.p':"Bieżące zdjęcia domu i okolicy:", 'ig.pool':"Basen", 'ig.gazebo':"Altana", 'ig.garden':"Ogród", 'ig.beds':"Rabaty", 'ig.building':"Budynek",
@@ -1611,7 +1645,7 @@
       'grp.layoutNote':"(+1) = an extra-bed place (folding armchair or sofa) — on request, as a reserve. Drwal and Motyl are two-room studios with their own bathroom.",
       'form.name':"Full name", 'form.phone':"Phone", 'form.term':"Dates of stay", 'form.termPh':"e.g. 14–18 June 2027", 'form.people':"Number of people", 'form.notes':"Notes", 'form.notesPh':"Meals, invoice, anything else your group needs…", 'form.send':"Send a group enquiry",
       'form.note':"The form opens your mail app with a ready message to mik@simurgmikoszewo.pl. We confirm the dates by return e-mail; we issue the deposit invoice once you confirm you are ready to pay.",
-      'rev.h':"Guests rate us highly", 'rev.score':"/ 10 on Booking.com<br />145 guest reviews",
+      'rev.h':"Guests rate us highly", 'rev.wall.h':"Guest recommendations", 'rev.wall.p':"Portal scores and the praise themes guests repeat — the tiles scroll on their own, hover to pause.", 'rev.wall.n':"We show the portals' aggregate scores and the praise themes that recur in reviews. Full review texts — including critical ones — are on Booking.com and Google; we reply to them regularly.", 'rev.score':"/ 10 on Booking.com<br />145 guest reviews",
       'rev.staff':"Staff", 'rev.pool':"Pool", 'rev.breakfast':"Breakfast", 'rev.facilities':"Facilities", 'rev.clean':"Cleanliness", 'rev.location':"Location",
       'rev.google':"On Google we hold <strong style=\"color:var(--text)\">4.6/5</strong> from 113 reviews. The same things keep coming up: helpful staff, tasty breakfasts and dinners, a well-kept garden with a pool, and the quiet — forest and backwater behind the fence.",
       'ig.h':"Simurg on Instagram", 'ig.p':"Latest photos of the house and the area:", 'ig.pool':"Pool", 'ig.gazebo':"Gazebo", 'ig.garden':"Garden", 'ig.beds':"Flower beds", 'ig.building':"The house",
@@ -1740,7 +1774,7 @@
       'grp.layoutNote':"(+1) = Zustellplatz (Klappsessel oder Klappsofa) — auf Wunsch, als Reserve. Drwal und Motyl sind Zweiraum-Studios mit eigenem Bad.",
       'form.name':"Vor- und Nachname", 'form.phone':"Telefon", 'form.term':"Aufenthaltszeitraum", 'form.termPh':"z. B. 14.–18. Juni 2027", 'form.people':"Personenzahl", 'form.notes':"Anmerkungen", 'form.notesPh':"Verpflegung, Rechnung, weitere Wünsche der Gruppe…", 'form.send':"Gruppenanfrage senden",
       'form.note':"Das Formular öffnet Ihr E-Mail-Programm mit einer fertigen Nachricht an mik@simurgmikoszewo.pl. Wir bestätigen den Termin per Rückmail; die Anzahlungsrechnung stellen wir aus, sobald Sie Ihre Zahlungsbereitschaft bestätigen.",
-      'rev.h':"Gäste bewerten uns hoch", 'rev.score':"/ 10 auf Booking.com<br />145 Gästebewertungen",
+      'rev.h':"Gäste bewerten uns hoch", 'rev.wall.h':"Gäste empfehlen uns", 'rev.wall.p':"Portalbewertungen und die häufigsten Lob-Themen — die Kacheln laufen von selbst, zum Anhalten darüberfahren.", 'rev.wall.n':"Wir zeigen die Gesamtbewertungen der Portale und die Lob-Themen, die in den Bewertungen wiederkehren. Die vollständigen Bewertungen — auch die kritischen — finden Sie auf Booking.com und Google; wir antworten laufend darauf.", 'rev.score':"/ 10 auf Booking.com<br />145 Gästebewertungen",
       'rev.staff':"Personal", 'rev.pool':"Pool", 'rev.breakfast':"Frühstück", 'rev.facilities':"Ausstattung", 'rev.clean':"Sauberkeit", 'rev.location':"Lage",
       'rev.google':"Auf Google stehen wir bei <strong style=\"color:var(--text)\">4,6/5</strong> aus 113 Bewertungen. In den Rezensionen wiederholen sich: hilfsbereites Personal, schmackhaftes Frühstück und Abendessen, ein gepflegter Garten mit Pool und die Ruhe — Wald und Altwasser hinter dem Zaun.",
       'ig.h':"Simurg auf Instagram", 'ig.p':"Aktuelle Fotos vom Haus und der Umgebung:", 'ig.pool':"Pool", 'ig.gazebo':"Pavillon", 'ig.garden':"Garten", 'ig.beds':"Blumenbeete", 'ig.building':"Haus",
