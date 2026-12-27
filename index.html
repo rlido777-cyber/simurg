@@ -40,6 +40,15 @@
 .wa-float:hover{transform:scale(1.07)}
 @media print{.wa-float{display:none}}
 .ud-ev{margin-top:14px;text-align:center;color:var(--muted);font-size:.95rem}
+.film-banner{position:relative;margin-top:22px;border-radius:20px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;background:#0E1420}
+.film-banner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-banner .fb-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,22,.05) 40%,rgba(10,14,22,.78))}
+.film-banner .fb-body{position:relative;padding:26px 28px;color:#F5F1E6;max-width:640px}
+.film-banner .fb-tag{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#E7CF8F;font-weight:700}
+.film-banner h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.5rem,3.4vw,2.1rem);margin:8px 0 6px;color:#FFFDF6}
+.film-banner p{margin:0 0 16px;color:#E9E4D2;font-size:.98rem}
+.film-banner .fb-cta{display:flex;gap:10px;flex-wrap:wrap}
+.film-banner .btn.ghost{background:rgba(255,255,255,.12);color:#FFF;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(4px)}
 .oferty-grid.two{grid-template-columns:1fr 1fr;max-width:920px}
       @media(max-width:560px){.oferty-grid.two{grid-template-columns:1fr}}
       /* RUCH v1 (wzór Natura Resort): miekkie pojawianie sekcji, oddech hero, zoom kafelkow */
@@ -709,12 +718,29 @@
         <div class="ud-grid">
           <div class="ud-tile"><img src="assets/o1.jpg" alt="Basen Simurga" loading="lazy" /><span data-i18n="ud1">Basen 10 × 5 m</span></div>
           <div class="ud-tile"><img src="assets/u2.jpg" alt="Taras z leżakami przy basenie" loading="lazy" /><span data-i18n="ud2">Taras i leżaki</span></div>
+          <div class="ud-tile"><img src="assets/t-orlik.jpg" alt="Boisko do piłki nożnej Orlik ze sztuczną trawą" loading="lazy" /><span data-i18n="ud9">Boisko do piłki nożnej — Orlik 18 × 11 m</span></div>
           <div class="ud-tile"><img src="assets/t-altana.jpg" alt="Zadaszona altana i białe pergole w ogrodzie" loading="lazy" /><span data-i18n="ud5">Altana i pergole</span></div>
           <div class="ud-tile"><img src="assets/t-boisko.jpg" alt="Boisko do siatkówki na łące" loading="lazy" /><span data-i18n="ud3">Boisko do siatkówki</span></div>
           <div class="ud-tile"><img src="assets/t-ognisko.jpg" alt="Miejsce na ognisko z ławkami na łące" loading="lazy" /><span data-i18n="ud6">Miejsce na ognisko</span></div>
           <div class="ud-tile"><img src="assets/t-oczko.jpg" alt="Oczko wodne ze skalniakiem" loading="lazy" /><span data-i18n="ud7">Oczko wodne</span></div>
           <div class="ud-tile"><img src="assets/t-plac.jpg" alt="Plac zabaw z domkiem i zjeżdżalnią" loading="lazy" /><span data-i18n="ud8">Plac zabaw i trampolina</span></div>
           <div class="ud-tile"><img src="assets/o2.jpg" alt="Simurg z lotu ptaka — las i morze" loading="lazy" /><span data-i18n="ud4">Las, Wisła i morze za płotem</span></div>
+        </div>
+        <div class="film-banner">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/a04.webp">
+            <source src="assets/a05.webm" type="video/webm" />
+            <source src="assets/a05.mp4" type="video/mp4" />
+          </video>
+          <div class="fb-shade"></div>
+          <div class="fb-body">
+            <span class="fb-tag" data-i18n="fb.tag">Film z drona · Rafał Lech</span>
+            <h3 data-i18n="fb.h">Zobacz Simurga z góry, zanim przyjedziesz</h3>
+            <p data-i18n="fb.p">93 sekundy nad domem, basenem i boiskiem — tak wygląda Twój pobyt, zanim jeszcze spakujesz walizkę.</p>
+            <div class="fb-cta">
+              <a class="btn gold" href="#kino" data-i18n="fb.watch">Obejrzyj cały film</a>
+              <a class="btn ghost" href="#rezerwacja" data-i18n="fb.book">Rezerwuję pobyt</a>
+            </div>
+          </div>
         </div>
         <p class="ud-ev" data-i18n="udev">Przyjeżdżasz autem elektrycznym? Po uzgodnieniu w recepcji pomożemy z doładowaniem.</p>
       </div>
@@ -1331,6 +1357,8 @@
       'of3.tag':"Długi weekend", 'of3.h':"Majówka nad Wisłą", 'of3.meta':"Termin: <strong>29.04–3.05.2027</strong><br />Min. pobyt: <strong>3 noce</strong>", 'of3.p':"Przy pobycie od 4 nocy dokładamy późne wymeldowanie do 12:00 — gratis, dla całej ekipy.",
       'of4.tag':"Poza szczytem", 'of4.h':"7. noc gratis", 'of4.meta':"Termin: <strong>kwiecień i wrzesień 2027</strong><br />Min. pobyt: <strong>7 nocy</strong>", 'of4.p':"Zostajesz tydzień — płacisz za sześć nocy. Cisza lasu i pusta plaża w pakiecie.",
       'grp.gal':"Oferta grupowa w kartach — do wglądu", 'ud.h':"Na miejscu, w ogrodzie", 'ud.p':"Wszystko pod ręką, bez wychodzenia za bramę — jak w resorcie, tylko kameralniej.", 'ud1':"Basen 10 × 5 m", 'ud2':"Taras i leżaki", 'ud3':"Boisko do siatkówki", 'udev':"Przyjeżdżasz autem elektrycznym? Po uzgodnieniu w recepcji pomożemy z doładowaniem.",'ud5':"Altana i pergole",'ud6':"Miejsce na ognisko",'ud7':"Oczko wodne",'ud8':"Plac zabaw i trampolina",'ud4':"Las, Wisła i morze za płotem", 'mb.call':"Zadzwoń", 'mb.book':"Rezerwacja",
+      'ud9':"Boisko do piłki nożnej — Orlik 18 × 11 m",
+      'fb.tag':"Film z drona · Rafał Lech", 'fb.h':"Zobacz Simurga z góry, zanim przyjedziesz", 'fb.p':"93 sekundy nad domem, basenem i boiskiem — tak wygląda Twój pobyt, zanim jeszcze spakujesz walizkę.", 'fb.watch':"Obejrzyj cały film", 'fb.book':"Rezerwuję pobyt",
       'pop.badge':"−10% bezpośrednio", 'pop.tag':"Sezon 2027 otwarty", 'pop.h':"Rezerwuj bezpośrednio i płać 10% mniej", 'pop.p':"Zarezerwuj pobyt na naszej stronie lub telefonicznie, podaj kod i odbierz 10% rabatu wobec cen Booking.com.", 'pop.dates':"Kod obejmuje pobyty od 1 kwietnia do 30 września 2027.", 'pop.cta':"Sprawdź ofertę",
       'nav.terrain':"Teren",'nav.map':"Mapa obiektu", 'nav.rooms':"Pokoje", 'nav.groups':"Grupy", 'nav.area':"Odkryj okolicę", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ekosystem M&K", 'nav.contact':"Kontakt", 'nav.book':"Rezerwuję",
       'hero.h1':"Dom Wypoczynkowy Simurg",
@@ -1453,6 +1481,8 @@
       'of3.tag':"Long weekend", 'of3.h':"May break on the Vistula", 'of3.meta':"Dates: <strong>29 Apr – 3 May 2027</strong><br />Min. stay: <strong>3 nights</strong>", 'of3.p':"For stays of 4+ nights we add a campfire evening with sausages — free, for the whole crew.",
       'of4.tag':"Off-peak", 'of4.h':"7th night free", 'of4.meta':"Dates: <strong>April & September 2027</strong><br />Min. stay: <strong>7 nights</strong>", 'of4.p':"Stay a week — pay for six nights. Forest quiet and an empty beach included.",
       'grp.gal':"The group offer in cards — have a look", 'ud.h':"On site, in the garden", 'ud.p':"Everything at hand, no need to leave the grounds — like a resort, only cosier.", 'ud1':"Pool 10 × 5 m", 'ud2':"Terrace & sunbeds", 'ud3':"Volleyball court", 'udev':"Arriving by electric car? Ask at reception — we will help with charging.",'ud5':"Gazebo & pergolas",'ud6':"Campfire spot",'ud7':"Garden pond",'ud8':"Playground & trampoline",'ud4':"Forest, the Vistula and the sea beyond the fence", 'mb.call':"Call us", 'mb.book':"Book now",
+      'ud9':"Football pitch — Orlik 18 × 11 m",
+      'fb.tag':"Drone film · Rafał Lech", 'fb.h':"See Simurg from above before you come", 'fb.p':"93 seconds over the house, the pool and the pitch — a preview of your stay before you even pack.", 'fb.watch':"Watch the full film", 'fb.book':"Book your stay",
       'pop.badge':"−10% direct", 'pop.tag':"2027 season open", 'pop.h':"Book direct and pay 10% less", 'pop.p':"Book on our site or by phone, quote the code and get 10% off Booking.com prices.", 'pop.dates':"The code covers stays from 1 April to 30 September 2027.", 'pop.cta':"See the offer",
       'nav.terrain':"Grounds",'nav.map':"Site map", 'nav.rooms':"Rooms", 'nav.groups':"Groups", 'nav.area':"Explore the area", 'nav.cinema':"Simurg Cinema", 'nav.eco':"The M&K Ecosystem", 'nav.contact':"Contact", 'nav.book':"Book now",
       'hero.h1':"Dom Wypoczynkowy Simurg",
@@ -1575,6 +1605,8 @@
       'of3.tag':"Langes Wochenende", 'of3.h':"Maiwochenende an der Weichsel", 'of3.meta':"Termin: <strong>29.04.–3.05.2027</strong><br />Mindestaufenthalt: <strong>3 Nächte</strong>", 'of3.p':"Ab 4 Nächten legen wir einen Lagerfeuerabend mit Würstchen gratis dazu — für die ganze Gruppe.",
       'of4.tag':"Außerhalb der Spitze", 'of4.h':"7. Nacht gratis", 'of4.meta':"Termin: <strong>April und September 2027</strong><br />Mindestaufenthalt: <strong>7 Nächte</strong>", 'of4.p':"Eine Woche bleiben — sechs Nächte zahlen. Waldruhe und leerer Strand inklusive.",
       'grp.gal':"Das Gruppenangebot in Karten — zum Ansehen", 'ud.h':"Vor Ort, im Garten", 'ud.p':"Alles griffbereit, ohne das Gelände zu verlassen — wie im Resort, nur familiärer.", 'ud1':"Pool 10 × 5 m", 'ud2':"Terrasse & Liegen", 'ud3':"Volleyballfeld", 'udev':"Mit dem E-Auto unterwegs? Fragen Sie an der Rezeption — wir helfen beim Laden.",'ud5':"Laube & Pergolen",'ud6':"Lagerfeuerplatz",'ud7':"Gartenteich",'ud8':"Spielplatz & Trampolin",'ud4':"Wald, Weichsel und Meer hinter dem Zaun", 'mb.call':"Anrufen", 'mb.book':"Buchen",
+      'ud9':"Fußballplatz — Orlik 18 × 11 m",
+      'fb.tag':"Drohnenfilm · Rafał Lech", 'fb.h':"Sehen Sie Simurg von oben, bevor Sie kommen", 'fb.p':"93 Sekunden über Haus, Pool und Sportplatz — Ihr Aufenthalt im Vorgeschmack, bevor Sie packen.", 'fb.watch':"Ganzen Film ansehen", 'fb.book':"Aufenthalt buchen",
       'pop.badge':"−10% direkt", 'pop.tag':"Saison 2027 geöffnet", 'pop.h':"Direkt buchen und 10% weniger zahlen", 'pop.p':"Buchen Sie auf unserer Seite oder telefonisch, nennen Sie den Code und erhalten Sie 10% Rabatt gegenüber Booking.com.", 'pop.dates':"Der Code gilt für Aufenthalte vom 1. April bis 30. September 2027.", 'pop.cta':"Angebot ansehen",
       'nav.terrain':"Gelände",'nav.map':"Geländeplan", 'nav.rooms':"Zimmer", 'nav.groups':"Gruppen", 'nav.area':"Umgebung entdecken", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ökosystem M&K", 'nav.contact':"Kontakt", 'nav.book':"Buchen",
       'hero.h1':"Dom Wypoczynkowy Simurg",
