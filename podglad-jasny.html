@@ -40,6 +40,15 @@
 .wa-float:hover{transform:scale(1.07)}
 @media print{.wa-float{display:none}}
 .ud-ev{margin-top:14px;text-align:center;color:var(--muted);font-size:.95rem}
+/* RUCH v1 (wzór Natura Resort): miekkie pojawianie sekcji, oddech hero, zoom kafelkow */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+.hslide{animation:heroFade 56s ease-in-out infinite,kb 56s ease-in-out infinite}
+@keyframes kb{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+.ud-tile img{transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+.ud-tile:hover img{transform:scale(1.06)}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}.hslide{animation:heroFade 56s ease-in-out infinite}}
+
 </style>
     <style>
       :root{
@@ -2771,5 +2780,14 @@
         };
       })();
     </script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.sec-head,.ud-tile,article.oferta,article.route,.grp-gal figure');
+  if(!('IntersectionObserver' in window)||!els.length) return;
+  els.forEach(function(el,i){ el.classList.add('rv'); el.style.transitionDelay=((i%4)*60)+'ms'; });
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body></body>
 </html>
