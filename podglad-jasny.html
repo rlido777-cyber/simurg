@@ -496,6 +496,51 @@
       .atut h3{color:var(--text)}
       .kino-cap p{color:#F5ECD2;text-shadow:0 2px 16px rgba(0,0,0,.9),0 0 44px rgba(0,0,0,.6)}
       .kino-facts div{background:#FFFFFF}
+      /* --- ADOPCJA NATURA: oferty, popup, pasek mobilny, galeria kart --- */
+      .oferty-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+      @media(max-width:1100px){.oferty-grid{grid-template-columns:1fr 1fr}}
+      @media(max-width:560px){.oferty-grid{grid-template-columns:1fr}}
+      .oferta{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(28,36,52,.25);display:flex;flex-direction:column}
+      .oferta img{width:100%;height:170px;object-fit:cover}
+      .oferta .o-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
+      .oferta .o-tag{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
+      .oferta h3{font-size:23px;line-height:1.15}
+      .oferta .o-meta{font-size:13.5px;color:var(--muted);line-height:1.5}
+      .oferta .o-meta strong{color:var(--text)}
+      .oferta p{font-size:14.5px;color:var(--muted);margin:0;flex:1}
+      .oferta .btn{margin-top:10px;align-self:flex-start}
+      .oferta .o-code{display:inline-flex;align-items:center;gap:10px;border:1.5px dashed var(--gold);border-radius:10px;padding:7px 13px;font-weight:800;letter-spacing:.12em;color:var(--text);background:var(--surface-2)}
+      .mbar{display:none}
+      @media(max-width:900px){
+        .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;box-shadow:0 -10px 30px rgba(28,36,52,.18)}
+        .mbar a{flex:1;text-align:center;padding:15px 10px;font-weight:800;font-size:15.5px;text-decoration:none}
+        .mbar .call{background:#fff;color:var(--text);border-top:1px solid var(--line)}
+        .mbar .book{background:linear-gradient(180deg,#DCB961,#C39C40);color:#181106}
+        body{padding-bottom:54px}
+      }
+      .popup-ov{position:fixed;inset:0;z-index:200;background:rgba(20,26,40,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+      .popup-ov.open{display:flex}
+      .popup{background:#fff;border-radius:20px;max-width:430px;width:100%;overflow:hidden;box-shadow:0 60px 120px -40px rgba(10,15,30,.6);position:relative;animation:popIn .5s var(--ease)}
+      @keyframes popIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+      .popup .p-img{position:relative}
+      .popup .p-img img{width:100%;height:200px;object-fit:cover}
+      .popup .p-badge{position:absolute;top:14px;left:14px;background:linear-gradient(180deg,#DCB961,#C39C40);color:#181106;font-weight:800;border-radius:999px;padding:7px 14px;font-size:14px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+      .popup .p-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.92);font-size:19px;cursor:pointer;line-height:1}
+      .popup .p-body{padding:24px 26px 28px}
+      .popup .p-tag{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
+      .popup h3{font-size:27px;line-height:1.12;margin:8px 0 10px}
+      .popup p{font-size:14.5px;color:var(--muted);margin:0 0 14px}
+      .popup .p-code{display:flex;gap:10px;align-items:stretch;margin:0 0 12px}
+      .popup .p-code .code{flex:1;border:1.5px dashed var(--gold);border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.16em;font-size:17px;padding:11px;background:var(--surface-2)}
+      .popup .p-code button{border:none;border-radius:11px;background:var(--surface-3);font-weight:700;padding:0 16px;cursor:pointer;font-size:14px}
+      .popup .p-dates{font-size:13px;color:var(--muted);margin:0 0 18px}
+      .popup .btn{width:100%}
+      .grupy-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+      @media(max-width:760px){.grupy-gal{grid-template-columns:1fr 1fr}}
+      .grupy-gal a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 34px -22px rgba(28,36,52,.35)}
+      .grupy-gal img{width:100%;height:auto;display:block;transition:transform .5s var(--ease)}
+      .grupy-gal a:hover img{transform:scale(1.03)}
+
       .hero .btn.ghost{background:rgba(13,20,36,.38);color:#F3F0E8;border-color:rgba(255,255,255,.35)}
       .hero .btn.ghost:hover{color:#E2C078;border-color:rgba(201,162,75,.65)}
     </style>
@@ -530,7 +575,7 @@
     </header>
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="rezerwacja">
       <div class="hero-slides">
         <div class="hslide"><img src="assets/a51.webp" alt="Simurg z lotu ptaka — budynek, basen i boisko Orlik w jednym kadrze" data-i18n-alt="alt.heroA" fetchpriority="high" /></div>
         <div class="hslide"><img src="assets/a58.webp" alt="Basen Simurga z leżakami i parasolami, a za nim budynek — jasny, całościowy kadr za dnia" data-i18n-alt="alt.heroG" /></div>
@@ -787,7 +832,61 @@
     </section>
 
     <!-- GRUPY -->
-    <section class="blk alt-bg" id="grupy">
+    
+    <!-- OFERTY I PROMOCJE (adopcja wzoru Natura Resort) -->
+    <section class="blk" id="oferty">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>Oferty i promocje</h2>
+          <p>Aktualne propozycje pobytów — każda z terminem i zasadami, jak w dobrych resortach. Rezerwacja bezpośrednia zawsze wypada najkorzystniej.</p>
+        </div>
+        <div class="oferty-grid">
+          <article class="oferta">
+            <img src="assets/o1.jpg" alt="Basen w ogrodzie Simurga" loading="lazy" />
+            <div class="o-body">
+              <span class="o-tag">W sezonie</span>
+              <h3>Pobyt ze śniadaniem</h3>
+              <p class="o-meta">Termin: <strong>30.04–31.08.2027</strong><br />Min. pobyt: <strong>1 noc</strong></p>
+              <p>W szczycie sezonu śniadanie jest wliczone w cenę każdego pobytu — bez dopłat i bez gwiazdek.</p>
+              <a class="btn" href="#rezerwacja">Sprawdź termin</a>
+            </div>
+          </article>
+          <article class="oferta">
+            <img src="assets/o3.jpg" alt="Budynek Domu Wypoczynkowego Simurg" loading="lazy" />
+            <div class="o-body">
+              <span class="o-tag">Tylko bezpośrednio</span>
+              <h3>Rezerwuj taniej o 10%</h3>
+              <p class="o-meta">Termin: <strong>cały sezon 2027</strong><br />Kod: <span class="o-code">SIMURG10</span></p>
+              <p>Rezerwując na tej stronie lub telefonicznie, płacisz 10% mniej niż na Booking.com. Kod podaj przy rezerwacji.</p>
+              <a class="btn" href="#rezerwacja">Rezerwuj taniej</a>
+            </div>
+          </article>
+          <article class="oferta">
+            <img src="assets/o2.jpg" alt="Simurg i okolica z lotu ptaka" loading="lazy" />
+            <div class="o-body">
+              <span class="o-tag">Długi weekend</span>
+              <h3>Majówka nad Wisłą</h3>
+              <p class="o-meta">Termin: <strong>29.04–3.05.2027</strong><br />Min. pobyt: <strong>3 noce</strong></p>
+              <p>Przy pobycie od 4 nocy dokładamy wieczór przy ognisku z kiełbaskami — gratis, dla całej ekipy.</p>
+              <a class="btn" href="#rezerwacja">Sprawdź termin</a>
+            </div>
+          </article>
+          <article class="oferta">
+            <img src="assets/o4.jpg" alt="Basen Simurga z góry" loading="lazy" />
+            <div class="o-body">
+              <span class="o-tag">Poza szczytem</span>
+              <h3>7. noc gratis</h3>
+              <p class="o-meta">Termin: <strong>kwiecień i wrzesień 2027</strong><br />Min. pobyt: <strong>7 nocy</strong></p>
+              <p>Zostajesz tydzień — płacisz za sześć nocy. Cisza lasu i pusta plaża w pakiecie.</p>
+              <a class="btn" href="#rezerwacja">Sprawdź termin</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<section class="blk alt-bg" id="grupy">
       <div class="wrap">
         <div class="grupy-grid">
           <div>
@@ -887,7 +986,21 @@
               <div class="g-dl">
                 <a class="btn ghost small" href="assets/a06.pdf" download data-i18n="grp.dl1">Oferta dla grup 2026 (PDF)</a>
                 <a class="btn ghost small" href="assets/a07.pdf" download data-i18n="grp.dl2">Rozpiska pokoi (PDF)</a>
+              </div><a class="btn ghost small" href="assets/a07.pdf" download data-i18n="grp.dl2">Rozpiska pokoi (PDF)</a>
               </div>
+              <h3 class="g-sub" style="margin-top:30px">Oferta grupowa w kartach — do wglądu</h3>
+              <div class="grupy-gal">
+                <a href="assets/g01.jpg" target="_blank" rel="noopener"><img src="assets/g01.jpg" alt="Karta: cały ośrodek tylko dla Twojej grupy" loading="lazy" /></a>
+                <a href="assets/g02.jpg" target="_blank" rel="noopener"><img src="assets/g02.jpg" alt="Karta: obiekt na wyłączność" loading="lazy" /></a>
+                <a href="assets/g03.jpg" target="_blank" rel="noopener"><img src="assets/g03.jpg" alt="Karta: pokoje" loading="lazy" /></a>
+                <a href="assets/g04.jpg" target="_blank" rel="noopener"><img src="assets/g04.jpg" alt="Karta: teren" loading="lazy" /></a>
+                <a href="assets/g04b.jpg" target="_blank" rel="noopener"><img src="assets/g04b.jpg" alt="Karta: wszystko na miejscu" loading="lazy" /></a>
+                <a href="assets/g05.jpg" target="_blank" rel="noopener"><img src="assets/g05.jpg" alt="Karta: kuchnia" loading="lazy" /></a>
+                <a href="assets/g06.jpg" target="_blank" rel="noopener"><img src="assets/g06.jpg" alt="Karta: okolica" loading="lazy" /></a>
+                <a href="assets/g08.jpg" target="_blank" rel="noopener"><img src="assets/g08.jpg" alt="Karta: warunki" loading="lazy" /></a>
+                <a href="assets/g09.jpg" target="_blank" rel="noopener"><img src="assets/g09.jpg" alt="Karta: kontakt" loading="lazy" /></a>
+              </div>
+
             </div>
           </div>
         </div>
@@ -2518,5 +2631,55 @@
 </script>
 <a class="wa-float" href="https://wa.me/48501338585" target="_blank" rel="noopener" aria-label="Napisz do nas na WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <script defer src="/_vercel/insights/script.js"></script>
-</body>
+
+    <!-- PASEK MOBILNY (adopcja Natura Resort) -->
+    <div class="mbar">
+      <a class="call" href="tel:+48501338585">Zadzwoń</a>
+      <a class="book" href="#rezerwacja">Rezerwacja</a>
+    </div>
+
+    <!-- POPUP PROMOCJI (adopcja Natura Resort) -->
+    <div class="popup-ov" id="promoPop" role="dialog" aria-modal="true" aria-label="Promocja">
+      <div class="popup">
+        <div class="p-img">
+          <img src="assets/o2.jpg" alt="Simurg z lotu ptaka" />
+          <span class="p-badge">−10% bezpośrednio</span>
+          <button class="p-x" id="promoX" aria-label="Zamknij">×</button>
+        </div>
+        <div class="p-body">
+          <span class="p-tag">Sezon 2027 otwarty</span>
+          <h3>Rezerwuj bezpośrednio i płać 10% mniej</h3>
+          <p>Zarezerwuj pobyt na naszej stronie lub telefonicznie, podaj kod i odbierz 10% rabatu wobec cen Booking.com.</p>
+          <div class="p-code">
+            <span class="code" id="promoCode">SIMURG10</span>
+            <button id="promoCopy" type="button">Kopiuj</button>
+          </div>
+          <p class="p-dates">Kod obejmuje pobyty od 1 kwietnia do 30 września 2027.</p>
+          <a class="btn" href="#rezerwacja" id="promoCta">Sprawdź ofertę</a>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var ov=document.getElementById('promoPop');
+        if(!ov) return;
+        function close(){ ov.classList.remove('open'); }
+        document.getElementById('promoX').addEventListener('click', close);
+        document.getElementById('promoCta').addEventListener('click', close);
+        ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+        var cp=document.getElementById('promoCopy');
+        cp.addEventListener('click', function(){
+          var code=document.getElementById('promoCode').textContent.trim();
+          function done(){ cp.textContent='Skopiowano ✓'; setTimeout(function(){ cp.textContent='Kopiuj'; }, 2200); }
+          if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(done, done); } else { done(); }
+        });
+        try{
+          if(!sessionStorage.getItem('simurgPromoSeen')){
+            setTimeout(function(){ ov.classList.add('open'); sessionStorage.setItem('simurgPromoSeen','1'); }, 6500);
+          }
+        }catch(e){}
+      })();
+    </script>
+</body></body>
 </html>
