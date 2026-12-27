@@ -48,6 +48,13 @@
 .ud-tile img{transition:transform .9s cubic-bezier(.22,.61,.36,1)}
 .ud-tile:hover img{transform:scale(1.06)}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}.hslide{animation:heroFade 56s ease-in-out infinite}}
+/* Karuzela pokoi na telefonie: przesuwanie w bok zamiast dlugiego scrolla (wzór Natura + uwaga Dominika) */
+@media (max-width:900px){
+  .rooms-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none}
+  .rooms-grid::-webkit-scrollbar{display:none}
+  .rooms-grid .room-card{flex:0 0 82%;scroll-snap-align:start}
+}
+
 
 </style>
     <style>
@@ -2430,9 +2437,9 @@
           return;
         }
       }
-      var pm = h.match(/^#\/(regulamin|platnosci|prywatnosc)$/);
+      var pm = h.match(/^#\/(regulamin|platnosci|prywatnosc|polityka-prywatnosci)$/);
       if (pm) {
-        renderPage(pm[1]);
+        renderPage(pm[1] === 'polityka-prywatnosci' ? 'prywatnosc' : pm[1]);
         homeView.style.display = 'none';
         roomView.style.display = 'none';
         roomView.innerHTML = '';
