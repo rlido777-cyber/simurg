@@ -496,6 +496,9 @@
       .atut h3{color:var(--text)}
       .kino-cap p{color:#F5ECD2;text-shadow:0 2px 16px rgba(0,0,0,.9),0 0 44px rgba(0,0,0,.6)}
       .kino-facts div{background:#FFFFFF}
+      .bookbar .bb-field label{color:#E2C078}
+      .bb-field input,.bb-field select{color:#F3F0E8}
+      .bb-field select option{background:#101828;color:#F3F0E8}
       /* --- ADOPCJA NATURA: oferty, popup, pasek mobilny, galeria kart --- */
       .oferty-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
       @media(max-width:1100px){.oferty-grid{grid-template-columns:1fr 1fr}}
@@ -1296,6 +1299,7 @@
     })();
 
     var ENGINE = "https://booking.mobile-calendar.com/?id=1676b0b11c8aeb7487250542899388fd22a7";
+    var ENGINE_LIVE = false; /* BRAMKA: ustaw true przy aktywacji silnika (pakiet P24, pon. 29.12) */
 
     /* ---------------- JĘZYKI PL / EN / DE ---------------- */
     var LANG = 'pl';
@@ -2726,6 +2730,26 @@
             setTimeout(function(){ ov.classList.add('open'); sessionStorage.setItem('simurgPromoSeen','1'); }, 6500);
           }
         }catch(e){}
+      })();
+    </script>
+
+    <script>
+      /* BRAMKA SILNIKA — do zdjęcia przy aktywacji P24 (pon. 29.12): ENGINE_LIVE=true */
+      (function(){
+        if (window.ENGINE_LIVE) return;
+        function note(){
+          var t = document.querySelector('.engine-note');
+          if (t){ t.scrollIntoView({behavior:'smooth', block:'center'}); t.style.transition='background .4s'; var b=t.style.background; t.style.background='rgba(201,162,75,.35)'; setTimeout(function(){ t.style.background=b; }, 1600); }
+        }
+        document.addEventListener('click', function(e){
+          var a = e.target.closest ? e.target.closest('a[href*="booking.mobile-calendar.com"]') : null;
+          if (a){ e.preventDefault(); note(); }
+        }, true);
+        var wo = window.open;
+        window.open = function(u){
+          if (typeof u === 'string' && u.indexOf('booking.mobile-calendar.com') > -1){ note(); return null; }
+          return wo.apply(window, arguments);
+        };
       })();
     </script>
 </body></body>
