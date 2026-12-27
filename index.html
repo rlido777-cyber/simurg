@@ -35,18 +35,18 @@
 .soc a svg{width:17px;height:17px;fill:#C9A24B;transition:fill .25s ease}
 .soc a:hover{background:#C9A24B}
 .soc a:hover svg{fill:#0B1220}
-.wa-float{position:fixed;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;background:#0B1220;border:1px solid rgba(201,162,75,.7);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.5);z-index:60;transition:transform .25s ease}
+.wa-float{position:fixed;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;background:#0B1220;border:1px solid rgba(201,162,75,.7);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(28,36,52,.2);z-index:60;transition:transform .25s ease}
 .wa-float svg{width:26px;height:26px;fill:#E8D9A8}
 .wa-float:hover{transform:scale(1.07)}
 @media print{.wa-float{display:none}}
 </style>
     <style>
       :root{
-        --bg:#090D17; --bg-2:#0C1220; --surface:#111A2C; --surface-2:#0A101E; --surface-3:#182540;
-        --gold:#C9A24B; --gold-2:#E2C078; --champagne:#EDDFB4;
-        --water:#8FB0D1; --text:#F3F0E8; --muted:#9AA7C0;
-        --line:rgba(154,167,192,.16); --line-strong:rgba(201,162,75,.48);
-        --glass-brd:rgba(255,255,255,.13);
+        --bg:#FAF7F0; --bg-2:#F4EEE1; --surface:#FFFFFF; --surface-2:#FDFBF6; --surface-3:#EFE7D3;
+        --gold:#B8912F; --gold-2:#96762A; --champagne:#8A6D2F;
+        --water:#2F5D8A; --text:#1C2434; --muted:#5B6579;
+        --line:rgba(28,36,52,.14); --line-strong:rgba(184,145,47,.55);
+        --glass-brd:rgba(28,36,52,.12);
         --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
         --ease:cubic-bezier(.22,1,.36,1);
       }
@@ -63,27 +63,27 @@
       section[id],div[id="grupy"]{scroll-margin-top:88px}
 
       /* ---------- pasek górny: szkło ---------- */
-      header.topbar{position:sticky;top:0;z-index:60;background:rgba(8,12,22,.68);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border-bottom:1px solid rgba(255,255,255,.07);box-shadow:0 12px 40px -18px rgba(0,0,0,.6)}
+      header.topbar{position:sticky;top:0;z-index:60;background:rgba(250,247,240,.85);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border-bottom:1px solid rgba(28,36,52,.08);box-shadow:0 12px 40px -18px rgba(28,36,52,.25)}
       .topbar-in{display:flex;align-items:center;gap:20px;height:74px}
       .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--text);min-height:44px}
       .brand img{height:54px;width:auto;object-fit:contain}
       .brand .bname{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.03em;line-height:1.05}
       .brand .bsub{font-size:10.5px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
       nav.mainnav{margin-left:auto;display:flex;gap:2px}
-      nav.mainnav a{color:rgba(243,240,232,.88);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:8px;display:inline-flex;align-items:center;position:relative;transition:color .3s var(--ease)}
+      nav.mainnav a{color:rgba(28,36,52,.88);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:8px;display:inline-flex;align-items:center;position:relative;transition:color .3s var(--ease)}
       nav.mainnav a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
       nav.mainnav a:hover{color:var(--gold-2)}
       nav.mainnav a:hover::after{transform:scaleX(1)}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#DCB961,#C39C40);color:#181106;font-weight:800;font-size:15px;letter-spacing:.01em;text-decoration:none;border:none;border-radius:11px;padding:13px 24px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(201,162,75,.55),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .35s var(--ease),box-shadow .35s var(--ease),filter .35s var(--ease)}
       .btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 18px 36px -12px rgba(201,162,75,.6),inset 0 1px 0 rgba(255,255,255,.4)}
       .btn:active{transform:translateY(0)}
-      .btn.ghost{background:rgba(255,255,255,.045);color:var(--text);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+      .btn.ghost{background:rgba(28,36,52,.045);color:var(--text);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
       .btn.ghost:hover{border-color:rgba(201,162,75,.65);color:var(--gold-2);filter:none}
       .btn.small{padding:10px 18px;font-size:14px}
       .topbar .btn{margin-left:8px;white-space:nowrap}
-      .burger{display:none;margin-left:auto;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;color:var(--text);width:44px;height:44px;cursor:pointer;font-size:20px;line-height:1}
+      .burger{display:none;margin-left:auto;background:rgba(28,36,52,.04);border:1px solid var(--line);border-radius:10px;color:var(--text);width:44px;height:44px;cursor:pointer;font-size:20px;line-height:1}
       @media (max-width:900px){
-        nav.mainnav{display:none;position:absolute;top:74px;left:0;right:0;background:rgba(10,15,27,.96);backdrop-filter:blur(22px);flex-direction:column;padding:12px 24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+        nav.mainnav{display:none;position:absolute;top:74px;left:0;right:0;background:rgba(253,251,246,.97);backdrop-filter:blur(22px);flex-direction:column;padding:12px 24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
         nav.mainnav.open{display:flex}
         nav.mainnav a{padding:13px 4px;border-bottom:1px solid var(--line)}
         nav.mainnav a::after{display:none}
@@ -158,7 +158,7 @@
       .mapa-logo{width:118px;height:auto;flex:none;filter:drop-shadow(0 14px 30px rgba(0,0,0,.6))}
       .mapa-head .sec-head{margin-bottom:0}
       @media (max-width:640px){ .mapa-head{flex-direction:column;gap:20px} .mapa-logo{width:96px} }
-      .mapa-frame{border:1px solid var(--line-strong);border-radius:20px;overflow:hidden;box-shadow:0 44px 90px -38px rgba(0,0,0,.8);background:var(--surface-2)}
+      .mapa-frame{border:1px solid var(--line-strong);border-radius:20px;overflow:hidden;box-shadow:0 44px 90px -38px rgba(28,36,52,.2);background:var(--surface-2)}
       .mapa-frame img{width:100%;height:auto}
       .punkty-h{font-family:var(--serif);font-size:29px;font-weight:600;color:var(--gold-2);margin:56px 0 6px;display:flex;align-items:center;gap:18px}
       .punkty-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,162,75,.45),rgba(201,162,75,0))}
@@ -183,7 +183,7 @@
       .grupy-eve{margin-top:60px}
       .eve-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;margin-top:26px}
       .eve-grid figure{margin:0}
-      .eve-grid .eve-ph{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 56px -30px rgba(0,0,0,.7)}
+      .eve-grid .eve-ph{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 56px -30px rgba(28,36,52,.2)}
       .eve-grid img{width:100%;height:330px;object-fit:cover;filter:saturate(.97);transition:transform 1.6s var(--ease)}
       .eve-grid figure:hover img{transform:scale(1.04)}
       .eve-grid figcaption{font-family:var(--serif);font-style:italic;font-size:16.5px;color:var(--muted);margin-top:11px;line-height:1.4}
@@ -197,7 +197,7 @@
       .room-card .ph{position:relative;overflow:hidden;display:block}
       .room-card .ph img{width:100%;height:238px;object-fit:cover;filter:saturate(.94) contrast(1.03);transition:transform 1.6s var(--ease),filter .8s var(--ease)}
       .room-card:hover .ph img{transform:scale(1.055);filter:saturate(1.02) contrast(1.03)}
-      .room-card .ph .rnum{position:absolute;left:14px;bottom:12px;background:rgba(9,13,23,.55);border:1px solid var(--glass-brd);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--gold-2);font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:999px;letter-spacing:.08em}
+      .room-card .ph .rnum{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.78);border:1px solid var(--glass-brd);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--gold-2);font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:999px;letter-spacing:.08em}
       .room-card .rc-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
       .room-card h3{font-size:27px;font-weight:600;line-height:1.22}
       .room-card .rc-meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:14px}
@@ -210,8 +210,8 @@
       @media (max-width:620px){ .room-card,.room-card.wide{grid-column:span 12} }
 
       /* ---------- kino ---------- */
-      .kino{background:#05080F}
-      .kino-frame{position:relative;border:1px solid rgba(201,162,75,.32);border-radius:8px;overflow:hidden;aspect-ratio:21/9;background:#000;box-shadow:0 50px 110px -40px rgba(0,0,0,.9)}
+      .kino{background:var(--bg-2)}
+      .kino-frame{position:relative;border:1px solid rgba(201,162,75,.32);border-radius:8px;overflow:hidden;aspect-ratio:21/9;background:#000;box-shadow:0 50px 110px -40px rgba(28,36,52,.2)}
       .kino-frame .slide{position:absolute;inset:0;opacity:0;animation:kinoFade 24s infinite}
       .kino-frame .slide img{width:100%;height:100%;object-fit:cover;animation:kinoPan 24s infinite}
       .kino-frame .slide:nth-child(2){animation-delay:8s}.kino-frame .slide:nth-child(2) img{animation-delay:8s}
@@ -232,7 +232,7 @@
       @media (prefers-reduced-motion:reduce){ .kino-frame .slide,.kino-frame .slide img{animation:none} .kino-frame .slide:first-child{opacity:1} .hslide,.hslide img{animation:none} .hslide:first-child{opacity:1} }
 
       /* ---------- trasy ---------- */
-      .route{display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:28px;box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+      .route{display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:28px;box-shadow:0 24px 50px -30px rgba(28,36,52,.2)}
       .route:nth-child(even of .route){direction:rtl}
       .route:nth-child(even of .route) > *{direction:ltr}
       .route .r-map{position:relative;min-height:300px}
@@ -242,7 +242,7 @@
       .route .r-body{padding:32px 36px}
       .route h3{font-size:30px;font-weight:600;margin-bottom:8px}
       .route .r-desc{color:var(--muted);margin:0 0 18px;font-size:15.5px}
-      .modes{display:inline-flex;background:rgba(255,255,255,.04);border:1px solid var(--glass-brd);border-radius:999px;padding:4px;gap:2px;margin-bottom:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+      .modes{display:inline-flex;background:rgba(28,36,52,.04);border:1px solid var(--glass-brd);border-radius:999px;padding:4px;gap:2px;margin-bottom:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
       .modes button{background:transparent;border:none;color:var(--muted);font-family:var(--sans);font-weight:700;font-size:14px;padding:8px 17px;border-radius:999px;cursor:pointer;min-height:38px;transition:background .3s var(--ease),color .3s var(--ease)}
       .modes button.on{background:linear-gradient(180deg,#DCB961,#C39C40);color:#181106}
       .modes button:disabled{opacity:.32;cursor:default}
@@ -264,11 +264,11 @@
       .grupy-facts li{display:flex;gap:16px;padding:15px 0;border-top:1px solid var(--line)}
       .grupy-facts strong{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--gold-2);min-width:86px;line-height:1.2}
       .grupy-facts span{color:var(--muted);font-size:15px}
-      form.grupy-form{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--surface);border:1px solid var(--glass-brd);border-radius:20px;padding:32px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+      form.grupy-form{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--surface);border:1px solid var(--glass-brd);border-radius:20px;padding:32px;box-shadow:0 30px 60px -30px rgba(28,36,52,.2),inset 0 1px 0 rgba(255,255,255,.06)}
       .f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
       .f-field{margin-bottom:16px}
       .f-field label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
-      .f-field input,.f-field textarea,.f-field select{width:100%;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:11px;color:var(--text);font-family:var(--sans);font-size:15.5px;padding:12px 14px;min-height:48px;color-scheme:dark;transition:border-color .3s var(--ease)}
+      .f-field input,.f-field textarea,.f-field select{width:100%;background:rgba(28,36,52,.035);border:1px solid var(--line);border-radius:11px;color:var(--text);font-family:var(--sans);font-size:15.5px;padding:12px 14px;min-height:48px;color-scheme:dark;transition:border-color .3s var(--ease)}
       .f-field textarea{min-height:96px;resize:vertical}
       .f-field input:focus,.f-field textarea:focus,.f-field select:focus{outline:2px solid var(--gold);outline-offset:0;border-color:transparent}
       .form-note{font-size:13.5px;color:var(--muted);margin-top:14px}
@@ -280,14 +280,14 @@
       .score-big .n{font-family:var(--serif);font-size:76px;font-weight:500;color:var(--gold-2);line-height:1}
       .bars{margin-top:26px}
       .bar-row{display:grid;grid-template-columns:130px 1fr 44px;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
-      .bar-track{height:5px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+      .bar-track{height:5px;background:rgba(28,36,52,.07);border-radius:99px;overflow:hidden}
       .bar-fill{height:100%;background:linear-gradient(90deg,#A8832F,var(--gold-2));border-radius:99px}
       .bar-row .v{text-align:right;font-weight:800}
       .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
       .ig-grid a{border-radius:16px;overflow:hidden;position:relative;display:block}
       .ig-grid img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.95);transition:transform 1.4s var(--ease),filter .8s var(--ease)}
       .ig-grid a:hover img{transform:scale(1.06);filter:saturate(1.03)}
-      .ig-grid .ig-tag{position:absolute;left:10px;bottom:10px;background:rgba(9,13,23,.55);border:1px solid var(--glass-brd);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--text);font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px}
+      .ig-grid .ig-tag{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.78);border:1px solid var(--glass-brd);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--text);font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px}
       @media (max-width:900px){ .opinie-grid{grid-template-columns:1fr;gap:36px} }
 
       /* ---------- ekosystem ---------- */
@@ -332,7 +332,7 @@
       .foot-legal a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0}
       .foot-legal a:hover{color:var(--gold-2)}
       .pay-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-      .pay-chip{border:1px solid var(--glass-brd);background:rgba(255,255,255,.04);border-radius:9px;padding:6px 13px;font-size:13px;font-weight:800;color:var(--text);letter-spacing:.02em}
+      .pay-chip{border:1px solid var(--glass-brd);background:rgba(28,36,52,.04);border-radius:9px;padding:6px 13px;font-size:13px;font-weight:800;color:var(--text);letter-spacing:.02em}
       @media (max-width:900px){ .foot-cols{grid-template-columns:1fr;gap:26px} }
       .engine-note{font-size:13.5px;color:#AEB9CF;margin:16px 0 0;max-width:62ch}
       .engine-note strong{color:var(--gold-2);font-weight:700}
@@ -365,7 +365,7 @@
       .room-hero .rh-nr{color:var(--gold-2);font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
       .room-hero .rh-desc{color:#CBD6E8;font-size:17px;margin:18px 0 0}
       .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
-      .chip{border:1px solid var(--glass-brd);background:rgba(255,255,255,.04);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;color:var(--text)}
+      .chip{border:1px solid var(--glass-brd);background:rgba(28,36,52,.04);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;color:var(--text)}
       .chip.gold{border-color:var(--line-strong);color:var(--gold-2)}
       .room-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;padding:60px 0 96px;align-items:start}
       .room-gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -377,10 +377,10 @@
       .room-about h2{font-size:34px;font-weight:500;margin-bottom:14px}
       .room-about p{color:var(--muted);margin:0 0 14px}
       /* panel rezerwacji pokoju — szkło ze złotą krawędzią */
-      .book-panel{background:linear-gradient(165deg,rgba(27,40,68,.88),rgba(12,19,34,.94));border:1px solid var(--line-strong);border-radius:20px;padding:30px;position:sticky;top:96px;backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);box-shadow:0 40px 80px -34px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.09)}
+      .book-panel{background:linear-gradient(165deg,rgba(27,40,68,.88),rgba(12,19,34,.94));border:1px solid var(--line-strong);border-radius:20px;padding:30px;position:sticky;top:96px;backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);box-shadow:0 40px 80px -34px rgba(28,36,52,.2),inset 0 1px 0 rgba(255,255,255,.09)}
       .book-panel h3{font-size:28px;font-weight:600;margin-bottom:6px}
       .book-panel .bp-sub{color:var(--muted);font-size:14.5px;margin:0 0 20px}
-      .book-panel .f-field input,.book-panel .f-field select{background:rgba(255,255,255,.045)}
+      .book-panel .f-field input,.book-panel .f-field select{background:rgba(28,36,52,.045)}
       .book-panel .btn{width:100%;padding:16px;font-size:16px}
       .bp-perks{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
       .bp-perks li{padding:6px 0 6px 24px;position:relative;font-size:14.5px;color:#CBD6E8}
@@ -389,7 +389,7 @@
       @media (max-width:900px){ .room-hero{grid-template-columns:1fr} .room-hero .rh-img{min-height:280px;height:280px} .room-hero .rh-side{padding:30px 24px 40px} .room-cols{grid-template-columns:1fr;gap:36px;padding:36px 0 70px} .book-panel{position:static} }
       @media (max-width:900px){ .kontakt-grid{grid-template-columns:1fr;gap:36px} }
       /* ---------- przełącznik języków ---------- */
-      .lang-switch{display:flex;gap:2px;margin-left:10px;border:1px solid var(--glass-brd);background:rgba(255,255,255,.03);border-radius:999px;padding:3px;flex:none}
+      .lang-switch{display:flex;gap:2px;margin-left:10px;border:1px solid var(--glass-brd);background:rgba(28,36,52,.03);border-radius:999px;padding:3px;flex:none}
       .lang-switch button{background:transparent;border:none;color:var(--muted);font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.05em;padding:7px 11px;border-radius:999px;cursor:pointer;min-height:34px;transition:background .3s var(--ease),color .3s var(--ease)}
       .lang-switch button.on{background:linear-gradient(180deg,#DCB961,#C39C40);color:#181106}
       @media (max-width:900px){ .lang-switch{margin-left:6px} .lang-switch button{padding:7px 8px} }
@@ -476,6 +476,76 @@
       }
 
     </style>
+  
+    <style>
+      /* PODGLĄD JASNY: tekst na zdjęciach zostaje jasny, reszta strony jasna */
+      .hero{color:#F3F0E8}
+      .hero h1{color:#F3F0E8}
+      .hero h1 em{color:#E2C078}
+      .hero p.lead{color:#DDE3EE}
+      .hero-note{color:#C6CFDF}
+      .hero-note strong{color:#E2C078}
+      .engine-note{color:#C6CFDF}
+      .engine-note strong{color:#E2C078}
+      .badge{background:rgba(13,20,36,.5)}
+      .badge .blab{color:#B9C4D8}
+      .badge .blab strong{color:#F3F0E8}
+      .badge .score{color:#E2C078}
+      .room-hero{color:#F3F0E8}
+      .room-hero .rh-desc{color:#CBD6E8}
+      .atut h3{color:var(--text)}
+      .kino-cap p{color:#F5ECD2;text-shadow:0 2px 16px rgba(0,0,0,.9),0 0 44px rgba(0,0,0,.6)}
+      .kino-facts div{background:#FFFFFF}
+      /* --- ADOPCJA NATURA: oferty, popup, pasek mobilny, galeria kart --- */
+      .oferty-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+      .oferty-grid.two{grid-template-columns:1fr 1fr;max-width:920px}
+      @media(max-width:560px){.oferty-grid.two{grid-template-columns:1fr}}
+      @media(max-width:1100px){.oferty-grid{grid-template-columns:1fr 1fr}}
+      @media(max-width:560px){.oferty-grid{grid-template-columns:1fr}}
+      .oferta{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(28,36,52,.25);display:flex;flex-direction:column}
+      .oferta img{width:100%;height:170px;object-fit:cover}
+      .oferta .o-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
+      .oferta .o-tag{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
+      .oferta h3{font-size:23px;line-height:1.15}
+      .oferta .o-meta{font-size:13.5px;color:var(--muted);line-height:1.5}
+      .oferta .o-meta strong{color:var(--text)}
+      .oferta p{font-size:14.5px;color:var(--muted);margin:0;flex:1}
+      .oferta .btn{margin-top:10px;align-self:flex-start}
+      .oferta .o-code{display:inline-flex;align-items:center;gap:10px;border:1.5px dashed var(--gold);border-radius:10px;padding:7px 13px;font-weight:800;letter-spacing:.12em;color:var(--text);background:var(--surface-2)}
+      .mbar{display:none}
+      @media(max-width:900px){
+        .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;box-shadow:0 -10px 30px rgba(28,36,52,.18)}
+        .mbar a{flex:1;text-align:center;padding:15px 10px;font-weight:800;font-size:15.5px;text-decoration:none}
+        .mbar .call{background:#fff;color:var(--text);border-top:1px solid var(--line)}
+        .mbar .book{background:linear-gradient(180deg,#DCB961,#C39C40);color:#181106}
+        body{padding-bottom:54px}
+      }
+      .popup-ov{position:fixed;inset:0;z-index:200;background:rgba(20,26,40,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+      .popup-ov.open{display:flex}
+      .popup{background:#fff;border-radius:20px;max-width:430px;width:100%;overflow:hidden;box-shadow:0 60px 120px -40px rgba(10,15,30,.6);position:relative;animation:popIn .5s var(--ease)}
+      @keyframes popIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+      .popup .p-img{position:relative}
+      .popup .p-img img{width:100%;height:200px;object-fit:cover}
+      .popup .p-badge{position:absolute;top:14px;left:14px;background:linear-gradient(180deg,#DCB961,#C39C40);color:#181106;font-weight:800;border-radius:999px;padding:7px 14px;font-size:14px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+      .popup .p-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.92);font-size:19px;cursor:pointer;line-height:1}
+      .popup .p-body{padding:24px 26px 28px}
+      .popup .p-tag{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
+      .popup h3{font-size:27px;line-height:1.12;margin:8px 0 10px}
+      .popup p{font-size:14.5px;color:var(--muted);margin:0 0 14px}
+      .popup .p-code{display:flex;gap:10px;align-items:stretch;margin:0 0 12px}
+      .popup .p-code .code{flex:1;border:1.5px dashed var(--gold);border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.16em;font-size:17px;padding:11px;background:var(--surface-2)}
+      .popup .p-code button{border:none;border-radius:11px;background:var(--surface-3);font-weight:700;padding:0 16px;cursor:pointer;font-size:14px}
+      .popup .p-dates{font-size:13px;color:var(--muted);margin:0 0 18px}
+      .popup .btn{width:100%}
+      .grupy-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+      @media(max-width:760px){.grupy-gal{grid-template-columns:1fr 1fr}}
+      .grupy-gal a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 34px -22px rgba(28,36,52,.35)}
+      .grupy-gal img{width:100%;height:auto;display:block;transition:transform .5s var(--ease)}
+      .grupy-gal a:hover img{transform:scale(1.03)}
+
+      .hero .btn.ghost{background:rgba(13,20,36,.38);color:#F3F0E8;border-color:rgba(255,255,255,.35)}
+      .hero .btn.ghost:hover{color:#E2C078;border-color:rgba(201,162,75,.65)}
+    </style>
   </head>
   <body>
 
@@ -507,7 +577,7 @@
     </header>
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="rezerwacja">
       <div class="hero-slides">
         <div class="hslide"><img src="assets/a51.webp" alt="Simurg z lotu ptaka — budynek, basen i boisko Orlik w jednym kadrze" data-i18n-alt="alt.heroA" fetchpriority="high" /></div>
         <div class="hslide"><img src="assets/a58.webp" alt="Basen Simurga z leżakami i parasolami, a za nim budynek — jasny, całościowy kadr za dnia" data-i18n-alt="alt.heroG" /></div>
@@ -764,7 +834,43 @@
     </section>
 
     <!-- GRUPY -->
-    <section class="blk alt-bg" id="grupy">
+    
+    <!-- OFERTY I PROMOCJE (adopcja wzoru Natura Resort) -->
+    <section class="blk" id="oferty">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2 data-i18n="of.h">Oferty i promocje</h2>
+          <p data-i18n="of.p">Aktualne propozycje pobytów — każda z terminem i zasadami, jak w dobrych resortach. Rezerwacja bezpośrednia zawsze wypada najkorzystniej.</p>
+        </div>
+        <div class="oferty-grid two">
+          <article class="oferta">
+            <img src="assets/o1.jpg" alt="Basen w ogrodzie Simurga" loading="lazy" />
+            <div class="o-body">
+              <span class="o-tag" data-i18n="of1.tag">W sezonie</span>
+              <h3 data-i18n="of1.h">Pobyt ze śniadaniem</h3>
+              <p class="o-meta" data-i18n-html="of1.meta">Termin: <strong>30.04–31.08.2027</strong><br />Min. pobyt: <strong>1 noc</strong></p>
+              <p data-i18n="of1.p">W szczycie sezonu śniadanie jest wliczone w cenę każdego pobytu — bez dopłat i bez gwiazdek.</p>
+              <a class="btn" href="#rezerwacja" data-i18n="of.cta">Sprawdź termin</a>
+            </div>
+          </article>
+          <article class="oferta">
+            <img src="assets/o3.jpg" alt="Budynek Domu Wypoczynkowego Simurg" loading="lazy" />
+            <div class="o-body">
+              <span class="o-tag" data-i18n="of2.tag">Tylko bezpośrednio</span>
+              <h3 data-i18n="of2.h">Rezerwuj taniej o 10%</h3>
+              <p class="o-meta" data-i18n-html="of2.meta">Termin: <strong>cały sezon 2027</strong><br />Kod: <span class="o-code">SIMURG10</span></p>
+              <p data-i18n="of2.p">Rezerwując na tej stronie lub telefonicznie, płacisz 10% mniej niż na Booking.com. Kod podaj przy rezerwacji.</p>
+              <a class="btn" href="#rezerwacja" data-i18n="of2.cta">Rezerwuj taniej</a>
+            </div>
+          </article>
+          
+          
+        </div>
+      </div>
+    </section>
+
+<section class="blk alt-bg" id="grupy">
       <div class="wrap">
         <div class="grupy-grid">
           <div>
@@ -864,7 +970,21 @@
               <div class="g-dl">
                 <a class="btn ghost small" href="assets/a06.pdf" download data-i18n="grp.dl1">Oferta dla grup 2026 (PDF)</a>
                 <a class="btn ghost small" href="assets/a07.pdf" download data-i18n="grp.dl2">Rozpiska pokoi (PDF)</a>
+              </div><a class="btn ghost small" href="assets/a07.pdf" download data-i18n="grp.dl2">Rozpiska pokoi (PDF)</a>
               </div>
+              <h3 class="g-sub" style="margin-top:30px" data-i18n="grp.gal">Oferta grupowa w kartach — do wglądu</h3>
+              <div class="grupy-gal">
+                <a href="assets/g01.jpg" target="_blank" rel="noopener"><img src="assets/g01.jpg" alt="Karta: cały ośrodek tylko dla Twojej grupy" loading="lazy" /></a>
+                <a href="assets/g02.jpg" target="_blank" rel="noopener"><img src="assets/g02.jpg" alt="Karta: obiekt na wyłączność" loading="lazy" /></a>
+                <a href="assets/g03.jpg" target="_blank" rel="noopener"><img src="assets/g03.jpg" alt="Karta: pokoje" loading="lazy" /></a>
+                <a href="assets/g04.jpg" target="_blank" rel="noopener"><img src="assets/g04.jpg" alt="Karta: teren" loading="lazy" /></a>
+                <a href="assets/g04b.jpg" target="_blank" rel="noopener"><img src="assets/g04b.jpg" alt="Karta: wszystko na miejscu" loading="lazy" /></a>
+                <a href="assets/g05.jpg" target="_blank" rel="noopener"><img src="assets/g05.jpg" alt="Karta: kuchnia" loading="lazy" /></a>
+                <a href="assets/g06.jpg" target="_blank" rel="noopener"><img src="assets/g06.jpg" alt="Karta: okolica" loading="lazy" /></a>
+                <a href="assets/g08.jpg" target="_blank" rel="noopener"><img src="assets/g08.jpg" alt="Karta: warunki" loading="lazy" /></a>
+                <a href="assets/g09.jpg" target="_blank" rel="noopener"><img src="assets/g09.jpg" alt="Karta: kontakt" loading="lazy" /></a>
+              </div>
+
             </div>
           </div>
         </div>
@@ -1139,6 +1259,13 @@
     var LANG = 'pl';
     var I18N = {
     pl: {
+      'of.h':"Oferty i promocje", 'of.p':"Aktualne propozycje pobytów — każda z terminem i zasadami, jak w dobrych resortach. Rezerwacja bezpośrednia zawsze wypada najkorzystniej.", 'of.cta':"Sprawdź termin",
+      'of1.tag':"W sezonie", 'of1.h':"Pobyt ze śniadaniem", 'of1.meta':"Termin: <strong>30.04–31.08.2027</strong><br />Min. pobyt: <strong>1 noc</strong>", 'of1.p':"W szczycie sezonu śniadanie jest wliczone w cenę każdego pobytu — bez dopłat i bez gwiazdek.",
+      'of2.tag':"Tylko bezpośrednio", 'of2.h':"Rezerwuj taniej o 10%", 'of2.meta':"Termin: <strong>cały sezon 2027</strong><br />Kod: <span class=\"o-code\">SIMURG10</span>", 'of2.p':"Rezerwując na tej stronie lub telefonicznie, płacisz 10% mniej niż na Booking.com. Kod podaj przy rezerwacji.", 'of2.cta':"Rezerwuj taniej",
+      'of3.tag':"Długi weekend", 'of3.h':"Majówka nad Wisłą", 'of3.meta':"Termin: <strong>29.04–3.05.2027</strong><br />Min. pobyt: <strong>3 noce</strong>", 'of3.p':"Przy pobycie od 4 nocy dokładamy wieczór przy ognisku z kiełbaskami — gratis, dla całej ekipy.",
+      'of4.tag':"Poza szczytem", 'of4.h':"7. noc gratis", 'of4.meta':"Termin: <strong>kwiecień i wrzesień 2027</strong><br />Min. pobyt: <strong>7 nocy</strong>", 'of4.p':"Zostajesz tydzień — płacisz za sześć nocy. Cisza lasu i pusta plaża w pakiecie.",
+      'grp.gal':"Oferta grupowa w kartach — do wglądu", 'mb.call':"Zadzwoń", 'mb.book':"Rezerwacja",
+      'pop.badge':"−10% bezpośrednio", 'pop.tag':"Sezon 2027 otwarty", 'pop.h':"Rezerwuj bezpośrednio i płać 10% mniej", 'pop.p':"Zarezerwuj pobyt na naszej stronie lub telefonicznie, podaj kod i odbierz 10% rabatu wobec cen Booking.com.", 'pop.dates':"Kod obejmuje pobyty od 1 kwietnia do 30 września 2027.", 'pop.cta':"Sprawdź ofertę",
       'nav.map':"Mapa obiektu", 'nav.rooms':"Pokoje", 'nav.groups':"Grupy", 'nav.area':"Odkryj okolicę", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ekosystem M&K", 'nav.contact':"Kontakt", 'nav.book':"Rezerwuję",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, nad Wisłą i przy lesie — z basenem, boiskiem i własną kuchnią",
@@ -1254,6 +1381,13 @@
       groundsAlt:"Teren obiektu Simurg"
     },
     en: {
+      'of.h':"Offers & promotions", 'of.p':"Current stay proposals — each with dates and clear terms, like at the best resorts. Booking direct always pays off.", 'of.cta':"Check dates",
+      'of1.tag':"In season", 'of1.h':"Stay with breakfast", 'of1.meta':"Dates: <strong>30 Apr – 31 Aug 2027</strong><br />Min. stay: <strong>1 night</strong>", 'of1.p':"In high season breakfast is included in every stay — no surcharges, no fine print.",
+      'of2.tag':"Direct only", 'of2.h':"Book direct, save 10%", 'of2.meta':"Dates: <strong>the whole 2027 season</strong><br />Code: <span class=\"o-code\">SIMURG10</span>", 'of2.p':"Booking on this site or by phone, you pay 10% less than on Booking.com. Quote the code when booking.", 'of2.cta':"Book for less",
+      'of3.tag':"Long weekend", 'of3.h':"May break on the Vistula", 'of3.meta':"Dates: <strong>29 Apr – 3 May 2027</strong><br />Min. stay: <strong>3 nights</strong>", 'of3.p':"For stays of 4+ nights we add a campfire evening with sausages — free, for the whole crew.",
+      'of4.tag':"Off-peak", 'of4.h':"7th night free", 'of4.meta':"Dates: <strong>April & September 2027</strong><br />Min. stay: <strong>7 nights</strong>", 'of4.p':"Stay a week — pay for six nights. Forest quiet and an empty beach included.",
+      'grp.gal':"The group offer in cards — have a look", 'mb.call':"Call us", 'mb.book':"Book now",
+      'pop.badge':"−10% direct", 'pop.tag':"2027 season open", 'pop.h':"Book direct and pay 10% less", 'pop.p':"Book on our site or by phone, quote the code and get 10% off Booking.com prices.", 'pop.dates':"The code covers stays from 1 April to 30 September 2027.", 'pop.cta':"See the offer",
       'nav.map':"Site map", 'nav.rooms':"Rooms", 'nav.groups':"Groups", 'nav.area':"Explore the area", 'nav.cinema':"Simurg Cinema", 'nav.eco':"The M&K Ecosystem", 'nav.contact':"Contact", 'nav.book':"Book now",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, by the Vistula and the forest — with a pool, a sports pitch and our own kitchen",
@@ -1369,6 +1503,13 @@
       groundsAlt:"The Simurg grounds"
     },
     de: {
+      'of.h':"Angebote & Aktionen", 'of.p':"Aktuelle Aufenthaltsvorschläge — jeder mit Termin und klaren Regeln, wie in guten Resorts. Direkt buchen lohnt sich immer.", 'of.cta':"Termin prüfen",
+      'of1.tag':"In der Saison", 'of1.h':"Aufenthalt mit Frühstück", 'of1.meta':"Termin: <strong>30.04.–31.08.2027</strong><br />Mindestaufenthalt: <strong>1 Nacht</strong>", 'of1.p':"In der Hochsaison ist das Frühstück bei jedem Aufenthalt inklusive — ohne Aufpreise und ohne Kleingedrucktes.",
+      'of2.tag':"Nur direkt", 'of2.h':"Direkt 10% günstiger buchen", 'of2.meta':"Termin: <strong>die ganze Saison 2027</strong><br />Code: <span class=\"o-code\">SIMURG10</span>", 'of2.p':"Bei Buchung auf dieser Seite oder telefonisch zahlen Sie 10% weniger als auf Booking.com. Code bei der Buchung angeben.", 'of2.cta':"Günstiger buchen",
+      'of3.tag':"Langes Wochenende", 'of3.h':"Maiwochenende an der Weichsel", 'of3.meta':"Termin: <strong>29.04.–3.05.2027</strong><br />Mindestaufenthalt: <strong>3 Nächte</strong>", 'of3.p':"Ab 4 Nächten legen wir einen Lagerfeuerabend mit Würstchen gratis dazu — für die ganze Gruppe.",
+      'of4.tag':"Außerhalb der Spitze", 'of4.h':"7. Nacht gratis", 'of4.meta':"Termin: <strong>April und September 2027</strong><br />Mindestaufenthalt: <strong>7 Nächte</strong>", 'of4.p':"Eine Woche bleiben — sechs Nächte zahlen. Waldruhe und leerer Strand inklusive.",
+      'grp.gal':"Das Gruppenangebot in Karten — zum Ansehen", 'mb.call':"Anrufen", 'mb.book':"Buchen",
+      'pop.badge':"−10% direkt", 'pop.tag':"Saison 2027 geöffnet", 'pop.h':"Direkt buchen und 10% weniger zahlen", 'pop.p':"Buchen Sie auf unserer Seite oder telefonisch, nennen Sie den Code und erhalten Sie 10% Rabatt gegenüber Booking.com.", 'pop.dates':"Der Code gilt für Aufenthalte vom 1. April bis 30. September 2027.", 'pop.cta':"Angebot ansehen",
       'nav.map':"Geländeplan", 'nav.rooms':"Zimmer", 'nav.groups':"Gruppen", 'nav.area':"Umgebung entdecken", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ökosystem M&K", 'nav.contact':"Kontakt", 'nav.book':"Buchen",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, an der Weichsel und am Wald — mit Pool, Sportplatz und eigener Küche",
@@ -2495,5 +2636,55 @@
 </script>
 <a class="wa-float" href="https://wa.me/48501338585" target="_blank" rel="noopener" aria-label="Napisz do nas na WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <script defer src="/_vercel/insights/script.js"></script>
-</body>
+
+    <!-- PASEK MOBILNY (adopcja Natura Resort) -->
+    <div class="mbar">
+      <a class="call" href="tel:+48501338585" data-i18n="mb.call">Zadzwoń</a>
+      <a class="book" href="#rezerwacja" data-i18n="mb.book">Rezerwacja</a>
+    </div>
+
+    <!-- POPUP PROMOCJI (adopcja Natura Resort) -->
+    <div class="popup-ov" id="promoPop" role="dialog" aria-modal="true" aria-label="Promocja">
+      <div class="popup">
+        <div class="p-img">
+          <img src="assets/o2.jpg" alt="Simurg z lotu ptaka" />
+          <span class="p-badge" data-i18n="pop.badge">−10% bezpośrednio</span>
+          <button class="p-x" id="promoX" aria-label="Zamknij">×</button>
+        </div>
+        <div class="p-body">
+          <span class="p-tag" data-i18n="pop.tag">Sezon 2027 otwarty</span>
+          <h3 data-i18n="pop.h">Rezerwuj bezpośrednio i płać 10% mniej</h3>
+          <p data-i18n="pop.p">Zarezerwuj pobyt na naszej stronie lub telefonicznie, podaj kod i odbierz 10% rabatu wobec cen Booking.com.</p>
+          <div class="p-code">
+            <span class="code" id="promoCode">SIMURG10</span>
+            <button id="promoCopy" type="button">Kopiuj</button>
+          </div>
+          <p class="p-dates" data-i18n="pop.dates">Kod obejmuje pobyty od 1 kwietnia do 30 września 2027.</p>
+          <a class="btn" href="#rezerwacja" id="promoCta" data-i18n="pop.cta">Sprawdź ofertę</a>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var ov=document.getElementById('promoPop');
+        if(!ov) return;
+        function close(){ ov.classList.remove('open'); }
+        document.getElementById('promoX').addEventListener('click', close);
+        document.getElementById('promoCta').addEventListener('click', close);
+        ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+        var cp=document.getElementById('promoCopy');
+        cp.addEventListener('click', function(){
+          var code=document.getElementById('promoCode').textContent.trim();
+          function done(){ cp.textContent='Skopiowano ✓'; setTimeout(function(){ cp.textContent='Kopiuj'; }, 2200); }
+          if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(done, done); } else { done(); }
+        });
+        try{
+          if(!sessionStorage.getItem('simurgPromoSeen')){
+            setTimeout(function(){ ov.classList.add('open'); sessionStorage.setItem('simurgPromoSeen','1'); }, 6500);
+          }
+        }catch(e){}
+      })();
+    </script>
+</body></body>
 </html>
