@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Dom Wypoczynkowy Simurg","url":"https://simurgmikoszewo.pl/","image":"https://simurgmikoszewo.pl/assets/a51.webp","telephone":"+48501338585","email":"biuro@simurg.pl","priceRange":"160-260 zł","currenciesAccepted":"PLN","checkinTime":"15:00","checkoutTime":"10:00","numberOfRooms":15,"petsAllowed":false,"address":{"@type":"PostalAddress","streetAddress":"Wiślana 9B","addressLocality":"Mikoszewo","postalCode":"82-103","addressCountry":"PL"},"sameAs":["https://www.facebook.com/profile.php?id=427070894478086","https://www.instagram.com/simurgmikoszewo"]}
 </script>
     <link rel="icon" href="assets/a01.webp" />
-    <title>[PODGLĄD JASNY] Dom Wypoczynkowy Simurg — Mikoszewo</title>
+    <title>Dom Wypoczynkowy Simurg — Mikoszewo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -540,6 +540,13 @@
       .grupy-gal a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 34px -22px rgba(28,36,52,.35)}
       .grupy-gal img{width:100%;height:auto;display:block;transition:transform .5s var(--ease)}
       .grupy-gal a:hover img{transform:scale(1.03)}
+      .ud-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+      @media(max-width:1000px){.ud-grid{grid-template-columns:1fr 1fr}}
+      @media(max-width:520px){.ud-grid{grid-template-columns:1fr}}
+      .ud-tile{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 24px 48px -28px rgba(28,36,52,.35)}
+      .ud-tile img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+      .ud-tile:hover img{transform:scale(1.05)}
+      .ud-tile span{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;font-weight:800;font-size:16.5px;color:#fff;background:linear-gradient(to top,rgba(10,16,28,.78),rgba(10,16,28,0))}
 
       .hero .btn.ghost{background:rgba(13,20,36,.38);color:#F3F0E8;border-color:rgba(255,255,255,.35)}
       .hero .btn.ghost:hover{color:#E2C078;border-color:rgba(201,162,75,.65)}
@@ -559,6 +566,7 @@
         <nav class="mainnav" id="mainNav">
           <a href="#mapa" data-i18n="nav.map">Mapa obiektu</a>
           <a href="#pokoje" data-i18n="nav.rooms">Pokoje</a>
+          <a href="#oferty" data-i18n="nav.offers">Oferty</a>
           <a href="#grupy" data-i18n="nav.groups">Grupy</a>
           <a href="#okolica" data-i18n="nav.area">Odkryj okolicę</a>
           <a href="#kino" data-i18n="nav.cinema">Kino Simurg</a>
@@ -651,7 +659,25 @@
     </div>
 
     <!-- MAPA OBIEKTU -->
-    <section class="blk alt-bg" id="mapa">
+    
+    <!-- UDOGODNIENIA: kafelki zdjęciowe (adopcja Natura Resort) -->
+    <section class="blk tight" id="udogodnienia">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2 data-i18n="ud.h">Na miejscu, w ogrodzie</h2>
+          <p data-i18n="ud.p">Wszystko pod ręką, bez wychodzenia za bramę — jak w resorcie, tylko kameralniej.</p>
+        </div>
+        <div class="ud-grid">
+          <div class="ud-tile"><img src="assets/o1.jpg" alt="Basen Simurga" loading="lazy" /><span data-i18n="ud1">Basen 10 × 5 m</span></div>
+          <div class="ud-tile"><img src="assets/u2.jpg" alt="Taras z leżakami przy basenie" loading="lazy" /><span data-i18n="ud2">Taras i leżaki</span></div>
+          <div class="ud-tile"><img src="assets/u3.jpg" alt="Boisko Orlik" loading="lazy" /><span data-i18n="ud3">Boisko Orlik</span></div>
+          <div class="ud-tile"><img src="assets/o2.jpg" alt="Simurg z lotu ptaka — las i morze" loading="lazy" /><span data-i18n="ud4">Las, Wisła i morze za płotem</span></div>
+        </div>
+      </div>
+    </section>
+
+<section class="blk alt-bg" id="mapa">
       <div class="wrap">
         <div class="mapa-head">
           <img class="mapa-logo" src="assets/a02.png" alt="Złote logo 3D Domu Wypoczynkowego Simurg" />
@@ -838,48 +864,48 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="rule"></div>
-          <h2>Oferty i promocje</h2>
-          <p>Aktualne propozycje pobytów — każda z terminem i zasadami, jak w dobrych resortach. Rezerwacja bezpośrednia zawsze wypada najkorzystniej.</p>
+          <h2 data-i18n="of.h">Oferty i promocje</h2>
+          <p data-i18n="of.p">Aktualne propozycje pobytów — każda z terminem i zasadami, jak w dobrych resortach. Rezerwacja bezpośrednia zawsze wypada najkorzystniej.</p>
         </div>
         <div class="oferty-grid">
           <article class="oferta">
             <img src="assets/o1.jpg" alt="Basen w ogrodzie Simurga" loading="lazy" />
             <div class="o-body">
-              <span class="o-tag">W sezonie</span>
-              <h3>Pobyt ze śniadaniem</h3>
-              <p class="o-meta">Termin: <strong>30.04–31.08.2027</strong><br />Min. pobyt: <strong>1 noc</strong></p>
-              <p>W szczycie sezonu śniadanie jest wliczone w cenę każdego pobytu — bez dopłat i bez gwiazdek.</p>
-              <a class="btn" href="#rezerwacja">Sprawdź termin</a>
+              <span class="o-tag" data-i18n="of1.tag">W sezonie</span>
+              <h3 data-i18n="of1.h">Pobyt ze śniadaniem</h3>
+              <p class="o-meta" data-i18n-html="of1.meta">Termin: <strong>30.04–31.08.2027</strong><br />Min. pobyt: <strong>1 noc</strong></p>
+              <p data-i18n="of1.p">W szczycie sezonu śniadanie jest wliczone w cenę każdego pobytu — bez dopłat i bez gwiazdek.</p>
+              <a class="btn" href="#rezerwacja" data-i18n="of.cta">Sprawdź termin</a>
             </div>
           </article>
           <article class="oferta">
             <img src="assets/o3.jpg" alt="Budynek Domu Wypoczynkowego Simurg" loading="lazy" />
             <div class="o-body">
-              <span class="o-tag">Tylko bezpośrednio</span>
-              <h3>Rezerwuj taniej o 10%</h3>
-              <p class="o-meta">Termin: <strong>cały sezon 2027</strong><br />Kod: <span class="o-code">SIMURG10</span></p>
-              <p>Rezerwując na tej stronie lub telefonicznie, płacisz 10% mniej niż na Booking.com. Kod podaj przy rezerwacji.</p>
-              <a class="btn" href="#rezerwacja">Rezerwuj taniej</a>
+              <span class="o-tag" data-i18n="of2.tag">Tylko bezpośrednio</span>
+              <h3 data-i18n="of2.h">Rezerwuj taniej o 10%</h3>
+              <p class="o-meta" data-i18n-html="of2.meta">Termin: <strong>cały sezon 2027</strong><br />Kod: <span class="o-code">SIMURG10</span></p>
+              <p data-i18n="of2.p">Rezerwując na tej stronie lub telefonicznie, płacisz 10% mniej niż na Booking.com. Kod podaj przy rezerwacji.</p>
+              <a class="btn" href="#rezerwacja" data-i18n="of2.cta">Rezerwuj taniej</a>
             </div>
           </article>
           <article class="oferta">
             <img src="assets/o2.jpg" alt="Simurg i okolica z lotu ptaka" loading="lazy" />
             <div class="o-body">
-              <span class="o-tag">Długi weekend</span>
-              <h3>Majówka nad Wisłą</h3>
-              <p class="o-meta">Termin: <strong>29.04–3.05.2027</strong><br />Min. pobyt: <strong>3 noce</strong></p>
-              <p>Przy pobycie od 4 nocy dokładamy wieczór przy ognisku z kiełbaskami — gratis, dla całej ekipy.</p>
-              <a class="btn" href="#rezerwacja">Sprawdź termin</a>
+              <span class="o-tag" data-i18n="of3.tag">Długi weekend</span>
+              <h3 data-i18n="of3.h">Majówka nad Wisłą</h3>
+              <p class="o-meta" data-i18n-html="of3.meta">Termin: <strong>29.04–3.05.2027</strong><br />Min. pobyt: <strong>3 noce</strong></p>
+              <p data-i18n="of3.p">Przy pobycie od 4 nocy dokładamy wieczór przy ognisku z kiełbaskami — gratis, dla całej ekipy.</p>
+              <a class="btn" href="#rezerwacja" data-i18n="of.cta">Sprawdź termin</a>
             </div>
           </article>
           <article class="oferta">
             <img src="assets/o4.jpg" alt="Basen Simurga z góry" loading="lazy" />
             <div class="o-body">
-              <span class="o-tag">Poza szczytem</span>
-              <h3>7. noc gratis</h3>
-              <p class="o-meta">Termin: <strong>kwiecień i wrzesień 2027</strong><br />Min. pobyt: <strong>7 nocy</strong></p>
-              <p>Zostajesz tydzień — płacisz za sześć nocy. Cisza lasu i pusta plaża w pakiecie.</p>
-              <a class="btn" href="#rezerwacja">Sprawdź termin</a>
+              <span class="o-tag" data-i18n="of4.tag">Poza szczytem</span>
+              <h3 data-i18n="of4.h">7. noc gratis</h3>
+              <p class="o-meta" data-i18n-html="of4.meta">Termin: <strong>kwiecień i wrzesień 2027</strong><br />Min. pobyt: <strong>7 nocy</strong></p>
+              <p data-i18n="of4.p">Zostajesz tydzień — płacisz za sześć nocy. Cisza lasu i pusta plaża w pakiecie.</p>
+              <a class="btn" href="#rezerwacja" data-i18n="of.cta">Sprawdź termin</a>
             </div>
           </article>
         </div>
@@ -988,7 +1014,7 @@
                 <a class="btn ghost small" href="assets/a07.pdf" download data-i18n="grp.dl2">Rozpiska pokoi (PDF)</a>
               </div><a class="btn ghost small" href="assets/a07.pdf" download data-i18n="grp.dl2">Rozpiska pokoi (PDF)</a>
               </div>
-              <h3 class="g-sub" style="margin-top:30px">Oferta grupowa w kartach — do wglądu</h3>
+              <h3 class="g-sub" style="margin-top:30px" data-i18n="grp.gal">Oferta grupowa w kartach — do wglądu</h3>
               <div class="grupy-gal">
                 <a href="assets/g01.jpg" target="_blank" rel="noopener"><img src="assets/g01.jpg" alt="Karta: cały ośrodek tylko dla Twojej grupy" loading="lazy" /></a>
                 <a href="assets/g02.jpg" target="_blank" rel="noopener"><img src="assets/g02.jpg" alt="Karta: obiekt na wyłączność" loading="lazy" /></a>
@@ -1275,6 +1301,13 @@
     var LANG = 'pl';
     var I18N = {
     pl: {
+      'nav.offers':"Oferty", 'of.h':"Oferty i promocje", 'of.p':"Aktualne propozycje pobytów — każda z terminem i zasadami, jak w dobrych resortach. Rezerwacja bezpośrednia zawsze wypada najkorzystniej.", 'of.cta':"Sprawdź termin",
+      'of1.tag':"W sezonie", 'of1.h':"Pobyt ze śniadaniem", 'of1.meta':"Termin: <strong>30.04–31.08.2027</strong><br />Min. pobyt: <strong>1 noc</strong>", 'of1.p':"W szczycie sezonu śniadanie jest wliczone w cenę każdego pobytu — bez dopłat i bez gwiazdek.",
+      'of2.tag':"Tylko bezpośrednio", 'of2.h':"Rezerwuj taniej o 10%", 'of2.meta':"Termin: <strong>cały sezon 2027</strong><br />Kod: <span class=\"o-code\">SIMURG10</span>", 'of2.p':"Rezerwując na tej stronie lub telefonicznie, płacisz 10% mniej niż na Booking.com. Kod podaj przy rezerwacji.", 'of2.cta':"Rezerwuj taniej",
+      'of3.tag':"Długi weekend", 'of3.h':"Majówka nad Wisłą", 'of3.meta':"Termin: <strong>29.04–3.05.2027</strong><br />Min. pobyt: <strong>3 noce</strong>", 'of3.p':"Przy pobycie od 4 nocy dokładamy wieczór przy ognisku z kiełbaskami — gratis, dla całej ekipy.",
+      'of4.tag':"Poza szczytem", 'of4.h':"7. noc gratis", 'of4.meta':"Termin: <strong>kwiecień i wrzesień 2027</strong><br />Min. pobyt: <strong>7 nocy</strong>", 'of4.p':"Zostajesz tydzień — płacisz za sześć nocy. Cisza lasu i pusta plaża w pakiecie.",
+      'grp.gal':"Oferta grupowa w kartach — do wglądu", 'ud.h':"Na miejscu, w ogrodzie", 'ud.p':"Wszystko pod ręką, bez wychodzenia za bramę — jak w resorcie, tylko kameralniej.", 'ud1':"Basen 10 × 5 m", 'ud2':"Taras i leżaki", 'ud3':"Boisko Orlik", 'ud4':"Las, Wisła i morze za płotem", 'mb.call':"Zadzwoń", 'mb.book':"Rezerwacja",
+      'pop.badge':"−10% bezpośrednio", 'pop.tag':"Sezon 2027 otwarty", 'pop.h':"Rezerwuj bezpośrednio i płać 10% mniej", 'pop.p':"Zarezerwuj pobyt na naszej stronie lub telefonicznie, podaj kod i odbierz 10% rabatu wobec cen Booking.com.", 'pop.dates':"Kod obejmuje pobyty od 1 kwietnia do 30 września 2027.", 'pop.cta':"Sprawdź ofertę",
       'nav.map':"Mapa obiektu", 'nav.rooms':"Pokoje", 'nav.groups':"Grupy", 'nav.area':"Odkryj okolicę", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ekosystem M&K", 'nav.contact':"Kontakt", 'nav.book':"Rezerwuję",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, nad Wisłą i przy lesie — z basenem, boiskiem i własną kuchnią",
@@ -1390,6 +1423,13 @@
       groundsAlt:"Teren obiektu Simurg"
     },
     en: {
+      'nav.offers':"Offers", 'of.h':"Offers & promotions", 'of.p':"Current stay proposals — each with dates and clear terms, like at the best resorts. Booking direct always pays off.", 'of.cta':"Check dates",
+      'of1.tag':"In season", 'of1.h':"Stay with breakfast", 'of1.meta':"Dates: <strong>30 Apr – 31 Aug 2027</strong><br />Min. stay: <strong>1 night</strong>", 'of1.p':"In high season breakfast is included in every stay — no surcharges, no fine print.",
+      'of2.tag':"Direct only", 'of2.h':"Book direct, save 10%", 'of2.meta':"Dates: <strong>the whole 2027 season</strong><br />Code: <span class=\"o-code\">SIMURG10</span>", 'of2.p':"Booking on this site or by phone, you pay 10% less than on Booking.com. Quote the code when booking.", 'of2.cta':"Book for less",
+      'of3.tag':"Long weekend", 'of3.h':"May break on the Vistula", 'of3.meta':"Dates: <strong>29 Apr – 3 May 2027</strong><br />Min. stay: <strong>3 nights</strong>", 'of3.p':"For stays of 4+ nights we add a campfire evening with sausages — free, for the whole crew.",
+      'of4.tag':"Off-peak", 'of4.h':"7th night free", 'of4.meta':"Dates: <strong>April & September 2027</strong><br />Min. stay: <strong>7 nights</strong>", 'of4.p':"Stay a week — pay for six nights. Forest quiet and an empty beach included.",
+      'grp.gal':"The group offer in cards — have a look", 'ud.h':"On site, in the garden", 'ud.p':"Everything at hand, no need to leave the grounds — like a resort, only cosier.", 'ud1':"Pool 10 × 5 m", 'ud2':"Terrace & sunbeds", 'ud3':"Orlik pitch", 'ud4':"Forest, the Vistula and the sea beyond the fence", 'mb.call':"Call us", 'mb.book':"Book now",
+      'pop.badge':"−10% direct", 'pop.tag':"2027 season open", 'pop.h':"Book direct and pay 10% less", 'pop.p':"Book on our site or by phone, quote the code and get 10% off Booking.com prices.", 'pop.dates':"The code covers stays from 1 April to 30 September 2027.", 'pop.cta':"See the offer",
       'nav.map':"Site map", 'nav.rooms':"Rooms", 'nav.groups':"Groups", 'nav.area':"Explore the area", 'nav.cinema':"Simurg Cinema", 'nav.eco':"The M&K Ecosystem", 'nav.contact':"Contact", 'nav.book':"Book now",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, by the Vistula and the forest — with a pool, a sports pitch and our own kitchen",
@@ -1505,6 +1545,13 @@
       groundsAlt:"The Simurg grounds"
     },
     de: {
+      'nav.offers':"Angebote", 'of.h':"Angebote & Aktionen", 'of.p':"Aktuelle Aufenthaltsvorschläge — jeder mit Termin und klaren Regeln, wie in guten Resorts. Direkt buchen lohnt sich immer.", 'of.cta':"Termin prüfen",
+      'of1.tag':"In der Saison", 'of1.h':"Aufenthalt mit Frühstück", 'of1.meta':"Termin: <strong>30.04.–31.08.2027</strong><br />Mindestaufenthalt: <strong>1 Nacht</strong>", 'of1.p':"In der Hochsaison ist das Frühstück bei jedem Aufenthalt inklusive — ohne Aufpreise und ohne Kleingedrucktes.",
+      'of2.tag':"Nur direkt", 'of2.h':"Direkt 10% günstiger buchen", 'of2.meta':"Termin: <strong>die ganze Saison 2027</strong><br />Code: <span class=\"o-code\">SIMURG10</span>", 'of2.p':"Bei Buchung auf dieser Seite oder telefonisch zahlen Sie 10% weniger als auf Booking.com. Code bei der Buchung angeben.", 'of2.cta':"Günstiger buchen",
+      'of3.tag':"Langes Wochenende", 'of3.h':"Maiwochenende an der Weichsel", 'of3.meta':"Termin: <strong>29.04.–3.05.2027</strong><br />Mindestaufenthalt: <strong>3 Nächte</strong>", 'of3.p':"Ab 4 Nächten legen wir einen Lagerfeuerabend mit Würstchen gratis dazu — für die ganze Gruppe.",
+      'of4.tag':"Außerhalb der Spitze", 'of4.h':"7. Nacht gratis", 'of4.meta':"Termin: <strong>April und September 2027</strong><br />Mindestaufenthalt: <strong>7 Nächte</strong>", 'of4.p':"Eine Woche bleiben — sechs Nächte zahlen. Waldruhe und leerer Strand inklusive.",
+      'grp.gal':"Das Gruppenangebot in Karten — zum Ansehen", 'ud.h':"Vor Ort, im Garten", 'ud.p':"Alles griffbereit, ohne das Gelände zu verlassen — wie im Resort, nur familiärer.", 'ud1':"Pool 10 × 5 m", 'ud2':"Terrasse & Liegen", 'ud3':"Orlik-Sportplatz", 'ud4':"Wald, Weichsel und Meer hinter dem Zaun", 'mb.call':"Anrufen", 'mb.book':"Buchen",
+      'pop.badge':"−10% direkt", 'pop.tag':"Saison 2027 geöffnet", 'pop.h':"Direkt buchen und 10% weniger zahlen", 'pop.p':"Buchen Sie auf unserer Seite oder telefonisch, nennen Sie den Code und erhalten Sie 10% Rabatt gegenüber Booking.com.", 'pop.dates':"Der Code gilt für Aufenthalte vom 1. April bis 30. September 2027.", 'pop.cta':"Angebot ansehen",
       'nav.map':"Geländeplan", 'nav.rooms':"Zimmer", 'nav.groups':"Gruppen", 'nav.area':"Umgebung entdecken", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ökosystem M&K", 'nav.contact':"Kontakt", 'nav.book':"Buchen",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, an der Weichsel und am Wald — mit Pool, Sportplatz und eigener Küche",
@@ -2634,8 +2681,8 @@
 
     <!-- PASEK MOBILNY (adopcja Natura Resort) -->
     <div class="mbar">
-      <a class="call" href="tel:+48501338585">Zadzwoń</a>
-      <a class="book" href="#rezerwacja">Rezerwacja</a>
+      <a class="call" href="tel:+48501338585" data-i18n="mb.call">Zadzwoń</a>
+      <a class="book" href="#rezerwacja" data-i18n="mb.book">Rezerwacja</a>
     </div>
 
     <!-- POPUP PROMOCJI (adopcja Natura Resort) -->
@@ -2643,19 +2690,19 @@
       <div class="popup">
         <div class="p-img">
           <img src="assets/o2.jpg" alt="Simurg z lotu ptaka" />
-          <span class="p-badge">−10% bezpośrednio</span>
+          <span class="p-badge" data-i18n="pop.badge">−10% bezpośrednio</span>
           <button class="p-x" id="promoX" aria-label="Zamknij">×</button>
         </div>
         <div class="p-body">
-          <span class="p-tag">Sezon 2027 otwarty</span>
-          <h3>Rezerwuj bezpośrednio i płać 10% mniej</h3>
-          <p>Zarezerwuj pobyt na naszej stronie lub telefonicznie, podaj kod i odbierz 10% rabatu wobec cen Booking.com.</p>
+          <span class="p-tag" data-i18n="pop.tag">Sezon 2027 otwarty</span>
+          <h3 data-i18n="pop.h">Rezerwuj bezpośrednio i płać 10% mniej</h3>
+          <p data-i18n="pop.p">Zarezerwuj pobyt na naszej stronie lub telefonicznie, podaj kod i odbierz 10% rabatu wobec cen Booking.com.</p>
           <div class="p-code">
             <span class="code" id="promoCode">SIMURG10</span>
             <button id="promoCopy" type="button">Kopiuj</button>
           </div>
-          <p class="p-dates">Kod obejmuje pobyty od 1 kwietnia do 30 września 2027.</p>
-          <a class="btn" href="#rezerwacja" id="promoCta">Sprawdź ofertę</a>
+          <p class="p-dates" data-i18n="pop.dates">Kod obejmuje pobyty od 1 kwietnia do 30 września 2027.</p>
+          <a class="btn" href="#rezerwacja" id="promoCta" data-i18n="pop.cta">Sprawdź ofertę</a>
         </div>
       </div>
     </div>
