@@ -369,6 +369,8 @@
       @media (max-width:900px){ .foot-cols{grid-template-columns:1fr;gap:26px} }
       .engine-note{font-size:13.5px;color:#AEB9CF;margin:16px 0 0;max-width:62ch}
       .engine-note strong{color:var(--gold-2);font-weight:700}
+      .engine-note.flash{border-radius:10px;animation:engineNoteFlash 2s ease}
+      @keyframes engineNoteFlash{0%,100%{background:rgba(184,145,47,0);box-shadow:0 0 0 0 rgba(184,145,47,0)}20%,75%{background:rgba(184,145,47,.16);box-shadow:0 0 0 2px rgba(184,145,47,.9),0 0 22px rgba(184,145,47,.45)}}
       .kontakt-map{width:100%;border-radius:14px;border:1px solid var(--line);aspect-ratio:760/520;object-fit:cover}
       .map-credit{font-size:12px;color:var(--muted);margin:0}
       .map-credit a{color:var(--muted)}
@@ -2840,7 +2842,7 @@
         function note(){
           var t = Array.prototype.find.call(document.querySelectorAll('.engine-note'), function (n) { return n.offsetParent; });
           if (!t) { window.location.hash = '#kontakt'; return; }
-          if (t){ t.scrollIntoView({behavior:'smooth', block:'center'}); t.style.transition='background .4s'; var b=t.style.background; t.style.background='rgba(201,162,75,.35)'; setTimeout(function(){ t.style.background=b; }, 1600); }
+          if (t){ t.scrollIntoView({behavior:'smooth', block:'center'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); setTimeout(function(){ t.classList.remove('flash'); }, 2000); }
         }
         document.addEventListener('click', function(e){
           var a = e.target.closest ? e.target.closest('a[href*="booking.mobile-calendar.com"]') : null;
