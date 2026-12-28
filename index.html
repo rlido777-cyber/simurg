@@ -611,6 +611,15 @@
       .hero .btn.ghost{background:rgba(13,20,36,.38);color:#F3F0E8;border-color:rgba(255,255,255,.35)}
       .hero .btn.ghost:hover{color:#E2C078;border-color:rgba(201,162,75,.65)}
     </style>
+  <style>
+      .room-hero h1{color:var(--text)}
+      .room-hero .rh-desc{color:var(--muted)}
+      .popup .p-x{color:#16202E}
+      .book-panel{background:#fff}
+      .bp-perks li,.book-panel .engine-note{color:var(--muted)}
+      .book-panel .engine-note strong{color:var(--text)}
+      .f-field input,.f-field select{color-scheme:light}
+    </style>
   </head>
   <body>
 
@@ -2064,10 +2073,16 @@
       card.querySelector('[data-stat="t"]').textContent = modes[m].t;
     });
 
+    function engineUrl(od, doo, osoby) {
+      var u = ENGINE + '&lang=' + LANG;
+      if (od && doo && doo > od) u += '&checkIn=' + od + '&checkOut=' + doo;
+      if (osoby) u += '&adults=' + osoby;
+      return u;
+    }
     /* ---------------- PANEL REZERWACJI W HERO ---------------- */
     document.getElementById('heroBook').addEventListener('submit', function (e) {
       e.preventDefault();
-      window.open(ENGINE, '_blank', 'noopener');
+      window.open(engineUrl(document.getElementById('hb-in').value, document.getElementById('hb-out').value, document.getElementById('hb-guests').value), '_blank', 'noopener');
     });
 
     /* ---------------- FORMULARZ GRUPOWY ---------------- */
@@ -2234,7 +2249,7 @@
         '</div></div>' + siteFooter();
       document.getElementById('bookForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        window.open(ENGINE, '_blank', 'noopener');
+        window.open(engineUrl(document.getElementById('b-in').value, document.getElementById('b-out').value, document.getElementById('b-guests').value), '_blank', 'noopener');
       });
       bindLangSwitch(roomView);
     }
@@ -2492,13 +2507,14 @@
       }
       var pm = h.match(/^#\/(regulamin|platnosci|prywatnosc|polityka-prywatnosci)$/);
       if (pm) {
-        renderPage(pm[1] === 'polityka-prywatnosci' ? 'prywatnosc' : pm[1]);
+        var pk = pm[1] === 'polityka-prywatnosci' ? 'prywatnosc' : pm[1];
+        renderPage(pk);
         homeView.style.display = 'none';
         roomView.style.display = 'none';
         roomView.innerHTML = '';
         pageView.style.display = 'block';
         window.scrollTo(0, 0);
-        var pt = (LANG === 'pl') ? PAGES[pm[1]].title : PAGES_I18N[pm[1]][LANG].title;
+        var pt = (LANG === 'pl') ? PAGES[pk].title : PAGES_I18N[pk][LANG].title;
         document.title = pt + ' ' + d.docSuffix;
         return;
       }
@@ -2822,7 +2838,8 @@
       (function(){
         if (window.ENGINE_LIVE) return;
         function note(){
-          var t = document.querySelector('.engine-note');
+          var t = Array.prototype.find.call(document.querySelectorAll('.engine-note'), function (n) { return n.offsetParent; });
+          if (!t) { window.location.hash = '#kontakt'; return; }
           if (t){ t.scrollIntoView({behavior:'smooth', block:'center'}); t.style.transition='background .4s'; var b=t.style.background; t.style.background='rgba(201,162,75,.35)'; setTimeout(function(){ t.style.background=b; }, 1600); }
         }
         document.addEventListener('click', function(e){
