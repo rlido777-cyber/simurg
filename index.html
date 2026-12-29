@@ -571,7 +571,7 @@
       .popup .p-code{display:flex;gap:10px;align-items:stretch;margin:0 0 12px}
       .popup .p-code .code{flex:1;border:1.5px dashed var(--gold);border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.16em;font-size:17px;padding:11px;background:var(--surface-2)}
       .popup .p-code button{border:none;border-radius:11px;background:var(--surface-3);font-weight:700;padding:0 16px;cursor:pointer;font-size:14px}
-      .popup .p-dates{font-size:13px;color:var(--muted);margin:0 0 18px}
+      .popup .p-call{display:block;text-align:center;margin-top:12px;font-weight:700;font-size:15.5px;color:var(--gold-2);text-decoration:none}.p-call:hover{text-decoration:underline}.p-dates{font-size:13px;color:var(--muted);margin:0 0 18px}
       .popup .btn{width:100%}
       .grupy-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
       @media(max-width:760px){.grupy-gal{grid-template-columns:1fr 1fr}}
@@ -893,7 +893,7 @@
         <div class="kino-stage" id="kinoStage">
           <div class="kino-pin">
             <div class="kino-frame" aria-label="Zwiastun filmu z drona o Domu Wypoczynkowym Simurg">
-              <video id="kinoVideo" autoplay muted loop playsinline preload="metadata" poster="assets/a04.webp" aria-label="Zwiastun filmu z drona — Simurg z lotu ptaka">
+              <video id="kinoVideo" autoplay muted loop playsinline controls preload="metadata" poster="assets/a04.webp" aria-label="Zwiastun filmu z drona — Simurg z lotu ptaka">
                 <source src="assets/a05.webm" type="video/webm" />
                 <source src="assets/a05.mp4" type="video/mp4" />
               </video>
@@ -1391,7 +1391,7 @@
       'grp.gal':"Oferta grupowa w kartach — do wglądu", 'ud.h':"Na miejscu, w ogrodzie", 'ud.p':"Wszystko pod ręką, bez wychodzenia za bramę — jak w resorcie, tylko kameralniej.", 'ud1':"Basen 10 × 5 m", 'ud2':"Taras i leżaki", 'ud3':"Boisko do siatkówki", 'udev':"Przyjeżdżasz autem elektrycznym? Po uzgodnieniu w recepcji pomożemy z doładowaniem.",'ud5':"Altana i pergole",'ud6':"Miejsce na ognisko",'ud7':"Oczko wodne",'ud8':"Plac zabaw i trampolina",'ud4':"Las, Wisła i morze za płotem", 'mb.call':"Zadzwoń", 'mb.book':"Rezerwacja",
       'ud9':"Boisko do piłki nożnej — Orlik 18 × 11 m",
       'fb.tag':"Film z drona · Rafał Lech", 'fb.h':"Zobacz Simurga z góry, zanim przyjedziesz", 'fb.p':"93 sekundy nad domem, basenem i boiskiem — tak wygląda Twój pobyt, zanim jeszcze spakujesz walizkę.", 'fb.watch':"Obejrzyj cały film", 'fb.book':"Rezerwuję pobyt",
-      'pop.badge':"−5% bezpośrednio", 'pop.tag':"Rezerwacja bezpośrednia się opłaca", 'pop.h':"Rezerwuj bezpośrednio i płać 5% mniej", 'pop.p':"Zarezerwuj pobyt na naszej stronie lub telefonicznie — rabat 5% wobec cen Booking.com, bez kodu.", 'pop.dates':"Rabat obowiązuje przez cały rok 2027 przy rezerwacji bezpośredniej.", 'pop.cta':"Sprawdź ofertę",
+      'pop.badge':"−5% bezpośrednio", 'pop.tag':"Rezerwacja bezpośrednia się opłaca", 'pop.h':"Rezerwuj bezpośrednio i płać 5% mniej", 'pop.p':"Zarezerwuj pobyt na naszej stronie lub telefonicznie — rabat 5% wobec cen Booking.com, bez kodu.", 'pop.dates':"Rabat obowiązuje przez cały rok 2027 przy rezerwacji bezpośredniej.", 'pop.call':"Zadzwoń: 501 338 585", 'pop.cta':"Sprawdź ofertę",
       'nav.terrain':"Teren",'nav.map':"Mapa obiektu", 'nav.rooms':"Pokoje", 'nav.groups':"Grupy", 'nav.area':"Odkryj okolicę", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ekosystem M&K", 'nav.contact':"Kontakt", 'nav.brandsub':"Mikoszewo · Dom Wypoczynkowy", 'nav.book':"Rezerwuję",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, nad Wisłą i przy lesie — z basenem, boiskiem i własną kuchnią",
@@ -1515,7 +1515,7 @@
       'grp.gal':"The group offer in cards — have a look", 'ud.h':"On site, in the garden", 'ud.p':"Everything at hand, no need to leave the grounds — like a resort, only cosier.", 'ud1':"Pool 10 × 5 m", 'ud2':"Terrace & sunbeds", 'ud3':"Volleyball court", 'udev':"Arriving by electric car? Ask at reception — we will help with charging.",'ud5':"Gazebo & pergolas",'ud6':"Campfire spot",'ud7':"Garden pond",'ud8':"Playground & trampoline",'ud4':"Forest, the Vistula and the sea beyond the fence", 'mb.call':"Call us", 'mb.book':"Book now",
       'ud9':"Football pitch — Orlik 18 × 11 m",
       'fb.tag':"Drone film · Rafał Lech", 'fb.h':"See Simurg from above before you come", 'fb.p':"93 seconds over the house, the pool and the pitch — a preview of your stay before you even pack.", 'fb.watch':"Watch the full film", 'fb.book':"Book your stay",
-      'pop.badge':"−5% direct", 'pop.tag':"Booking direct pays off", 'pop.h':"Book direct and pay 5% less", 'pop.p':"Book on our website or by phone — a 5% discount versus Booking.com prices, no code needed.", 'pop.dates':"The discount applies all year round in 2027 for direct bookings.", 'pop.cta':"See the offer",
+      'pop.badge':"−5% direct", 'pop.tag':"Booking direct pays off", 'pop.h':"Book direct and pay 5% less", 'pop.p':"Book on our website or by phone — a 5% discount versus Booking.com prices, no code needed.", 'pop.dates':"The discount applies all year round in 2027 for direct bookings.", 'pop.call':"Call: +48 501 338 585", 'pop.cta':"See the offer",
       'nav.terrain':"Grounds",'nav.map':"Site map", 'nav.rooms':"Rooms", 'nav.groups':"Groups", 'nav.area':"Explore the area", 'nav.cinema':"Simurg Cinema", 'nav.eco':"The M&K Ecosystem", 'nav.contact':"Contact", 'nav.brandsub':"Mikoszewo · Guest House", 'nav.book':"Book now",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, by the Vistula and the forest — with a pool, a sports pitch and our own kitchen",
@@ -1639,7 +1639,7 @@
       'grp.gal':"Das Gruppenangebot in Karten — zum Ansehen", 'ud.h':"Vor Ort, im Garten", 'ud.p':"Alles griffbereit, ohne das Gelände zu verlassen — wie im Resort, nur familiärer.", 'ud1':"Pool 10 × 5 m", 'ud2':"Terrasse & Liegen", 'ud3':"Volleyballfeld", 'udev':"Mit dem E-Auto unterwegs? Fragen Sie an der Rezeption — wir helfen beim Laden.",'ud5':"Laube & Pergolen",'ud6':"Lagerfeuerplatz",'ud7':"Gartenteich",'ud8':"Spielplatz & Trampolin",'ud4':"Wald, Weichsel und Meer hinter dem Zaun", 'mb.call':"Anrufen", 'mb.book':"Buchen",
       'ud9':"Fußballplatz — Orlik 18 × 11 m",
       'fb.tag':"Drohnenfilm · Rafał Lech", 'fb.h':"Sehen Sie Simurg von oben, bevor Sie kommen", 'fb.p':"93 Sekunden über Haus, Pool und Sportplatz — Ihr Aufenthalt im Vorgeschmack, bevor Sie packen.", 'fb.watch':"Ganzen Film ansehen", 'fb.book':"Aufenthalt buchen",
-      'pop.badge':"−5% direkt", 'pop.tag':"Direkt buchen lohnt sich", 'pop.h':"Direkt buchen und 5% weniger zahlen", 'pop.p':"Buchen Sie auf unserer Website oder telefonisch — 5% Rabatt gegenüber Booking.com, ganz ohne Code.", 'pop.dates':"Der Rabatt gilt das ganze Jahr 2027 für Direktbuchungen.", 'pop.cta':"Angebot ansehen",
+      'pop.badge':"−5% direkt", 'pop.tag':"Direkt buchen lohnt sich", 'pop.h':"Direkt buchen und 5% weniger zahlen", 'pop.p':"Buchen Sie auf unserer Website oder telefonisch — 5% Rabatt gegenüber Booking.com, ganz ohne Code.", 'pop.dates':"Der Rabatt gilt das ganze Jahr 2027 für Direktbuchungen.", 'pop.call':"Anrufen: +48 501 338 585", 'pop.cta':"Angebot ansehen",
       'nav.terrain':"Gelände",'nav.map':"Geländeplan", 'nav.rooms':"Zimmer", 'nav.groups':"Gruppen", 'nav.area':"Umgebung entdecken", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ökosystem M&K", 'nav.contact':"Kontakt", 'nav.brandsub':"Mikoszewo · Gästehaus", 'nav.book':"Buchen",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, an der Weichsel und am Wald — mit Pool, Sportplatz und eigener Küche",
@@ -2596,7 +2596,7 @@
     kinoActive = true;
   }
   if (!reduceMotion && stage && video) {
-    if (isIOS || !canWebm) {
+    if (true) { /* F1 29.12: scrub scrollem wyłączony decyzją projektową — pustą przestrzeń sceny 320svh zastępuje zwykły odtwarzacz z kontrolkami; ścieżka no-scrub jak na iOS */
       kinoFallback();
     } else {
       video.preload = 'auto';
@@ -2787,6 +2787,7 @@
           <p data-i18n="pop.p">Zarezerwuj pobyt na naszej stronie lub telefonicznie — rabat 5% wobec cen Booking.com, bez kodu.</p>
           <p class="p-dates" data-i18n="pop.dates">Rabat obowiązuje przez cały rok 2027 przy rezerwacji bezpośredniej.</p>
           <a class="btn" href="#rezerwacja" id="promoCta" data-i18n="pop.cta">Sprawdź ofertę</a>
+          <a class="p-call" href="tel:+48501338585" data-i18n="pop.call">Zadzwoń: 501 338 585</a>
         </div>
       </div>
     </div>
