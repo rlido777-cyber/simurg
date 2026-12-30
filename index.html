@@ -583,6 +583,15 @@
       }
       .film-ov{position:fixed;inset:0;z-index:210;background:rgba(10,14,24,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
       .film-ov.open{display:flex}
+      .ask-ov{position:fixed;inset:0;z-index:400;background:rgba(10,14,24,.82);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+      .ask-ov.open{display:flex}
+      .ask-box{position:relative;width:min(440px,100%);margin:auto;background:#FFF;color:#1C2434;border-radius:16px;padding:26px 22px 22px}
+      .ask-box h3{margin:0 44px 8px 0;font-size:23px;color:#1C2434}
+      .ask-box p{margin:0 0 14px;font-size:15.5px;color:#465066}
+      .ask-box pre{white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.5;background:#F4F1E9;border-radius:10px;padding:12px 14px;margin:0 0 16px;color:#1C2434}
+      .ask-box .btn{width:100%;box-sizing:border-box}
+      .ask-alt{display:block;text-align:center;margin-top:10px;padding:12px;border:1px solid #C9CEDA;border-radius:11px;color:#1C2434;font-weight:700;font-size:15px;text-decoration:none}
+      .ask-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid #C9CEDA;background:#FFF;color:#1C2434;font-size:22px;line-height:1;cursor:pointer}
       .film-box{position:relative;width:min(920px,100%)}
       .film-frame{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
       .film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -2596,6 +2605,23 @@
       router();
     }
 
+    /* ---------------- ZAPYTANIE O TERMIN (gdy silnik wylaczony) ----------------
+       Po ustawieniu ENGINE_LIVE=true wracaja pierwotne teksty i przejscie do silnika MC. */
+    if (!ENGINE_LIVE) {
+      (function () {
+        var T = {
+          pl: ["Zapytaj o termin i cenę", "Wybierz daty i wyślij zapytanie przez WhatsApp lub e-mail albo zadzwoń: <strong>501 338 585</strong>. Rezerwacja online ruszy wraz z płatnościami online.", "Wybierz termin i liczbę gości, a potem wyślij gotowe zapytanie. Odpiszemy z ceną i dostępnością."],
+          en: ["Ask about dates and price", "Pick your dates and send a request by WhatsApp or e-mail, or call <strong>+48 501 338 585</strong>. Online booking opens once online payments are active.", "Pick your dates and number of guests, then send the ready-made request. We will reply with the price and availability."],
+          de: ["Termin und Preis anfragen", "Wählen Sie Ihre Daten und senden Sie eine Anfrage per WhatsApp oder E-Mail, oder rufen Sie an: <strong>+48 501 338 585</strong>. Die Online-Buchung startet mit der Online-Zahlung.", "Wählen Sie Termin und Gästezahl und senden Sie die fertige Anfrage. Wir antworten mit Preis und Verfügbarkeit."]
+        };
+        Object.keys(T).forEach(function (l) {
+          I18N[l]['hero.cta'] = I18N[l].bookBtn = T[l][0];
+          I18N[l]['hero.engine'] = I18N[l].engineNote = T[l][1];
+          I18N[l].bookSub = T[l][2];
+        });
+      })();
+    }
+
     /* ---------------- START ---------------- */
     applyI18n();
     renderRooms();
@@ -2892,20 +2918,61 @@
     </script>
 
     <script>
-      /* BRAMKA SILNIKA — do zdjęcia przy aktywacji P24 (pon. 29.12): ENGINE_LIVE=true */
+      /* BRAMKA SILNIKA: przy ENGINE_LIVE=false klikniecie "rezerwuj" otwiera zapytanie o termin.
+         Nic nie jest zapisywane ani wysylane ze strony: gosc wysyla wiadomosc sam. */
       (function(){
         if (window.ENGINE_LIVE) return;
-        function note(){
-          var t = (function(){ var ns=document.querySelectorAll('.engine-note'); for (var i=0;i<ns.length;i++){ if (ns[i].offsetParent!==null) return ns[i]; } return ns[0]; })();
-          if (t){ t.scrollIntoView({behavior:'smooth', block:'center'}); t.style.transition='background .4s'; var b=t.style.background; t.style.background='rgba(201,162,75,.35)'; setTimeout(function(){ t.style.background=b; }, 1600); }
+        var T = {
+          pl:{h:"Zapytaj o termin", p:"Wiadomość jest gotowa. Wybierz, jak ją wysłać, a odpiszemy z ceną i dostępnością.", wa:"Wyślij przez WhatsApp", em:"Wyślij e-mailem", tel:"Zadzwoń: 501 338 585", x:"Zamknij", bad:"Data wyjazdu musi być późniejsza niż data przyjazdu.", hi:"Dzień dobry, proszę o cenę i dostępność.", room:"Pokój", a:"Przyjazd", d:"Wyjazd", g:"Liczba gości", n:"Liczba nocy", s:"Zapytanie o termin", kids:"Wiek dzieci (jeśli jadą): "},
+          en:{h:"Ask about your dates", p:"Your message is ready. Choose how to send it and we will reply with the price and availability.", wa:"Send by WhatsApp", em:"Send by e-mail", tel:"Call: +48 501 338 585", x:"Close", bad:"The departure date must be later than the arrival date.", hi:"Hello, please send me the price and availability.", room:"Room", a:"Arrival", d:"Departure", g:"Number of guests", n:"Nights", s:"Availability request", kids:"Children's ages (if any): "},
+          de:{h:"Termin anfragen", p:"Ihre Nachricht ist fertig. Wählen Sie den Versandweg, wir antworten mit Preis und Verfügbarkeit.", wa:"Per WhatsApp senden", em:"Per E-Mail senden", tel:"Anrufen: +48 501 338 585", x:"Schließen", bad:"Das Abreisedatum muss nach dem Anreisedatum liegen.", hi:"Guten Tag, bitte nennen Sie mir Preis und Verfügbarkeit.", room:"Zimmer", a:"Anreise", d:"Abreise", g:"Gästezahl", n:"Nächte", s:"Terminanfrage", kids:"Alter der Kinder (falls dabei): "}
+        };
+        var ov = document.createElement('div');
+        ov.className = 'ask-ov'; ov.id = 'askPop';
+        ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-labelledby','askH');
+        document.body.appendChild(ov);
+        var back = null;
+        function close(){ ov.classList.remove('open'); if (back && back.focus) back.focus(); }
+        function track(k){ try{ if (window.umami && umami.track) umami.track('zapytanie-' + k); }catch(e){} }
+        function pl(v){ return v.split('-').reverse().join('.'); }
+        function ask(){
+          var t = T[LANG] || T.pl, m = location.hash.match(/^#\/pokoj\/([\w-]+)/), k = m ? 'b' : 'hb';
+          var i = document.getElementById(k + '-in'), o = document.getElementById(k + '-out'), g = document.getElementById(k + '-guests');
+          var r = m ? ROOMS.find(function(x){ return x.slug === m[1]; }) : null, L = [t.hi, ''];
+          if (r) L.push(t.room + ': ' + r.name + ' (' + r.nr + ')');
+          if (i && o && i.value && o.value) {
+            var n = Math.round((Date.parse(o.value) - Date.parse(i.value)) / 864e5);
+            if (n < 1) { o.setCustomValidity(t.bad); o.reportValidity(); o.addEventListener('input', function(){ o.setCustomValidity(''); }, {once:true}); i.addEventListener('input', function(){ o.setCustomValidity(''); }, {once:true}); return; }
+            L.push(t.a + ': ' + pl(i.value), t.d + ': ' + pl(o.value), t.n + ': ' + n);
+          }
+          if (g) L.push(t.g + ': ' + g.value);
+          L.push(t.kids);
+          var txt = L.join('\n'), e = encodeURIComponent;
+          ov.innerHTML = '<div class="ask-box"><button class="ask-x" type="button" aria-label="' + t.x + '">×</button><h3 id="askH">' + t.h + '</h3><p>' + t.p + '</p><pre></pre>' +
+            '<a class="btn" data-k="whatsapp" target="_blank" rel="noopener" href="https://wa.me/48501338585?text=' + e(txt) + '">' + t.wa + '</a>' +
+            '<a class="ask-alt" data-k="email" href="mailto:mik@simurgmikoszewo.pl?subject=' + e(t.s + (i && o && i.value ? ' ' + pl(i.value) + '–' + pl(o.value) : '')) + '&body=' + e(txt) + '">' + t.em + '</a>' +
+            '<a class="ask-alt" data-k="telefon" href="tel:+48501338585">' + t.tel + '</a></div>';
+          ov.querySelector('pre').textContent = txt.trim();
+          back = document.activeElement; ov.classList.add('open'); ov.querySelector('.ask-x').focus(); track('otwarte');
         }
+        ov.addEventListener('click', function(e){
+          if (e.target === ov || e.target.closest('.ask-x')) return close();
+          var a = e.target.closest('a[data-k]'); if (a) track(a.getAttribute('data-k'));
+        });
+        document.addEventListener('keydown', function(e){
+          if (!ov.classList.contains('open')) return;
+          if (e.key === 'Escape') return close();
+          if (e.key === 'Tab') { var f = ov.querySelectorAll('a,button'), z = f[f.length-1];
+            if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); z.focus(); }
+            else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); f[0].focus(); } }
+        });
         document.addEventListener('click', function(e){
           var a = e.target.closest ? e.target.closest('a[href*="booking.mobile-calendar.com"]') : null;
-          if (a){ e.preventDefault(); note(); }
+          if (a){ e.preventDefault(); ask(); }
         }, true);
         var wo = window.open;
         window.open = function(u){
-          if (typeof u === 'string' && u.indexOf('booking.mobile-calendar.com') > -1){ note(); return null; }
+          if (typeof u === 'string' && u.indexOf('booking.mobile-calendar.com') > -1){ ask(); return null; }
           return wo.apply(window, arguments);
         };
       })();
