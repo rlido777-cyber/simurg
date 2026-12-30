@@ -164,7 +164,7 @@
       .badge .blab{font-size:12.5px;color:#B9C4D8;line-height:1.35}
       .badge .blab strong{color:var(--text);font-size:14px;display:block}
       .hero-logo{width:clamp(200px,23vw,280px);height:auto;margin-bottom:32px;filter:drop-shadow(0 16px 38px rgba(0,0,0,.65))}
-      @media (max-width:640px){ .hero-logo{width:min(52vw,190px);max-width:100%;margin:0 auto 18px} .hero-in{padding-bottom:42px} }
+      @media (max-width:640px){ .hero-logo{width:min(52vw,190px);max-width:100%;margin:0 auto 18px} .hero-in{padding-bottom:42px} .hero h1{font-size:38px;line-height:1.05} .hero p.lead{display:none} }
 
       /* ---------- sekcje ---------- */
       section.blk{padding:112px 0}
@@ -359,6 +359,7 @@
       .k-row .k-val{font-size:17px}
       .k-row .k-val a{color:var(--text);text-decoration:none;font-weight:700}
       .k-row .k-val a:hover{color:var(--gold-2)}
+      .k-row .k-desc{display:block;color:var(--muted);font-size:14px;margin-top:2px}
       .map-panel{background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01)),var(--surface);border:1px solid var(--glass-brd);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
       .map-panel h3{font-size:29px;font-weight:600}
       .map-panel p{color:var(--muted);margin:0}
@@ -588,6 +589,15 @@
       .film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
       .film-x{position:absolute;top:-46px;right:0;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:rgba(13,20,36,.6);color:#E2C078;font-size:20px;line-height:1;cursor:pointer}
       .film-open svg{flex:none;margin-right:2px}
+      .gate-ov{position:fixed;inset:0;z-index:220;background:rgba(10,14,24,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+      .gate-ov.open{display:flex}
+      .gate-box{position:relative;background:#fff;color:var(--text);border-radius:20px;max-width:480px;width:100%;padding:30px 28px 26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+      .gate-box h3{font-family:var(--serif);font-size:26px;font-weight:600;margin:0 36px 10px 0}
+      .gate-p{color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 16px}
+      .gate-msg{background:#FAF7F0;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55;margin:0 0 18px;white-space:pre-line}
+      .gate-btns{display:flex;flex-direction:column;gap:10px}
+      .gate-btns .btn{text-align:center;justify-content:center}
+      .gate-x{top:10px;right:10px;background:#fff;color:var(--text);border-color:var(--line)}
       .rfilters{display:flex;flex-wrap:wrap;gap:9px;margin:2px 0 22px}
       .rfilter{padding:10px 18px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--text);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
       .rfilter.on{background:linear-gradient(180deg,#DCB961,#C39C40);color:#181106;border-color:transparent}
@@ -1057,6 +1067,7 @@
             </ul>
           </div>
           <form class="grupy-form" id="groupForm">
+            <h3 class="g-sub" style="margin-top:0" data-i18n="grp.askT">Zapytaj o termin</h3>
             <div class="f-field">
               <label for="g-name" data-i18n="form.name">Imię i nazwisko</label>
               <input id="g-name" name="name" type="text" autocomplete="name" required />
@@ -1086,7 +1097,7 @@
               <textarea id="g-notes" name="notes" placeholder="Wyżywienie, faktura, dodatkowe potrzeby grupy…" data-i18n-ph="form.notesPh"></textarea>
             </div>
             <button class="btn" type="submit" style="width:100%" data-i18n="form.send">Wyślij zapytanie grupowe</button>
-            <p class="form-note" data-i18n="form.note">Formularz otworzy Twoją pocztę z gotową wiadomością na adres mik@simurgmikoszewo.pl. Potwierdzamy termin mailem zwrotnym; fakturę zaliczkową wystawiamy, gdy potwierdzisz gotowość do wpłaty.</p>
+            <p class="form-note" data-i18n="form.note">Formularz otworzy Twoją pocztę z gotową wiadomością na adres biuro@simurgmikoszewo.pl — skrzynkę grup i firm. Potwierdzamy termin mailem zwrotnym; fakturę zaliczkową wystawiamy, gdy potwierdzisz gotowość do wpłaty.</p>
           </form>
         </div>
 
@@ -1326,8 +1337,9 @@
             <div class="k-row"><span class="k-lab" data-i18n="k.address">Adres</span><span class="k-val"><span data-i18n="eko.simurgT">Dom Wypoczynkowy Simurg</span><br />ul. Wiślana 9B, 82-103 Mikoszewo</span></div>
             <div class="k-row"><span class="k-lab" data-i18n="k.phone">Telefon</span><span class="k-val"><a href="tel:+48501338585">501 338 585</a></span></div>
             <div class="k-row"><span class="k-lab">WhatsApp</span><span class="k-val"><a href="https://wa.me/48501338585?text=Dzie%C5%84%20dobry%2C%20mam%20pytanie%20o%20pobyt%20w%20Simurgu." target="_blank" rel="noopener">501 338 585</a></span></div>
-            <div class="k-row"><span class="k-lab" data-i18n="k.bookings">Rezerwacje</span><span class="k-val"><a href="mailto:mik@simurgmikoszewo.pl">mik@simurgmikoszewo.pl</a></span></div>
-            <div class="k-row"><span class="k-lab" data-i18n="k.office">Biuro</span><span class="k-val"><a href="mailto:mik@simurgmikoszewo.pl">mik@simurgmikoszewo.pl</a></span></div>
+            <div class="k-row"><span class="k-lab" data-i18n="k.bookings">Rezerwacje</span><span class="k-val"><a href="mailto:rezerwacja@simurgmikoszewo.pl">rezerwacja@simurgmikoszewo.pl</a><span class="k-desc" data-i18n="k.bookingsD">pokoje, zapytania o terminy i rezerwacje indywidualne</span></span></div>
+            <div class="k-row"><span class="k-lab" data-i18n="k.office">Biuro</span><span class="k-val"><a href="mailto:biuro@simurgmikoszewo.pl">biuro@simurgmikoszewo.pl</a><span class="k-desc" data-i18n="k.officeD">grupy, kolonie, firmy i faktury</span></span></div>
+            <div class="k-row"><span class="k-lab" data-i18n="k.general">Kontakt ogólny</span><span class="k-val"><a href="mailto:mik@simurgmikoszewo.pl">mik@simurgmikoszewo.pl</a><span class="k-desc" data-i18n="k.generalD">współpraca, media i pozostałe sprawy</span></span></div>
             <div class="k-row"><span class="k-lab" data-i18n="k.web">Strona www</span><span class="k-val"><a href="https://www.simurgmikoszewo.pl">www.simurgmikoszewo.pl</a></span></div>
             <div class="k-row"><span class="k-lab" data-i18n="k.hours">Godziny kontaktu</span><span class="k-val" data-i18n="k.hoursV">Telefonicznie codziennie 8:00–20:00 · na e-maile odpowiadamy w ciągu 24 godzin</span></div>
             <div class="k-row"><span class="k-lab" data-i18n="k.day">Doba hotelowa</span><span class="k-val" data-i18n="k.dayV">Zameldowanie od 15:00 · wymeldowanie do 10:00</span></div>
@@ -1458,6 +1470,7 @@
       'hero.cta':"Sprawdź cenę i rezerwuj", 'hero.rooms':"Zobacz pokoje", 'hero.film':"Obejrzyj film",
       'hero.note':"Rezerwując bezpośrednio, płacisz <strong>5% mniej</strong> niż na Booking.com",
       'hero.engine':"Rezerwacja online rusza wraz z aktywacją płatności online. Do tego czasu termin najszybciej potwierdzisz telefonicznie: <strong>501 338 585</strong>.",
+      'gate.h':"Wyślij zapytanie jednym kliknięciem", 'gate.p':"Rezerwacja online z płatnością rusza lada dzień. Do tego czasu wyślij nam gotową wiadomość z Twoim wyborem — potwierdzimy termin i cenę w odpowiedzi albo telefonicznie. Rezerwując bezpośrednio, płacisz 5% mniej niż na Booking.com.", 'gate.room':"Pokój", 'gate.any':"do ustalenia", 'gate.term':"Termin", 'gate.wa':"Wyślij przez WhatsApp", 'gate.mail':"Wyślij e-mailem", 'gate.call':"Zadzwoń: 501 338 585", 'gate.hello':"Dzień dobry, chcę zarezerwować pobyt w Domu Wypoczynkowym Simurg.", 'gate.subject':"Zapytanie o rezerwację — Simurg",
       'hero.badgeGoogle':"113 opinii gości", 'hero.badgeBooking':"145 opinii · personel 9,6", 'hero.badgeSeasonT':"Obiekt całoroczny", 'hero.badgeSeason':"ceny i kalendarz na cały 2027 rok", 'hero.badgeBfT':"Śniadanie w cenie", 'hero.badgeBf':"w cenie pobytu do 31 VIII",
       'atut1.t':"Podgrzewany basen 10 × 5 m", 'atut1.p':"Czynny od maja do września, w ogrodzie za budynkiem.",
       'atut2.t':"EuroVelo 9 ok. 100 m od drzwi", 'atut2.p':"Wiślana Trasa Rowerowa biegnie tuż przy obiekcie — wzdłuż Gdańskiej.",
@@ -1510,7 +1523,7 @@
       'grp.layoutT':"Rozkład pokoi dla grup", 'grp.layoutP':"15 pokoi na dwóch poziomach. Razem 57 miejsc bez dostawek, do 63 z dostawkami.",
       'grp.layoutNote':"Liczba miejsc w tabeli zgodna z systemem rezerwacji (57 miejsc). Dla grup, po uzgodnieniu, dokładamy dostawki — łącznie do 63 miejsc. Pokoje Drwal i Motyl to studia dwupokojowe z własną łazienką.",
       'form.name':"Imię i nazwisko", 'form.phone':"Telefon", 'form.term':"Termin pobytu", 'form.termPh':"np. 14–18 czerwca 2027", 'form.people':"Liczba osób", 'form.notes':"Uwagi", 'form.notesPh':"Wyżywienie, faktura, dodatkowe potrzeby grupy…", 'form.send':"Wyślij zapytanie grupowe",
-      'form.note':"Formularz otworzy Twoją pocztę z gotową wiadomością na adres mik@simurgmikoszewo.pl. Potwierdzamy termin mailem zwrotnym; fakturę zaliczkową wystawiamy, gdy potwierdzisz gotowość do wpłaty.",
+      'form.note':"Formularz otworzy Twoją pocztę z gotową wiadomością na adres biuro@simurgmikoszewo.pl — skrzynkę grup i firm. Potwierdzamy termin mailem zwrotnym; fakturę zaliczkową wystawiamy, gdy potwierdzisz gotowość do wpłaty.",
       'rev.h':"Goście oceniają nas wysoko", 'rev.allB':"Wszystkie opinie: Booking.com", 'rev.allG':"Wszystkie opinie: Google", 'rev.fb':"Simurg na Facebooku", 'rev.srcpraise':"Goście chwalą", 'revt.1':"Ocena ogólna ze 145 opinii gości. Personel najwyżej: 9,6.", 'revt.2':"92 opinie na pięć gwiazdek — goście najczęściej wracają do nas za obsługę i spokój.", 'revt.3':"Śniadanie — maksymalna ocena kategorii. Od sezonu 2027 w sezonie letnim w cenie pobytu.", 'revt.4':"Basen — maksymalna ocena kategorii. Odkryty, podgrzewany, czynny maj–wrzesień.", 'revt.5':"„Miła i pomocna obsługa\" — to najczęstszy motyw pozytywnych opinii na Google i Bookingu.", 'revt.6':"Magdalena oceniła pobyt na 10/10 we wszystkich kategoriach: czystość, komfort, personel, lokalizacja.", 'revt.7':"Smaczne śniadania i obiadokolacje z własnej kuchni — powtarzają się w opiniach z obu portali.", 'revt.8':"Duża, zielona i zadbana działka: basen, altana z grillem i miejsce na ognisko.", 'revt.9':"„Spokój, las i rozlewisko za płotem\" — goście wybierają nas za naturę i ciszę Mierzei.", 'revt.10':"Personel — najwyższa ocena cząstkowa obiektu na Booking.com.", 'revw.1':"Booking.com · ocena zweryfikowana", 'revw.2':"Google · 4,6/5 ze 113 opinii", 'revw.3':"Booking.com · ocena kategorii", 'revw.4':"Tematy z opinii Google i Booking.com", 'revw.5':"Booking.com · opinia gościa, 11.10.2026", 'revw.6':"Tematy z opinii Google", 'rev.wall.h':"Polecajki gości", 'rev.wall.p':"Oceny i najczęstsze pochwały z portali — kafelki przesuwają się same, najedź, żeby zatrzymać.", 'rev.wall.n':"Pokazujemy oceny zbiorcze portali i tematy pochwał, które powtarzają się w opiniach. Pełne treści opinii — w tym krytyczne — znajdziesz na Booking.com i Google; odpowiadamy na nie na bieżąco.", 'rev.score':"/ 10 na Booking.com<br />145 opinii gości",
       'rev.staff':"Personel", 'rev.pool':"Basen", 'rev.breakfast':"Śniadanie", 'rev.facilities':"Udogodnienia", 'rev.clean':"Czystość", 'rev.location':"Lokalizacja",
       'rev.google':"Na Google mamy <strong style=\"color:var(--text)\">4,6/5</strong> ze 113 opinii. W recenzjach powtarzają się: pomocna obsługa, smaczne śniadania i obiadokolacje, zadbany ogród z basenem oraz spokój — las i rozlewisko za płotem.",
@@ -1523,7 +1536,7 @@
       'eko.mk':"Firma rodzinna Katarzyny Muller-Lidak — właścicielka Simurga i pozostałych miejsc ekosystemu.",
       'eko.soon':"W przygotowaniu", 'eko.appT':"Aplikacja lojalnościowa M&K",
       'eko.app':"Jeden program dla gości Simurga, Wodnika, Rejsu i Meringi: punkty za pobyty i wizyty, wymieniane na nagrody we wszystkich miejscach M&K. Powiadomimy o starcie na Facebooku i Instagramie Simurga.",
-      'k.address':"Adres", 'k.phone':"Telefon", 'k.bookings':"Rezerwacje", 'k.office':"Biuro", 'k.web':"Strona www", 'k.hours':"Godziny kontaktu",
+      'k.address':"Adres", 'k.phone':"Telefon", 'k.bookings':"Rezerwacje", 'k.office':"Biuro", 'k.web':"Strona www", 'k.hours':"Godziny kontaktu", 'k.general':"Kontakt ogólny", 'k.bookingsD':"pokoje, zapytania o terminy i rezerwacje indywidualne", 'k.officeD':"grupy, kolonie, firmy i faktury", 'k.generalD':"współpraca, media i pozostałe sprawy", 'grp.askT':"Zapytaj o termin",
       'k.hoursV':"Telefonicznie codziennie 8:00–20:00 · na e-maile odpowiadamy w ciągu 24 godzin",
       'k.day':"Doba hotelowa", 'k.dayV':"Zameldowanie od 15:00 · wymeldowanie do 10:00",
       'k.season':"Kalendarz 2027", 'k.seasonV':"Obiekt całoroczny · ceny na cały rok · basen: maj–wrzesień",
@@ -1582,6 +1595,7 @@
       'hero.cta':"Check the price and book", 'hero.rooms':"See the rooms", 'hero.film':"Watch the film",
       'hero.note':"Book direct and pay <strong>5% less</strong> than on Booking.com",
       'hero.engine':"Online booking goes live once online payments are activated. Until then, the fastest way to confirm your dates is by phone: <strong>+48 501 338 585</strong>.",
+      'gate.h':"Send your enquiry in one click", 'gate.p':"Online booking with payment launches any day now. Until then, send us a ready-made message with your choice — we will confirm the dates and price in reply or by phone. Booking direct saves you 5% versus Booking.com.", 'gate.room':"Room", 'gate.any':"to be agreed", 'gate.term':"Dates", 'gate.wa':"Send via WhatsApp", 'gate.mail':"Send by e-mail", 'gate.call':"Call: +48 501 338 585", 'gate.hello':"Hello, I would like to book a stay at Dom Wypoczynkowy Simurg.", 'gate.subject':"Booking enquiry — Simurg",
       'hero.badgeGoogle':"113 guest reviews", 'hero.badgeBooking':"145 reviews · staff 9.6", 'hero.badgeSeasonT':"Open all year", 'hero.badgeSeason':"prices & calendar for all of 2027", 'hero.badgeBfT':"Breakfast included", 'hero.badgeBf':"included with your stay until 31 Aug",
       'atut1.t':"Heated pool, 10 × 5 m", 'atut1.p':"Open from May to September, in the garden behind the house.",
       'atut2.t':"EuroVelo 9 about 100 m from the door", 'atut2.p':"The Vistula Cycle Route runs right past the property, along Gdańska street.",
@@ -1634,7 +1648,7 @@
       'grp.layoutT':"Room layout for groups", 'grp.layoutP':"15 rooms on two floors. 57 beds without extra beds, up to 63 with them.",
       'grp.layoutNote':"The place counts in the table match the booking system (57 places). For groups, by arrangement, we add extra beds — up to 63 places in total. Drwal and Motyl are two-room studios with their own bathroom.",
       'form.name':"Full name", 'form.phone':"Phone", 'form.term':"Dates of stay", 'form.termPh':"e.g. 14–18 June 2027", 'form.people':"Number of people", 'form.notes':"Notes", 'form.notesPh':"Meals, invoice, anything else your group needs…", 'form.send':"Send a group enquiry",
-      'form.note':"The form opens your mail app with a ready message to mik@simurgmikoszewo.pl. We confirm the dates by return e-mail; we issue the deposit invoice once you confirm you are ready to pay.",
+      'form.note':"The form opens your mail app with a ready message to biuro@simurgmikoszewo.pl — our groups and companies mailbox. We confirm the dates by return e-mail; we issue the deposit invoice once you confirm you are ready to pay.",
       'rev.h':"Guests rate us highly", 'rev.allB':"All reviews: Booking.com", 'rev.allG':"All reviews: Google", 'rev.fb':"Simurg on Facebook", 'rev.srcpraise':"Guests praise", 'revt.1':"Overall score from 145 guest reviews. Staff rated highest: 9.6.", 'revt.2':"92 five-star reviews — guests most often return for the service and the quiet.", 'revt.3':"Breakfast — the maximum category score. From the 2027 season, included in summer stays.", 'revt.4':"Pool — the maximum category score. Outdoor, heated, open May–September.", 'revt.5':"“Friendly, helpful staff” — the most common theme in positive reviews on Google and Booking.com.", 'revt.6':"Magdalena rated her stay 10/10 in every category: cleanliness, comfort, staff, location.", 'revt.7':"Tasty breakfasts and dinners from our own kitchen — a recurring theme in reviews on both portals.", 'revt.8':"A large, green, well-kept plot: pool, grill gazebo and a bonfire spot.", 'revt.9':"“Peace, forest and the backwater behind the fence” — guests choose us for the nature and quiet of the Vistula Spit.", 'revt.10':"Staff — the property's highest category score on Booking.com.", 'revw.1':"Booking.com · verified score", 'revw.2':"Google · 4.6/5 from 113 reviews", 'revw.3':"Booking.com · category score", 'revw.4':"Themes from Google and Booking.com reviews", 'revw.5':"Booking.com · guest review, 11 Oct 2026", 'revw.6':"Themes from Google reviews", 'rev.wall.h':"Guest recommendations", 'rev.wall.p':"Portal scores and the praise themes guests repeat — use the arrows or swipe; the carousel moves on its own when you leave it alone.", 'rev.wall.n':"We show the portals' aggregate scores and the praise themes that recur in reviews. Full review texts — including critical ones — are on Booking.com and Google; we reply to them regularly.", 'rev.score':"/ 10 on Booking.com<br />145 guest reviews",
       'rev.staff':"Staff", 'rev.pool':"Pool", 'rev.breakfast':"Breakfast", 'rev.facilities':"Facilities", 'rev.clean':"Cleanliness", 'rev.location':"Location",
       'rev.google':"On Google we hold <strong style=\"color:var(--text)\">4.6/5</strong> from 113 reviews. The same things keep coming up: helpful staff, tasty breakfasts and dinners, a well-kept garden with a pool, and the quiet — forest and backwater behind the fence.",
@@ -1647,7 +1661,7 @@
       'eko.mk':"The family company of Katarzyna Muller-Lidak — owner of Simurg and of the other places in the ecosystem.",
       'eko.soon':"Coming soon", 'eko.appT':"The M&K loyalty app",
       'eko.app':"One programme for guests of Simurg, Wodnik, Rejs and Meringa: points for stays and visits, exchanged for rewards at every M&K place. We will announce the launch on Simurg's Facebook and Instagram.",
-      'k.address':"Address", 'k.phone':"Phone", 'k.bookings':"Bookings", 'k.office':"Office", 'k.web':"Website", 'k.hours':"Contact hours",
+      'k.address':"Address", 'k.phone':"Phone", 'k.bookings':"Bookings", 'k.office':"Office", 'k.web':"Website", 'k.hours':"Contact hours", 'k.general':"General contact", 'k.bookingsD':"rooms, date enquiries and individual bookings", 'k.officeD':"groups, school trips, companies and invoices", 'k.generalD':"cooperation, media and everything else", 'grp.askT':"Ask about a date",
       'k.hoursV':"By phone every day 8:00–20:00 · we reply to e-mails within 24 hours",
       'k.day':"Hotel day", 'k.dayV':"Check-in from 15:00 · check-out until 10:00",
       'k.season':"2027 calendar", 'k.seasonV':"Open all year · prices for the whole year · pool: May–September",
@@ -1706,6 +1720,7 @@
       'hero.cta':"Preis prüfen und buchen", 'hero.rooms':"Zimmer ansehen", 'hero.film':"Film ansehen",
       'hero.note':"Bei Direktbuchung zahlen Sie <strong>5 % weniger</strong> als auf Booking.com",
       'hero.engine':"Die Online-Buchung startet mit der Aktivierung der Online-Zahlung. Bis dahin bestätigen Sie Ihren Termin am schnellsten telefonisch: <strong>+48 501 338 585</strong>.",
+      'gate.h':"Anfrage mit einem Klick senden", 'gate.p':"Die Online-Buchung mit Zahlung startet in Kürze. Senden Sie uns bis dahin eine fertige Nachricht mit Ihrer Auswahl — wir bestätigen Termin und Preis per Antwort oder telefonisch. Bei Direktbuchung zahlen Sie 5% weniger als auf Booking.com.", 'gate.room':"Zimmer", 'gate.any':"nach Absprache", 'gate.term':"Zeitraum", 'gate.wa':"Per WhatsApp senden", 'gate.mail':"Per E-Mail senden", 'gate.call':"Anrufen: +48 501 338 585", 'gate.hello':"Guten Tag, ich möchte einen Aufenthalt im Dom Wypoczynkowy Simurg buchen.", 'gate.subject':"Buchungsanfrage — Simurg",
       'hero.badgeGoogle':"113 Gästebewertungen", 'hero.badgeBooking':"145 Bewertungen · Personal 9,6", 'hero.badgeSeasonT':"Ganzjährig geöffnet", 'hero.badgeSeason':"Preise & Kalender für das ganze Jahr 2027", 'hero.badgeBfT':"Frühstück inklusive", 'hero.badgeBf':"bis 31. Aug. im Preis enthalten",
       'atut1.t':"Beheizter Pool 10 × 5 m", 'atut1.p':"Geöffnet von Mai bis September, im Garten hinter dem Haus.",
       'atut2.t':"EuroVelo 9 ca. 100 m vor der Tür", 'atut2.p':"Die Weichsel-Radroute führt direkt am Haus vorbei — entlang der Gdańska.",
@@ -1758,7 +1773,7 @@
       'grp.layoutT':"Zimmeraufteilung für Gruppen", 'grp.layoutP':"15 Zimmer auf zwei Ebenen. Zusammen 57 Betten ohne Zustellbetten, bis 63 mit Zustellbetten.",
       'grp.layoutNote':"Die Platzzahlen in der Tabelle entsprechen dem Buchungssystem (57 Plätze). Für Gruppen stellen wir nach Absprache Zustellbetten dazu — insgesamt bis zu 63 Plätze. Drwal und Motyl sind Zweiraum-Studios mit eigenem Bad.",
       'form.name':"Vor- und Nachname", 'form.phone':"Telefon", 'form.term':"Aufenthaltszeitraum", 'form.termPh':"z. B. 14.–18. Juni 2027", 'form.people':"Personenzahl", 'form.notes':"Anmerkungen", 'form.notesPh':"Verpflegung, Rechnung, weitere Wünsche der Gruppe…", 'form.send':"Gruppenanfrage senden",
-      'form.note':"Das Formular öffnet Ihr E-Mail-Programm mit einer fertigen Nachricht an mik@simurgmikoszewo.pl. Wir bestätigen den Termin per Rückmail; die Anzahlungsrechnung stellen wir aus, sobald Sie Ihre Zahlungsbereitschaft bestätigen.",
+      'form.note':"Das Formular öffnet Ihr E-Mail-Programm mit einer fertigen Nachricht an biuro@simurgmikoszewo.pl — unser Postfach für Gruppen und Firmen. Wir bestätigen den Termin per Rückmail; die Anzahlungsrechnung stellen wir aus, sobald Sie Ihre Zahlungsbereitschaft bestätigen.",
       'rev.h':"Gäste bewerten uns hoch", 'rev.allB':"Alle Bewertungen: Booking.com", 'rev.allG':"Alle Bewertungen: Google", 'rev.fb':"Simurg auf Facebook", 'rev.srcpraise':"Gäste loben", 'revt.1':"Gesamtbewertung aus 145 Gästebewertungen. Personal am höchsten: 9,6.", 'revt.2':"92 Fünf-Sterne-Bewertungen — Gäste kommen am häufigsten wegen des Service und der Ruhe wieder.", 'revt.3':"Frühstück — maximale Kategoriebewertung. Ab der Saison 2027 im Sommer im Aufenthalt inbegriffen.", 'revt.4':"Pool — maximale Kategoriebewertung. Außen, beheizt, geöffnet Mai–September.", 'revt.5':"„Freundliches, hilfsbereites Personal” — das häufigste Motiv positiver Bewertungen bei Google und Booking.com.", 'revt.6':"Magdalena bewertete ihren Aufenthalt mit 10/10 in allen Kategorien: Sauberkeit, Komfort, Personal, Lage.", 'revt.7':"Leckeres Frühstück und Abendessen aus der eigenen Küche — ein wiederkehrendes Thema in Bewertungen beider Portale.", 'revt.8':"Großes, grünes und gepflegtes Grundstück: Pool, Grillpavillon und Lagerfeuerplatz.", 'revt.9':"„Ruhe, Wald und das Altarmwasser hinter dem Zaun” — Gäste wählen uns für die Natur und Stille der Frischen Nehrung.", 'revt.10':"Personal — die höchste Teilbewertung des Hauses auf Booking.com.", 'revw.1':"Booking.com · verifizierte Bewertung", 'revw.2':"Google · 4,6/5 aus 113 Bewertungen", 'revw.3':"Booking.com · Kategoriebewertung", 'revw.4':"Themen aus Google- und Booking.com-Bewertungen", 'revw.5':"Booking.com · Gästebewertung, 11.10.2026", 'revw.6':"Themen aus Google-Bewertungen", 'rev.wall.h':"Gäste empfehlen uns", 'rev.wall.p':"Portalbewertungen und die häufigsten Lob-Themen — mit den Pfeilen oder per Wischen blättern; das Karussell läuft von selbst, wenn man es in Ruhe lässt.", 'rev.wall.n':"Wir zeigen die Gesamtbewertungen der Portale und die Lob-Themen, die in den Bewertungen wiederkehren. Die vollständigen Bewertungen — auch die kritischen — finden Sie auf Booking.com und Google; wir antworten laufend darauf.", 'rev.score':"/ 10 auf Booking.com<br />145 Gästebewertungen",
       'rev.staff':"Personal", 'rev.pool':"Pool", 'rev.breakfast':"Frühstück", 'rev.facilities':"Ausstattung", 'rev.clean':"Sauberkeit", 'rev.location':"Lage",
       'rev.google':"Auf Google stehen wir bei <strong style=\"color:var(--text)\">4,6/5</strong> aus 113 Bewertungen. In den Rezensionen wiederholen sich: hilfsbereites Personal, schmackhaftes Frühstück und Abendessen, ein gepflegter Garten mit Pool und die Ruhe — Wald und Altwasser hinter dem Zaun.",
@@ -1771,7 +1786,7 @@
       'eko.mk':"Das Familienunternehmen von Katarzyna Muller-Lidak — Inhaberin des Simurg und der übrigen Orte des Ökosystems.",
       'eko.soon':"In Vorbereitung", 'eko.appT':"Die M&K-Treue-App",
       'eko.app':"Ein Programm für Gäste von Simurg, Wodnik, Rejs und Meringa: Punkte für Aufenthalte und Besuche, einlösbar in allen M&K-Häusern. Den Start kündigen wir auf Facebook und Instagram des Simurg an.",
-      'k.address':"Adresse", 'k.phone':"Telefon", 'k.bookings':"Buchungen", 'k.office':"Büro", 'k.web':"Webseite", 'k.hours':"Kontaktzeiten",
+      'k.address':"Adresse", 'k.phone':"Telefon", 'k.bookings':"Buchungen", 'k.office':"Büro", 'k.web':"Webseite", 'k.hours':"Kontaktzeiten", 'k.general':"Allgemeiner Kontakt", 'k.bookingsD':"Zimmer, Terminanfragen und Einzelbuchungen", 'k.officeD':"Gruppen, Klassenfahrten, Firmen und Rechnungen", 'k.generalD':"Zusammenarbeit, Medien und alles Weitere", 'grp.askT':"Termin anfragen",
       'k.hoursV':"Telefonisch täglich 8:00–20:00 Uhr · E-Mails beantworten wir innerhalb von 24 Stunden",
       'k.day':"Hoteltag", 'k.dayV':"Anreise ab 15:00 Uhr · Abreise bis 10:00 Uhr",
       'k.season':"Kalender 2027", 'k.seasonV':"Ganzjährig geöffnet · Preise für das ganze Jahr · Pool: Mai–September",
@@ -2130,6 +2145,7 @@
     /* ---------------- PANEL REZERWACJI W HERO ---------------- */
     document.getElementById('heroBook').addEventListener('submit', function (e) {
       e.preventDefault();
+      window.__gateCtx = { inn: document.getElementById('hb-in').value, out: document.getElementById('hb-out').value, guests: document.getElementById('hb-guests').value };
       window.open(ENGINE, '_blank', 'noopener');
     });
 
@@ -2148,7 +2164,7 @@
         d.mailNotes + ":",
         f.notes.value || "—"
       ].join("\n");
-      var url = "mailto:mik@simurgmikoszewo.pl?subject=" +
+      var url = "mailto:biuro@simurgmikoszewo.pl?subject=" +
         encodeURIComponent(d.mailSubject + " — " + f.term.value + " (" + f.people.value + " os.)") +
         "&body=" + encodeURIComponent(body);
       window.location.href = url;
@@ -2297,6 +2313,7 @@
         '</div></div>' + siteFooter();
       document.getElementById('bookForm').addEventListener('submit', function (e) {
         e.preventDefault();
+        window.__gateCtx = { room: r.name + ' (nr ' + r.nr + ')', inn: document.getElementById('b-in').value, out: document.getElementById('b-out').value, guests: document.getElementById('b-guests').value };
         window.open(ENGINE, '_blank', 'noopener');
       });
       bindLangSwitch(roomView);
@@ -2892,20 +2909,44 @@
     </script>
 
     <script>
-      /* BRAMKA SILNIKA — do zdjęcia przy aktywacji P24 (pon. 29.12): ENGINE_LIVE=true */
+      /* BRAMKA SILNIKA — do zdjęcia przy aktywacji P24: ENGINE_LIVE=true.
+         Poprawka 31.12 (kontrola Claude'a): zamiast samego numeru telefonu otwiera sie okno
+         z GOTOWA wiadomoscia (pokoj, daty, goscie) — WhatsApp / e-mail / telefon. */
       (function(){
         if (window.ENGINE_LIVE) return;
-        function note(){
-          var t = (function(){ var ns=document.querySelectorAll('.engine-note'); for (var i=0;i<ns.length;i++){ if (ns[i].offsetParent!==null) return ns[i]; } return ns[0]; })();
-          if (t){ t.scrollIntoView({behavior:'smooth', block:'center'}); t.style.transition='background .4s'; var b=t.style.background; t.style.background='rgba(201,162,75,.35)'; setTimeout(function(){ t.style.background=b; }, 1600); }
+        function fmt(iso){ if (!iso) return ''; var p = iso.split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso; }
+        function openGate(ctx){
+          var pop = document.getElementById('gatePop');
+          if (!pop){ return; }
+          var d = (typeof I18N !== 'undefined' && typeof LANG !== 'undefined' && I18N[LANG]) || {};
+          ctx = ctx || {};
+          var lines = [ d['gate.hello'] || 'Dzień dobry, chcę zarezerwować pobyt w Domu Wypoczynkowym Simurg.' ];
+          lines.push((d['gate.room'] || 'Pokój') + ': ' + (ctx.room || d['gate.any'] || 'do ustalenia'));
+          if (ctx.inn && ctx.out) lines.push((d['gate.term'] || 'Termin') + ': ' + fmt(ctx.inn) + ' – ' + fmt(ctx.out));
+          if (ctx.guests) lines.push((d['guests'] || 'Liczba gości') + ': ' + ctx.guests);
+          var msg = lines.join('\n');
+          document.getElementById('gateH').textContent = d['gate.h'] || 'Wyślij zapytanie jednym kliknięciem';
+          document.getElementById('gateP').textContent = d['gate.p'] || '';
+          document.getElementById('gateMsg').textContent = msg;
+          var wa = document.getElementById('gateWa'), mail = document.getElementById('gateMail'), call = document.getElementById('gateCall');
+          wa.textContent = d['gate.wa'] || 'Wyślij przez WhatsApp';
+          wa.href = 'https://wa.me/48501338585?text=' + encodeURIComponent(msg);
+          mail.textContent = d['gate.mail'] || 'Wyślij e-mailem';
+          mail.href = 'mailto:rezerwacja@simurgmikoszewo.pl?subject=' + encodeURIComponent(d['gate.subject'] || 'Zapytanie o rezerwację — Simurg') + '&body=' + encodeURIComponent(msg);
+          call.textContent = d['gate.call'] || 'Zadzwoń: 501 338 585';
+          pop.classList.add('open');
         }
+        function closeGate(){ var pop = document.getElementById('gatePop'); if (pop) pop.classList.remove('open'); }
+        var gc = document.getElementById('gateClose'); if (gc) gc.addEventListener('click', closeGate);
+        var gp = document.getElementById('gatePop'); if (gp) gp.addEventListener('click', function(e){ if (e.target === gp) closeGate(); });
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeGate(); });
         document.addEventListener('click', function(e){
           var a = e.target.closest ? e.target.closest('a[href*="booking.mobile-calendar.com"]') : null;
-          if (a){ e.preventDefault(); note(); }
+          if (a){ e.preventDefault(); openGate(null); }
         }, true);
         var wo = window.open;
         window.open = function(u){
-          if (typeof u === 'string' && u.indexOf('booking.mobile-calendar.com') > -1){ note(); return null; }
+          if (typeof u === 'string' && u.indexOf('booking.mobile-calendar.com') > -1){ openGate(window.__gateCtx); window.__gateCtx = null; return null; }
           return wo.apply(window, arguments);
         };
       })();
@@ -2942,6 +2983,21 @@
       <div class="film-box">
         <button class="film-x" type="button" id="filmClose" aria-label="Zamknij">×</button>
         <div class="film-frame"><iframe id="filmFrame" title="Film o Simurgu" data-src="https://www.youtube-nocookie.com/embed/0GSeNW0ZezA?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      </div>
+    </div>
+
+    <!-- BRAMKA SILNIKA (poprawka 31.12): gotowa wiadomosc z wyborem goscia, do zdjecia przy ENGINE_LIVE=true -->
+    <div class="gate-ov" id="gatePop" role="dialog" aria-modal="true" aria-label="Zapytanie o rezerwację">
+      <div class="gate-box">
+        <button class="film-x gate-x" type="button" id="gateClose" aria-label="Zamknij">×</button>
+        <h3 id="gateH"></h3>
+        <p class="gate-p" id="gateP"></p>
+        <div class="gate-msg" id="gateMsg"></div>
+        <div class="gate-btns">
+          <a class="btn" id="gateWa" href="#" target="_blank" rel="noopener"></a>
+          <a class="btn ghost" id="gateMail" href="#"></a>
+          <a class="btn ghost" href="tel:+48501338585" id="gateCall"></a>
+        </div>
       </div>
     </div>
 
