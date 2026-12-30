@@ -164,7 +164,7 @@
       .badge .blab{font-size:12.5px;color:#B9C4D8;line-height:1.35}
       .badge .blab strong{color:var(--text);font-size:14px;display:block}
       .hero-logo{width:clamp(200px,23vw,280px);height:auto;margin-bottom:32px;filter:drop-shadow(0 16px 38px rgba(0,0,0,.65))}
-      @media (max-width:640px){ .hero-logo{width:min(80vw,300px);max-width:100%;margin:0 auto 30px} .hero-in{padding-bottom:42px} }
+      @media (max-width:640px){ .hero-logo{width:min(52vw,190px);max-width:100%;margin:0 auto 18px} .hero-in{padding-bottom:42px} }
 
       /* ---------- sekcje ---------- */
       section.blk{padding:112px 0}
@@ -447,7 +447,7 @@
         .lang-switch{margin-left:2px;padding:2px}
         .lang-switch button{padding:6px 6px;font-size:12px;min-height:30px}
         .topbar .btn{margin-left:4px;padding:10px 12px;font-size:13.5px}
-        .burger{width:40px;height:40px;margin-left:2px}
+        .burger{width:40px;height:40px;margin-left:auto}
       }
 
       /* ---------- kino: wideo ---------- */
@@ -579,6 +579,7 @@
         #udogodnienia:not(.open) .ud-tile:nth-child(n+5){display:none}
         #ekosystem:not(.open) .eko-card:nth-child(n+3){display:none}
         #routesList:not(.open)>*:nth-child(n+4){display:none}
+        #grupy:not(.open) .grupy-more{display:none}
       }
       .film-ov{position:fixed;inset:0;z-index:210;background:rgba(10,14,24,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
       .film-ov.open{display:flex}
@@ -1104,6 +1105,7 @@
           </div>
         </div>
 
+        <button class="morebtn" type="button" data-target="#grupy" data-i18n="more.show" aria-expanded="false">Pokaż więcej</button>
         <div class="grupy-more">
           <div class="grupy-cols">
             <div>
@@ -1506,7 +1508,7 @@
       'grp.pb1':"Gdańsk: Starówka, Westerplatte, rejs statkiem", 'grp.pb2':"Malbork: największy ceglany zamek na świecie", 'grp.pb3':"Krynica Morska z latarnią albo Stutthof (grupy od 13–14 lat)",
       'grp.progNote':"Okolica w liczbach: plaża ok. 1–1,5 km przez las, rezerwat Mewia Łacha tuż obok, prom Mikoszewo–Świbno w centrum, Gdańsk ok. 36 km, Malbork ok. 45–50 km, Krynica Morska ok. 50 km.",
       'grp.layoutT':"Rozkład pokoi dla grup", 'grp.layoutP':"15 pokoi na dwóch poziomach. Razem 57 miejsc bez dostawek, do 63 z dostawkami.",
-      'grp.layoutNote':"(+1) = miejsce dostawkowe (fotel lub kanapa rozkładana) — na życzenie, jako rezerwa. Pokoje Drwal i Motyl to studia dwupokojowe z własną łazienką.",
+      'grp.layoutNote':"Liczba miejsc w tabeli zgodna z systemem rezerwacji (57 miejsc). Dla grup, po uzgodnieniu, dokładamy dostawki — łącznie do 63 miejsc. Pokoje Drwal i Motyl to studia dwupokojowe z własną łazienką.",
       'form.name':"Imię i nazwisko", 'form.phone':"Telefon", 'form.term':"Termin pobytu", 'form.termPh':"np. 14–18 czerwca 2027", 'form.people':"Liczba osób", 'form.notes':"Uwagi", 'form.notesPh':"Wyżywienie, faktura, dodatkowe potrzeby grupy…", 'form.send':"Wyślij zapytanie grupowe",
       'form.note':"Formularz otworzy Twoją pocztę z gotową wiadomością na adres mik@simurgmikoszewo.pl. Potwierdzamy termin mailem zwrotnym; fakturę zaliczkową wystawiamy, gdy potwierdzisz gotowość do wpłaty.",
       'rev.h':"Goście oceniają nas wysoko", 'rev.allB':"Wszystkie opinie: Booking.com", 'rev.allG':"Wszystkie opinie: Google", 'rev.fb':"Simurg na Facebooku", 'rev.srcpraise':"Goście chwalą", 'revt.1':"Ocena ogólna ze 145 opinii gości. Personel najwyżej: 9,6.", 'revt.2':"92 opinie na pięć gwiazdek — goście najczęściej wracają do nas za obsługę i spokój.", 'revt.3':"Śniadanie — maksymalna ocena kategorii. Od sezonu 2027 w sezonie letnim w cenie pobytu.", 'revt.4':"Basen — maksymalna ocena kategorii. Odkryty, podgrzewany, czynny maj–wrzesień.", 'revt.5':"„Miła i pomocna obsługa\" — to najczęstszy motyw pozytywnych opinii na Google i Bookingu.", 'revt.6':"Magdalena oceniła pobyt na 10/10 we wszystkich kategoriach: czystość, komfort, personel, lokalizacja.", 'revt.7':"Smaczne śniadania i obiadokolacje z własnej kuchni — powtarzają się w opiniach z obu portali.", 'revt.8':"Duża, zielona i zadbana działka: basen, altana z grillem i miejsce na ognisko.", 'revt.9':"„Spokój, las i rozlewisko za płotem\" — goście wybierają nas za naturę i ciszę Mierzei.", 'revt.10':"Personel — najwyższa ocena cząstkowa obiektu na Booking.com.", 'revw.1':"Booking.com · ocena zweryfikowana", 'revw.2':"Google · 4,6/5 ze 113 opinii", 'revw.3':"Booking.com · ocena kategorii", 'revw.4':"Tematy z opinii Google i Booking.com", 'revw.5':"Booking.com · opinia gościa, 11.10.2026", 'revw.6':"Tematy z opinii Google", 'rev.wall.h':"Polecajki gości", 'rev.wall.p':"Oceny i najczęstsze pochwały z portali — kafelki przesuwają się same, najedź, żeby zatrzymać.", 'rev.wall.n':"Pokazujemy oceny zbiorcze portali i tematy pochwał, które powtarzają się w opiniach. Pełne treści opinii — w tym krytyczne — znajdziesz na Booking.com i Google; odpowiadamy na nie na bieżąco.", 'rev.score':"/ 10 na Booking.com<br />145 opinii gości",
@@ -1630,7 +1632,7 @@
       'grp.pb1':"Gdańsk: the Old Town, Westerplatte, a boat trip", 'grp.pb2':"Malbork: the largest brick castle in the world", 'grp.pb3':"Krynica Morska with its lighthouse, or Stutthof (groups aged 13–14+)",
       'grp.progNote':"The area in numbers: the beach about 1–1.5 km through the forest, the Mewia Łacha reserve right next door, the Mikoszewo–Świbno ferry in the village centre, Gdańsk about 36 km, Malbork about 45–50 km, Krynica Morska about 50 km.",
       'grp.layoutT':"Room layout for groups", 'grp.layoutP':"15 rooms on two floors. 57 beds without extra beds, up to 63 with them.",
-      'grp.layoutNote':"(+1) = an extra-bed place (folding armchair or sofa) — on request, as a reserve. Drwal and Motyl are two-room studios with their own bathroom.",
+      'grp.layoutNote':"The place counts in the table match the booking system (57 places). For groups, by arrangement, we add extra beds — up to 63 places in total. Drwal and Motyl are two-room studios with their own bathroom.",
       'form.name':"Full name", 'form.phone':"Phone", 'form.term':"Dates of stay", 'form.termPh':"e.g. 14–18 June 2027", 'form.people':"Number of people", 'form.notes':"Notes", 'form.notesPh':"Meals, invoice, anything else your group needs…", 'form.send':"Send a group enquiry",
       'form.note':"The form opens your mail app with a ready message to mik@simurgmikoszewo.pl. We confirm the dates by return e-mail; we issue the deposit invoice once you confirm you are ready to pay.",
       'rev.h':"Guests rate us highly", 'rev.allB':"All reviews: Booking.com", 'rev.allG':"All reviews: Google", 'rev.fb':"Simurg on Facebook", 'rev.srcpraise':"Guests praise", 'revt.1':"Overall score from 145 guest reviews. Staff rated highest: 9.6.", 'revt.2':"92 five-star reviews — guests most often return for the service and the quiet.", 'revt.3':"Breakfast — the maximum category score. From the 2027 season, included in summer stays.", 'revt.4':"Pool — the maximum category score. Outdoor, heated, open May–September.", 'revt.5':"“Friendly, helpful staff” — the most common theme in positive reviews on Google and Booking.com.", 'revt.6':"Magdalena rated her stay 10/10 in every category: cleanliness, comfort, staff, location.", 'revt.7':"Tasty breakfasts and dinners from our own kitchen — a recurring theme in reviews on both portals.", 'revt.8':"A large, green, well-kept plot: pool, grill gazebo and a bonfire spot.", 'revt.9':"“Peace, forest and the backwater behind the fence” — guests choose us for the nature and quiet of the Vistula Spit.", 'revt.10':"Staff — the property's highest category score on Booking.com.", 'revw.1':"Booking.com · verified score", 'revw.2':"Google · 4.6/5 from 113 reviews", 'revw.3':"Booking.com · category score", 'revw.4':"Themes from Google and Booking.com reviews", 'revw.5':"Booking.com · guest review, 11 Oct 2026", 'revw.6':"Themes from Google reviews", 'rev.wall.h':"Guest recommendations", 'rev.wall.p':"Portal scores and the praise themes guests repeat — use the arrows or swipe; the carousel moves on its own when you leave it alone.", 'rev.wall.n':"We show the portals' aggregate scores and the praise themes that recur in reviews. Full review texts — including critical ones — are on Booking.com and Google; we reply to them regularly.", 'rev.score':"/ 10 on Booking.com<br />145 guest reviews",
@@ -1754,7 +1756,7 @@
       'grp.pb1':"Danzig: Altstadt, Westerplatte, Schifffahrt", 'grp.pb2':"Marienburg: die größte Backsteinburg der Welt", 'grp.pb3':"Krynica Morska mit Leuchtturm oder Stutthof (Gruppen ab 13–14 Jahren)",
       'grp.progNote':"Die Umgebung in Zahlen: Strand ca. 1–1,5 km durch den Wald, das Schutzgebiet Mewia Łacha gleich nebenan, Fähre Mikoszewo–Świbno im Ort, Danzig ca. 36 km, Marienburg ca. 45–50 km, Krynica Morska ca. 50 km.",
       'grp.layoutT':"Zimmeraufteilung für Gruppen", 'grp.layoutP':"15 Zimmer auf zwei Ebenen. Zusammen 57 Betten ohne Zustellbetten, bis 63 mit Zustellbetten.",
-      'grp.layoutNote':"(+1) = Zustellplatz (Klappsessel oder Klappsofa) — auf Wunsch, als Reserve. Drwal und Motyl sind Zweiraum-Studios mit eigenem Bad.",
+      'grp.layoutNote':"Die Platzzahlen in der Tabelle entsprechen dem Buchungssystem (57 Plätze). Für Gruppen stellen wir nach Absprache Zustellbetten dazu — insgesamt bis zu 63 Plätze. Drwal und Motyl sind Zweiraum-Studios mit eigenem Bad.",
       'form.name':"Vor- und Nachname", 'form.phone':"Telefon", 'form.term':"Aufenthaltszeitraum", 'form.termPh':"z. B. 14.–18. Juni 2027", 'form.people':"Personenzahl", 'form.notes':"Anmerkungen", 'form.notesPh':"Verpflegung, Rechnung, weitere Wünsche der Gruppe…", 'form.send':"Gruppenanfrage senden",
       'form.note':"Das Formular öffnet Ihr E-Mail-Programm mit einer fertigen Nachricht an mik@simurgmikoszewo.pl. Wir bestätigen den Termin per Rückmail; die Anzahlungsrechnung stellen wir aus, sobald Sie Ihre Zahlungsbereitschaft bestätigen.",
       'rev.h':"Gäste bewerten uns hoch", 'rev.allB':"Alle Bewertungen: Booking.com", 'rev.allG':"Alle Bewertungen: Google", 'rev.fb':"Simurg auf Facebook", 'rev.srcpraise':"Gäste loben", 'revt.1':"Gesamtbewertung aus 145 Gästebewertungen. Personal am höchsten: 9,6.", 'revt.2':"92 Fünf-Sterne-Bewertungen — Gäste kommen am häufigsten wegen des Service und der Ruhe wieder.", 'revt.3':"Frühstück — maximale Kategoriebewertung. Ab der Saison 2027 im Sommer im Aufenthalt inbegriffen.", 'revt.4':"Pool — maximale Kategoriebewertung. Außen, beheizt, geöffnet Mai–September.", 'revt.5':"„Freundliches, hilfsbereites Personal” — das häufigste Motiv positiver Bewertungen bei Google und Booking.com.", 'revt.6':"Magdalena bewertete ihren Aufenthalt mit 10/10 in allen Kategorien: Sauberkeit, Komfort, Personal, Lage.", 'revt.7':"Leckeres Frühstück und Abendessen aus der eigenen Küche — ein wiederkehrendes Thema in Bewertungen beider Portale.", 'revt.8':"Großes, grünes und gepflegtes Grundstück: Pool, Grillpavillon und Lagerfeuerplatz.", 'revt.9':"„Ruhe, Wald und das Altarmwasser hinter dem Zaun” — Gäste wählen uns für die Natur und Stille der Frischen Nehrung.", 'revt.10':"Personal — die höchste Teilbewertung des Hauses auf Booking.com.", 'revw.1':"Booking.com · verifizierte Bewertung", 'revw.2':"Google · 4,6/5 aus 113 Bewertungen", 'revw.3':"Booking.com · Kategoriebewertung", 'revw.4':"Themen aus Google- und Booking.com-Bewertungen", 'revw.5':"Booking.com · Gästebewertung, 11.10.2026", 'revw.6':"Themen aus Google-Bewertungen", 'rev.wall.h':"Gäste empfehlen uns", 'rev.wall.p':"Portalbewertungen und die häufigsten Lob-Themen — mit den Pfeilen oder per Wischen blättern; das Karussell läuft von selbst, wenn man es in Ruhe lässt.", 'rev.wall.n':"Wir zeigen die Gesamtbewertungen der Portale und die Lob-Themen, die in den Bewertungen wiederkehren. Die vollständigen Bewertungen — auch die kritischen — finden Sie auf Booking.com und Google; wir antworten laufend darauf.", 'rev.score':"/ 10 auf Booking.com<br />145 Gästebewertungen",
@@ -1901,9 +1903,9 @@
           { img:"assets/a26.webp", cap:{ pl:"Wnętrze pokoju Złota Rybka", en:"Inside the Złota Rybka room", de:"Innenansicht des Zimmers Złota Rybka" } }
         ],
         beds:"2 łóżka pojedyncze + 2 łóżka piętrowe (4 miejsca)", extra:"Taras.",
-        desc:"Pokój dla dużej rodziny albo grupy: dwa łóżka pojedyncze i aż cztery miejsca na dwóch łóżkach piętrowych. Dzieci zwykle zajmują piętrowe w ciągu pierwszej minuty od wejścia.",
-        en:{ beds:"2 single beds + 2 bunk beds (4 places)", extra:"Terrace.", desc:"A room for a big family or a group: two single beds and four places in two bunk beds. Children usually claim the bunks within a minute of walking in." },
-        de:{ beds:"2 Einzelbetten + 2 Etagenbetten (4 Plätze)", extra:"Terrasse.", desc:"Ein Zimmer für eine große Familie oder Gruppe: zwei Einzelbetten und vier Plätze in zwei Etagenbetten. Kinder besetzen die Etagenbetten meist innerhalb einer Minute." } },
+        desc:"Pokój dla dużej rodziny albo grupy: dwa łóżka pojedyncze i aż cztery miejsca na dwóch łóżkach piętrowych. Dzieci zwykle zajmują piętrowe w ciągu pierwszej minuty od wejścia. Maksymalnie 4 osoby dorosłe; na łóżku piętrowym dorosły śpi wyłącznie na dole, góra jest dla dzieci od 6 lat.",
+        en:{ beds:"2 single beds + 2 bunk beds (4 places)", extra:"Terrace.", desc:"A room for a big family or a group: two single beds and four places in two bunk beds. Children usually claim the bunks within a minute of walking in. Maximum 4 adults; on the bunk beds adults sleep on the lower bunk only, the top bunk is for children aged 6+." },
+        de:{ beds:"2 Einzelbetten + 2 Etagenbetten (4 Plätze)", extra:"Terrasse.", desc:"Ein Zimmer für eine große Familie oder Gruppe: zwei Einzelbetten und vier Plätze in zwei Etagenbetten. Kinder besetzen die Etagenbetten meist innerhalb einer Minute. Maximal 4 Erwachsene; im Etagenbett schlafen Erwachsene nur unten, oben ist für Kinder ab 6 Jahren." } },
       { slug:"malpi-gaj", nr:"108", name:"Małpi Gaj", persons:5, m2:"26,2", from:800, img:"assets/a28.webp",
         photos:[
           { img:"assets/a29.webp", cap:{ pl:"Wnętrze pokoju Małpi Gaj", en:"Inside the Małpi Gaj room", de:"Innenansicht des Zimmers Małpi Gaj" } }
@@ -2157,18 +2159,18 @@
       { floor:0, name:"Papugi", nr:101, persons:"4", beds:{ pl:"4 łóżka pojedyncze", en:"4 single beds", de:"4 Einzelbetten" } },
       { floor:0, name:"Magnolia", nr:102, persons:"6", beds:{ pl:"5 łóżek pojedynczych + fotel rozkładany", en:"5 single beds + folding armchair", de:"5 Einzelbetten + Klappsessel" } },
       { floor:0, name:"Niedźwiadek", nr:103, persons:"4", beds:{ pl:"2 łóżka pojedyncze + łóżko piętrowe", en:"2 single beds + bunk bed", de:"2 Einzelbetten + Etagenbett" } },
-      { floor:0, name:"U Rybaka", nr:104, persons:"2 (+1)", beds:{ pl:"2 łóżka pojedyncze + fotel rozkładany", en:"2 single beds + folding armchair", de:"2 Einzelbetten + Klappsessel" } },
+      { floor:0, name:"U Rybaka", nr:104, persons:"3", beds:{ pl:"2 łóżka pojedyncze + fotel rozkładany", en:"2 single beds + folding armchair", de:"2 Einzelbetten + Klappsessel" } },
       { floor:0, name:"Balonik", nr:105, persons:"2", beds:{ pl:"2 łóżka pojedyncze", en:"2 single beds", de:"2 Einzelbetten" } },
-      { floor:0, name:"Kaktus", nr:106, persons:"2 (+1)", beds:{ pl:"2 łóżka pojedyncze + sofka rozkładana", en:"2 single beds + folding sofa", de:"2 Einzelbetten + Klappsofa" } },
+      { floor:0, name:"Kaktus", nr:106, persons:"3", beds:{ pl:"2 łóżka pojedyncze + sofka rozkładana", en:"2 single beds + folding sofa", de:"2 Einzelbetten + Klappsofa" } },
       { floor:0, name:"Złota Rybka", nr:107, persons:"6", beds:{ pl:"2 łóżka pojedyncze + 2 łóżka piętrowe", en:"2 single beds + 2 bunk beds", de:"2 Einzelbetten + 2 Etagenbetten" } },
-      { floor:0, name:"Małpi Gaj", nr:108, persons:"4 (+1)", beds:{ pl:"2 pojedyncze + łóżko piętrowe + fotel rozkładany", en:"2 single beds + bunk bed + folding armchair", de:"2 Einzelbetten + Etagenbett + Klappsessel" } },
+      { floor:0, name:"Małpi Gaj", nr:108, persons:"5", beds:{ pl:"2 pojedyncze + łóżko piętrowe + fotel rozkładany", en:"2 single beds + bunk bed + folding armchair", de:"2 Einzelbetten + Etagenbett + Klappsessel" } },
       { floor:1, name:"Mierzeja", nr:109, persons:"2", beds:{ pl:"2 łóżka pojedyncze", en:"2 single beds", de:"2 Einzelbetten" } },
       { floor:1, name:"Muszelka", nr:110, persons:"2", beds:{ pl:"2 łóżka pojedyncze", en:"2 single beds", de:"2 Einzelbetten" } },
       { floor:1, name:"Nad Rozlewiskiem", nr:111, persons:"4", beds:{ pl:"2 łóżka pojedyncze + łóżko piętrowe", en:"2 single beds + bunk bed", de:"2 Einzelbetten + Etagenbett" } },
-      { floor:1, name:"Dzięcioł", nr:112, persons:"2 (+1)", beds:{ pl:"2 łóżka pojedyncze + sofka rozkładana", en:"2 single beds + folding sofa", de:"2 Einzelbetten + Klappsofa" } },
-      { floor:1, name:"Dmuchawiec", nr:113, persons:"2 (+2)", beds:{ pl:"2 łóżka pojedyncze + kanapa 2-osobowa", en:"2 single beds + 2-person sofa bed", de:"2 Einzelbetten + 2er-Schlafsofa" } },
-      { floor:1, name:"Drwal · studio", nr:114, persons:"2 (+2)", beds:{ pl:"2 łóżka pojedyncze + kanapa 2-osobowa", en:"2 single beds + 2-person sofa bed", de:"2 Einzelbetten + 2er-Schlafsofa" } },
-      { floor:1, name:"Motyl · studio", nr:115, persons:"4 (+1)", beds:{ pl:"4 łóżka pojedyncze + fotel rozkładany", en:"4 single beds + folding armchair", de:"4 Einzelbetten + Klappsessel" } }
+      { floor:1, name:"Dzięcioł", nr:112, persons:"3", beds:{ pl:"2 łóżka pojedyncze + sofka rozkładana", en:"2 single beds + folding sofa", de:"2 Einzelbetten + Klappsofa" } },
+      { floor:1, name:"Dmuchawiec", nr:113, persons:"4", beds:{ pl:"2 łóżka pojedyncze + kanapa 2-osobowa", en:"2 single beds + 2-person sofa bed", de:"2 Einzelbetten + 2er-Schlafsofa" } },
+      { floor:1, name:"Drwal · studio", nr:114, persons:"4", beds:{ pl:"2 łóżka pojedyncze + kanapa 2-osobowa", en:"2 single beds + 2-person sofa bed", de:"2 Einzelbetten + 2er-Schlafsofa" } },
+      { floor:1, name:"Motyl · studio", nr:115, persons:"5", beds:{ pl:"4 łóżka pojedyncze + fotel rozkładany", en:"4 single beds + folding armchair", de:"4 Einzelbetten + Klappsessel" } }
     ];
 
     function renderGroupTable() {
@@ -2375,7 +2377,7 @@
           '<div class="legal-sec"><h2>Twoje prawa</h2>' +
           '<p>Masz prawo do: dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania oraz wniesienia sprzeciwu wobec przetwarzania. Przysługuje Ci także prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (PUODO).</p></div>' +
           '<div class="legal-sec"><h2>Pliki cookies</h2>' +
-          '<p>Strona używa wyłącznie technicznych plików cookies, niezbędnych do jej prawidłowego działania. Narzędzia analityczne uruchamiamy wyłącznie po wyrażeniu przez Ciebie zgody.</p></div>'
+          '<p>Strona używa wyłącznie technicznych plików cookies, niezbędnych do jej prawidłowego działania. Do anonimowej statystyki odwiedzin używamy narzędzia Umami — nie stawia ono plików cookies i nie zbiera danych osobowych.</p></div>'
       }
     };
 
@@ -2503,7 +2505,7 @@
           '<div class="legal-sec"><h2>Your rights</h2>' +
           '<p>You have the right to: access your data, have it rectified or erased, restrict its processing, and object to its processing. You also have the right to lodge a complaint with the President of the Personal Data Protection Office (PUODO).</p></div>' +
           '<div class="legal-sec"><h2>Cookies</h2>' +
-          '<p>The website uses only technical cookies that are necessary for it to work properly. We run analytics tools only with your consent.</p></div>' },
+          '<p>The website uses only technical cookies that are necessary for it to work properly. For anonymous visit statistics we use Umami — it sets no cookies and collects no personal data.</p></div>' },
         de: { title:"Datenschutzerklärung", lead:"Wer Ihre Daten bei der Buchung eines Aufenthalts im Gästehaus Simurg verarbeitet, zu welchem Zweck, und welche Rechte Sie haben.",
           body:
           '<div class="legal-sec"><h2>Verantwortliche Stelle</h2>' +
@@ -2516,7 +2518,7 @@
           '<div class="legal-sec"><h2>Ihre Rechte</h2>' +
           '<p>Sie haben das Recht auf: Auskunft über Ihre Daten, deren Berichtigung und Löschung, Einschränkung der Verarbeitung sowie Widerspruch gegen die Verarbeitung. Außerdem haben Sie das Recht, Beschwerde beim Präsidenten des Amtes für den Schutz personenbezogener Daten (PUODO) einzulegen.</p></div>' +
           '<div class="legal-sec"><h2>Cookies</h2>' +
-          '<p>Die Webseite verwendet ausschließlich technische Cookies, die für ihren ordnungsgemäßen Betrieb erforderlich sind. Analysewerkzeuge setzen wir nur mit Ihrer Einwilligung ein.</p></div>' }
+          '<p>Die Webseite verwendet ausschließlich technische Cookies, die für ihren ordnungsgemäßen Betrieb erforderlich sind. Für anonyme Besucherstatistiken nutzen wir Umami — es setzt keine Cookies und erhebt keine personenbezogenen Daten.</p></div>' }
       }
     };
 
