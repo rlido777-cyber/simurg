@@ -570,6 +570,10 @@
       .film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
       .film-x{position:absolute;top:-46px;right:0;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:rgba(13,20,36,.6);color:#E2C078;font-size:20px;line-height:1;cursor:pointer}
       .film-open svg{flex:none;margin-right:2px}
+      .rfilters{display:flex;flex-wrap:wrap;gap:9px;margin:2px 0 22px}
+      .rfilter{padding:10px 18px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--text);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+      .rfilter.on{background:linear-gradient(180deg,#DCB961,#C39C40);color:#181106;border-color:transparent}
+      .room-card.hide{display:none}
       .popup-ov{position:fixed;inset:0;z-index:200;background:rgba(20,26,40,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
       .popup-ov.open{display:flex}
       .popup{background:#fff;border-radius:20px;max-width:430px;width:100%;overflow:hidden;box-shadow:0 60px 120px -40px rgba(10,15,30,.6);position:relative;animation:popIn .5s var(--ease)}
@@ -890,6 +894,13 @@
           <div class="rule"></div>
           <h2 data-i18n="rooms.h">Piętnaście pokoi, każdy z własną nazwą</h2>
           <p data-i18n="rooms.p">Każdy pokój ma prywatną łazienkę i balkon albo taras. Cena zależy od terminu — dokładną kwotę za Twój termin potwierdzimy telefonicznie: 501 338 585.</p>
+        </div>
+        <div class="rfilters" role="group" aria-label="Filtry pokoi">
+          <button type="button" class="rfilter on" data-filter="all" data-i18n="rf.all">Wszystkie</button>
+          <button type="button" class="rfilter" data-filter="taras" data-i18n="rf.taras">Z tarasem</button>
+          <button type="button" class="rfilter" data-filter="balkon" data-i18n="rf.balkon">Z balkonem</button>
+          <button type="button" class="rfilter" data-filter="rodzinne" data-i18n="rf.rodzinne">Dla rodzin</button>
+          <button type="button" class="rfilter" data-filter="studio" data-i18n="rf.studio">Studia</button>
         </div>
         <div class="rooms-grid" id="roomsGrid"></div>
       </div>
@@ -1499,7 +1510,7 @@
       'grp.eve1cap':"Ogród wieczorem — stoły, pochodnie i kolorowe światła na drzewach", 'grp.eve2cap':"Altana nocą — miejsce wieczornych spotkań grup",
       'alt.grpOgrod':"Ogród Simurga wieczorem — stoły i grill na trawie, pochodnie przy alejce, drzewa podświetlone na kolorowo",
       'alt.mapka':"Mapka dojścia z Simurga do ścieżki rowerowej EuroVelo 9 — ul. Wiślaną i leśną drogą, 103 m w linii prostej od bramy",
-      'ev9.h':"Rowerem stąd wszędzie", 'ev9.p':"Ścieżka rowerowa EuroVelo 9 — Wiślana Trasa Rowerowa (R9) — biegnie 100 m od bramy Simurga: z bramy na ul. Wiślaną, dalej leśną drogą i jesteś na wale Wisły. Stąd cała okolica jest w zasięgu roweru:", 'ev9.d1':"rowerem na keję i prom do Świbna", 'ev9.d2':"rowerem na plażę — wejście 88", 'ev9.d3':"rowerem wałem Wisły do rezerwatu Mewia Łacha", 'ev9.s1':"Brama Simurga — ul. Wiślana 9B", 'ev9.s2':"Ul. Wiślana — w stronę lasu", 'ev9.s3':"Leśna droga do toru", 'ev9.s4':"Tor EuroVelo 9 / R9 — wzdłuż Wisły", roomWord:"POKÓJ", upTo:"do", personsWord:"os.", bathInRoom:"łazienka w pokoju", fromWord:"od", perNight:"/ doba", seeRoom:"Zobacz pokój",
+      'ev9.h':"Rowerem stąd wszędzie", 'ev9.p':"Ścieżka rowerowa EuroVelo 9 — Wiślana Trasa Rowerowa (R9) — biegnie 100 m od bramy Simurga: z bramy na ul. Wiślaną, dalej leśną drogą i jesteś na wale Wisły. Stąd cała okolica jest w zasięgu roweru:", 'ev9.d1':"rowerem na keję i prom do Świbna", 'ev9.d2':"rowerem na plażę — wejście 88", 'ev9.d3':"rowerem wałem Wisły do rezerwatu Mewia Łacha", 'ev9.s1':"Brama Simurga — ul. Wiślana 9B", 'ev9.s2':"Ul. Wiślana — w stronę lasu", 'ev9.s3':"Leśna droga do toru", 'ev9.s4':"Tor EuroVelo 9 / R9 — wzdłuż Wisły", roomWord:"POKÓJ", upTo:"do", personsWord:"os.", bathInRoom:"łazienka w pokoju", fromWord:"od", perNight:"/ doba", seeRoom:"Zobacz pokój", terraceWord:"Taras", balconyWord:"Balkon", 'rf.all':"Wszystkie", 'rf.taras':"Z tarasem", 'rf.balkon':"Z balkonem", 'rf.rodzinne':"Dla rodzin", 'rf.studio':"Studia",
       distLabel:"dystans w jedną stronę", timeLabel:"czas w jedną stronę", navigate:"Nawiguj", partnerLabel:"Partner trasy: ",
       modeWalk:"Pieszo", modeBike:"Rower", modeCar:"Auto",
       backRooms:"← Wszystkie pokoje", roomTitleWord:"Pokój", privateBath:"prywatna łazienka", upToPersons:"do",
@@ -1623,7 +1634,7 @@
       'grp.eve1cap':"The garden in the evening — tables, torches and coloured lights in the trees", 'grp.eve2cap':"The gazebo at night — where groups gather in the evening",
       'alt.grpOgrod':"The Simurg garden in the evening — tables and a grill on the lawn, torches by the path, trees lit in colour",
       'alt.mapka':"Map of the walk from Simurg to the EuroVelo 9 cycle path — via Wiślana Street and a forest track, 103 m as the crow flies from the gate",
-      'ev9.h':"Everywhere by bike from here", 'ev9.p':"The EuroVelo 9 cycle path — the Vistula Cycle Route (R9) — runs 100 m from Simurg's gate: out onto Wiślana Street, then along a forest track, and you are on the Vistula embankment. From here, the whole area is within cycling reach:", 'ev9.d1':"by bike to the pier and the Świbno ferry", 'ev9.d2':"by bike to the beach — entrance 88", 'ev9.d3':"by bike along the Vistula embankment to the Mewia Łacha reserve", 'ev9.s1':"The Simurg gate — 9B Wiślana Street", 'ev9.s2':"Wiślana Street — towards the forest", 'ev9.s3':"Forest track to the route", 'ev9.s4':"The EuroVelo 9 / R9 route — along the Vistula", roomWord:"ROOM", upTo:"up to", personsWord:"pers.", bathInRoom:"bathroom in the room", fromWord:"from", perNight:"/ night", seeRoom:"See the room",
+      'ev9.h':"Everywhere by bike from here", 'ev9.p':"The EuroVelo 9 cycle path — the Vistula Cycle Route (R9) — runs 100 m from Simurg's gate: out onto Wiślana Street, then along a forest track, and you are on the Vistula embankment. From here, the whole area is within cycling reach:", 'ev9.d1':"by bike to the pier and the Świbno ferry", 'ev9.d2':"by bike to the beach — entrance 88", 'ev9.d3':"by bike along the Vistula embankment to the Mewia Łacha reserve", 'ev9.s1':"The Simurg gate — 9B Wiślana Street", 'ev9.s2':"Wiślana Street — towards the forest", 'ev9.s3':"Forest track to the route", 'ev9.s4':"The EuroVelo 9 / R9 route — along the Vistula", roomWord:"ROOM", upTo:"up to", personsWord:"pers.", bathInRoom:"bathroom in the room", fromWord:"from", perNight:"/ night", seeRoom:"See the room", terraceWord:"Terrace", balconyWord:"Balcony", 'rf.all':"All", 'rf.taras':"With terrace", 'rf.balkon':"With balcony", 'rf.rodzinne':"For families", 'rf.studio':"Studios",
       distLabel:"one-way distance", timeLabel:"one-way time", navigate:"Navigate", partnerLabel:"Route partner: ",
       modeWalk:"On foot", modeBike:"Bike", modeCar:"Car",
       backRooms:"← All rooms", roomTitleWord:"Room", privateBath:"private bathroom", upToPersons:"up to",
@@ -1747,7 +1758,7 @@
       'grp.eve1cap':"Der Garten am Abend — Tische, Fackeln und bunte Lichter in den Bäumen", 'grp.eve2cap':"Die Laube bei Nacht — Treffpunkt der Gruppen am Abend",
       'alt.grpOgrod':"Der Simurg-Garten am Abend — Tische und Grill auf dem Rasen, Fackeln am Weg, farbig beleuchtete Bäume",
       'alt.mapka':"Karte des Weges vom Simurg zum Radweg EuroVelo 9 — über die Wiślana-Straße und einen Waldweg, 103 m Luftlinie vom Tor",
-      'ev9.h':"Von hier überallhin mit dem Rad", 'ev9.p':"Der Radweg EuroVelo 9 — die Weichsel-Radroute (R9) — verläuft 100 m vom Tor des Simurg: hinaus auf die Wiślana-Straße, dann über einen Waldweg, und Sie sind auf dem Weichseldamm. Von hier ist die ganze Umgebung mit dem Rad erreichbar:", 'ev9.d1':"mit dem Rad zur Anlegestelle und Fähre nach Świbno", 'ev9.d2':"mit dem Rad zum Strand — Zugang 88", 'ev9.d3':"mit dem Rad über den Weichseldamm ins Naturschutzgebiet Mewia Łacha", 'ev9.s1':"Tor des Simurg — Wiślana-Straße 9B", 'ev9.s2':"Wiślana-Straße — Richtung Wald", 'ev9.s3':"Waldweg zur Route", 'ev9.s4':"Route EuroVelo 9 / R9 — entlang der Weichsel", roomWord:"ZIMMER", upTo:"bis", personsWord:"Pers.", bathInRoom:"Bad im Zimmer", fromWord:"ab", perNight:"/ Nacht", seeRoom:"Zimmer ansehen",
+      'ev9.h':"Von hier überallhin mit dem Rad", 'ev9.p':"Der Radweg EuroVelo 9 — die Weichsel-Radroute (R9) — verläuft 100 m vom Tor des Simurg: hinaus auf die Wiślana-Straße, dann über einen Waldweg, und Sie sind auf dem Weichseldamm. Von hier ist die ganze Umgebung mit dem Rad erreichbar:", 'ev9.d1':"mit dem Rad zur Anlegestelle und Fähre nach Świbno", 'ev9.d2':"mit dem Rad zum Strand — Zugang 88", 'ev9.d3':"mit dem Rad über den Weichseldamm ins Naturschutzgebiet Mewia Łacha", 'ev9.s1':"Tor des Simurg — Wiślana-Straße 9B", 'ev9.s2':"Wiślana-Straße — Richtung Wald", 'ev9.s3':"Waldweg zur Route", 'ev9.s4':"Route EuroVelo 9 / R9 — entlang der Weichsel", roomWord:"ZIMMER", upTo:"bis", personsWord:"Pers.", bathInRoom:"Bad im Zimmer", fromWord:"ab", perNight:"/ Nacht", seeRoom:"Zimmer ansehen", terraceWord:"Terrasse", balconyWord:"Balkon", 'rf.all':"Alle", 'rf.taras':"Mit Terrasse", 'rf.balkon':"Mit Balkon", 'rf.rodzinne':"Für Familien", 'rf.studio':"Studios",
       distLabel:"Strecke (einfache Richtung)", timeLabel:"Zeit (einfache Richtung)", navigate:"Route planen", partnerLabel:"Routenpartner: ",
       modeWalk:"Zu Fuß", modeBike:"Rad", modeCar:"Auto",
       backRooms:"← Alle Zimmer", roomTitleWord:"Zimmer", privateBath:"eigenes Bad", upToPersons:"bis",
@@ -1931,16 +1942,19 @@
       return { pl:"Teren obiektu Simurg — okolica pokoju ", en:"The Simurg grounds — around the room ", de:"Das Simurg-Gelände — Umgebung des Zimmers " }[LANG] + r.name;
     }
 
+    var ROOM_TAGS = { papugi:'taras', magnolia:'taras', niedzwiadek:'taras', 'u-rybaka':'taras', balonik:'taras', kaktus:'taras', 'zlota-rybka':'taras', 'malpi-gaj':'taras', mierzeja:'balkon', muszelka:'balkon', 'nad-rozlewiskiem':'balkon', dzieciol:'balkon', dmuchawiec:'balkon', 'u-pana-drwala':'balkon studio', motyl:'balkon studio' };
     function renderRooms() {
       var t = STR[LANG];
       document.getElementById('roomsGrid').innerHTML = ROOMS.map(function (r, i) {
         var wide = (i % 5 === 0) ? ' wide' : '';
-        return '<a class="room-card' + wide + '" href="#/pokoj/' + r.slug + '">' +
+        var tags = (ROOM_TAGS[r.slug] || 'balkon') + (r.persons >= 4 ? ' rodzinne' : '');
+        return '<a class="room-card' + wide + '" data-tags="' + tags + '" href="#/pokoj/' + r.slug + '">' +
           '<span class="ph"><img src="' + cardImg(r) + '" alt="' + cardAlt(r) + '" loading="lazy" /><span class="rnum">' + t.roomWord + ' ' + r.nr + '</span></span>' +
           '<span class="rc-body"><h3>' + r.name + '</h3>' +
-          '<span class="rc-meta"><span>' + t.upTo + ' ' + r.persons + ' ' + t.personsWord + '</span><span>' + r.m2 + ' m²</span><span>' + t.bathInRoom + '</span></span>' +
+          '<span class="rc-meta"><span>' + t.upTo + ' ' + r.persons + ' ' + t.personsWord + '</span><span>' + r.m2 + ' m²</span><span>' + t.bathInRoom + '</span><span>' + (tags.indexOf('taras') > -1 ? t.terraceWord : t.balconyWord) + '</span></span>' +
           '<span class="rc-foot"><span class="price">' + t.fromWord + ' <strong class="num">' + r.from + ' zł</strong> ' + t.perNight + '</span><span class="go">' + t.seeRoom + ' →</span></span></span></a>';
       }).join('');
+      if (window.applyRoomFilter) window.applyRoomFilter();
     }
 
     /* ---------------- TRASY ---------------- */
@@ -2908,6 +2922,23 @@
       ov.addEventListener('click', function (e) { if (e.target === ov) closeFilm(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('open')) closeFilm(); });
     })();
+    </script>
+    <script>
+    /* Etap 5 upiekszen: filtry pokoi (wszystkie / taras / balkon / rodzinne / studia) */
+    window.RFILTER = 'all';
+    window.applyRoomFilter = function () {
+      document.querySelectorAll('#roomsGrid .room-card').forEach(function (c) {
+        var tags = (c.getAttribute('data-tags') || '').split(' ');
+        c.classList.toggle('hide', !(window.RFILTER === 'all' || tags.indexOf(window.RFILTER) > -1));
+      });
+      document.querySelectorAll('.rfilter').forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-filter') === window.RFILTER);
+      });
+    };
+    document.querySelectorAll('.rfilter').forEach(function (b) {
+      b.addEventListener('click', function () { window.RFILTER = b.getAttribute('data-filter'); window.applyRoomFilter(); });
+    });
+    window.applyRoomFilter();
     </script>
 </body></body>
 </html>
