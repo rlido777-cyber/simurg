@@ -3028,6 +3028,7 @@
       var nBtn = document.getElementById('revNext'), pBtn = document.getElementById('revPrev');
       if (nBtn) nBtn.addEventListener('click', next);
       if (pBtn) pBtn.addEventListener('click', prev);
+      /* pauza takze po kliknieciu strzalki: auto-ruch wraca po wyjechaniu kursora */
       if (!reduce) {
         var timer = setInterval(next, 5000), paused = false;
         function pause() { if (!paused) { paused = true; clearInterval(timer); } }
@@ -3039,6 +3040,25 @@
         mq.addEventListener('focusout', resume);
         document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); else resume(); });
       }
+    })();
+    </script>
+    <script>
+    /* Etap 9 upiekszen: sezonowe zdjecie otwierajace hero (sama wymiana kadru, bez komunikatow) */
+    (function () {
+      var box = document.querySelector('.hero-slides');
+      if (!box) return;
+      var m = new Date().getMonth() + 1;
+      var season = (m >= 3 && m <= 5) ? 'wiosna' : (m >= 6 && m <= 8) ? 'lato' : (m >= 9 && m <= 11) ? 'jesien' : 'zima';
+      var pick = { wiosna: 'assets/a52.webp', lato: 'assets/a58.webp', jesien: 'assets/a50.webp', zima: 'assets/a51.webp' }[season];
+      document.documentElement.setAttribute('data-season', season);
+      box.querySelectorAll('.hslide').forEach(function (sl) {
+        var img = sl.querySelector('img');
+        if (img && img.getAttribute('src') === pick && sl !== box.firstElementChild) {
+          img.removeAttribute('loading');
+          img.setAttribute('fetchpriority', 'high');
+          box.insertBefore(sl, box.firstElementChild);
+        }
+      });
     })();
     </script>
 </body></body>
