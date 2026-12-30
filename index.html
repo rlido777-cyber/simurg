@@ -191,8 +191,21 @@
       .mapa-logo{width:118px;height:auto;flex:none;filter:drop-shadow(0 14px 30px rgba(0,0,0,.6))}
       .mapa-head .sec-head{margin-bottom:0}
       @media (max-width:640px){ .mapa-head{flex-direction:column;gap:20px} .mapa-logo{width:96px} }
-      .mapa-frame{border:1px solid var(--line-strong);border-radius:20px;overflow:hidden;box-shadow:0 44px 90px -38px rgba(28,36,52,.2);background:var(--surface-2)}
+      .mapa-frame{position:relative;border:1px solid var(--line-strong);border-radius:20px;overflow:hidden;box-shadow:0 44px 90px -38px rgba(28,36,52,.2);background:var(--surface-2)}
       .mapa-frame img{width:100%;height:auto}
+      .mpoint{position:absolute;width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;background:rgba(184,145,47,.92);color:#181106;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:2}
+      .mpoint.sel{background:#1C2434;color:#E2C078;border-color:#E2C078}
+      .mpoint::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(184,145,47,.55);animation:mpulse 2.6s ease-out infinite;pointer-events:none}
+      @keyframes mpulse{0%{transform:scale(.72);opacity:1}70%{transform:scale(1.12);opacity:0}100%{transform:scale(1.12);opacity:0}}
+      @media (prefers-reduced-motion: reduce){.mpoint::after{animation:none;display:none}}
+      @media (max-width:640px){.mpoint{width:29px;height:29px;font-size:12.5px;border-width:1.5px}}
+      .map-card{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:16px;box-shadow:0 18px 40px -22px rgba(28,36,52,.25)}
+      .map-card[hidden]{display:none}
+      .map-card img{width:150px;height:100px;object-fit:cover;border-radius:10px;flex:none}
+      .map-card h3{margin:0 0 4px;font-size:19px}
+      .map-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+      @media (max-width:640px){.map-card{flex-direction:column;align-items:flex-start}.map-card img{width:100%;height:150px}}
+      .punkt.sel{background:rgba(184,145,47,.08)}
       .punkty-h{font-family:var(--serif);font-size:29px;font-weight:600;color:var(--gold-2);margin:56px 0 6px;display:flex;align-items:center;gap:18px}
       .punkty-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,162,75,.45),rgba(201,162,75,0))}
       .punkty{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
@@ -801,7 +814,20 @@
         </div>
         <figure class="mapa-frame" style="margin:0">
           <img src="assets/a59.jpg" alt="Mapa obiektu Simurg z lotu ptaka — punkty: 1 budynek główny i recepcja, 2 parking, 3 basen podgrzewany, 4 boisko Orlik, 5 altana z grillem, 6 białe altanki, 7 miejsce na ognisko, 8 boisko do siatkówki, 9 oczko wodne i plac zabaw" data-i18n-alt="alt.mapa" loading="lazy" />
+          <button class="mpoint" type="button" style="left:34.2%;top:26.3%" data-point="1" aria-label="Punkt 1 na mapie">1</button>
+          <button class="mpoint" type="button" style="left:25.4%;top:33.9%" data-point="2" aria-label="Punkt 2 na mapie">2</button>
+          <button class="mpoint" type="button" style="left:39.6%;top:38.1%" data-point="3" aria-label="Punkt 3 na mapie">3</button>
+          <button class="mpoint" type="button" style="left:45.2%;top:45.8%" data-point="4" aria-label="Punkt 4 na mapie">4</button>
+          <button class="mpoint" type="button" style="left:48.4%;top:25.9%" data-point="5" aria-label="Punkt 5 na mapie">5</button>
+          <button class="mpoint" type="button" style="left:61.3%;top:24.1%" data-point="6" aria-label="Punkt 6 na mapie">6</button>
+          <button class="mpoint" type="button" style="left:66.9%;top:27.4%" data-point="7" aria-label="Punkt 7 na mapie">7</button>
+          <button class="mpoint" type="button" style="left:73.4%;top:29.6%" data-point="8" aria-label="Punkt 8 na mapie">8</button>
+          <button class="mpoint" type="button" style="left:79.2%;top:23.3%" data-point="9" aria-label="Punkt 9 na mapie">9</button>
         </figure>
+        <div class="map-card" id="mapCard" hidden>
+          <img id="mapCardImg" alt="" loading="lazy" />
+          <div><h3 id="mapCardT"></h3><p id="mapCardP"></p></div>
+        </div>
 
         <h3 class="punkty-h" data-i18n="mapa.g1">Punkty na mapie</h3>
         <div class="punkty">
@@ -2939,6 +2965,30 @@
       b.addEventListener('click', function () { window.RFILTER = b.getAttribute('data-filter'); window.applyRoomFilter(); });
     });
     window.applyRoomFilter();
+    </script>
+    <script>
+    /* Etap 6 upiekszen: interaktywna mapa obiektu (klikane punkty 1-9) */
+    (function () {
+      var KEYS = { 1:'1', 2:'2', 3:'3', 4:'4', 5:'5', 6:'6', 7:'11', 8:'12', 9:'13' };
+      var PHOTOS = { 3:'assets/a60.webp', 4:'assets/a61.webp', 5:'assets/a62.webp', 6:'assets/a63.webp', 7:'assets/a63.webp', 8:'assets/a63.webp', 9:'assets/a63.webp' };
+      var card = document.getElementById('mapCard'), img = document.getElementById('mapCardImg'),
+          tEl = document.getElementById('mapCardT'), pEl = document.getElementById('mapCardP');
+      if (!card) return;
+      var punkty = document.querySelectorAll('#mapa .punkt');
+      function select(n) {
+        var k = KEYS[n], d = (typeof I18N !== 'undefined' && typeof LANG !== 'undefined' && I18N[LANG]) || {};
+        tEl.setAttribute('data-i18n', 'mapa.' + k + 't'); tEl.textContent = d['mapa.' + k + 't'] || '';
+        pEl.setAttribute('data-i18n', 'mapa.' + k + 'p'); pEl.textContent = d['mapa.' + k + 'p'] || '';
+        if (PHOTOS[n]) { img.src = PHOTOS[n]; img.alt = tEl.textContent; img.style.display = ''; }
+        else { img.removeAttribute('src'); img.style.display = 'none'; }
+        card.hidden = false;
+        document.querySelectorAll('.mpoint').forEach(function (b) { b.classList.toggle('sel', b.getAttribute('data-point') == n); });
+        punkty.forEach(function (li, i) { li.classList.toggle('sel', i === n - 1); });
+      }
+      document.querySelectorAll('.mpoint').forEach(function (b) {
+        b.addEventListener('click', function () { select(parseInt(b.getAttribute('data-point'), 10)); });
+      });
+    })();
     </script>
 </body></body>
 </html>
