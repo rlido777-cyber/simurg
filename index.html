@@ -563,6 +563,13 @@
         #ekosystem:not(.open) .eko-card:nth-child(n+3){display:none}
         #routesList:not(.open)>*:nth-child(n+4){display:none}
       }
+      .film-ov{position:fixed;inset:0;z-index:210;background:rgba(10,14,24,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+      .film-ov.open{display:flex}
+      .film-box{position:relative;width:min(920px,100%)}
+      .film-frame{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+      .film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+      .film-x{position:absolute;top:-46px;right:0;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:rgba(13,20,36,.6);color:#E2C078;font-size:20px;line-height:1;cursor:pointer}
+      .film-open svg{flex:none;margin-right:2px}
       .popup-ov{position:fixed;inset:0;z-index:200;background:rgba(20,26,40,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
       .popup-ov.open{display:flex}
       .popup{background:#fff;border-radius:20px;max-width:430px;width:100%;overflow:hidden;box-shadow:0 60px 120px -40px rgba(10,15,30,.6);position:relative;animation:popIn .5s var(--ease)}
@@ -676,6 +683,7 @@
         <p class="lead" data-i18n="hero.lead">Mikoszewo, nad Wisłą i przy lesie — z basenem, boiskiem i własną kuchnią</p>
         <div class="hero-cta">
           <a class="btn ghost" href="#pokoje" data-i18n="hero.rooms">Zobacz pokoje</a>
+          <button class="btn ghost film-open" type="button"><svg width="12" height="13" viewBox="0 0 12 13" aria-hidden="true"><path d="M1 1.2v10.6L11 6.5z" fill="currentColor"/></svg><span data-i18n="hero.film">Obejrzyj film</span></button>
           <span class="hero-note" data-i18n-html="hero.note">Rezerwując bezpośrednio, płacisz <strong>5% mniej</strong> niż na Booking.com</span>
         </div>
         <form class="bookbar" id="heroBook">
@@ -1402,7 +1410,7 @@
       'nav.terrain':"Teren",'nav.map':"Mapa obiektu", 'nav.rooms':"Pokoje", 'nav.groups':"Grupy", 'nav.area':"Odkryj okolicę", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ekosystem M&K", 'nav.contact':"Kontakt", 'nav.brandsub':"Mikoszewo · Dom Wypoczynkowy", 'nav.book':"Rezerwuję",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, nad Wisłą i przy lesie — z basenem, boiskiem i własną kuchnią",
-      'hero.cta':"Sprawdź cenę i rezerwuj", 'hero.rooms':"Zobacz pokoje",
+      'hero.cta':"Sprawdź cenę i rezerwuj", 'hero.rooms':"Zobacz pokoje", 'hero.film':"Obejrzyj film",
       'hero.note':"Rezerwując bezpośrednio, płacisz <strong>5% mniej</strong> niż na Booking.com",
       'hero.engine':"Rezerwacja online rusza wraz z aktywacją płatności online. Do tego czasu termin najszybciej potwierdzisz telefonicznie: <strong>501 338 585</strong>.",
       'hero.badgeGoogle':"113 opinii gości", 'hero.badgeBooking':"145 opinii · personel 9,6", 'hero.badgeSeasonT':"Obiekt całoroczny", 'hero.badgeSeason':"ceny i kalendarz na cały 2027 rok", 'hero.badgeBfT':"Śniadanie w cenie", 'hero.badgeBf':"w cenie pobytu do 31 VIII",
@@ -1526,7 +1534,7 @@
       'nav.terrain':"Grounds",'nav.map':"Site map", 'nav.rooms':"Rooms", 'nav.groups':"Groups", 'nav.area':"Explore the area", 'nav.cinema':"Simurg Cinema", 'nav.eco':"The M&K Ecosystem", 'nav.contact':"Contact", 'nav.brandsub':"Mikoszewo · Guest House", 'nav.book':"Book now",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, by the Vistula and the forest — with a pool, a sports pitch and our own kitchen",
-      'hero.cta':"Check the price and book", 'hero.rooms':"See the rooms",
+      'hero.cta':"Check the price and book", 'hero.rooms':"See the rooms", 'hero.film':"Watch the film",
       'hero.note':"Book direct and pay <strong>5% less</strong> than on Booking.com",
       'hero.engine':"Online booking goes live once online payments are activated. Until then, the fastest way to confirm your dates is by phone: <strong>+48 501 338 585</strong>.",
       'hero.badgeGoogle':"113 guest reviews", 'hero.badgeBooking':"145 reviews · staff 9.6", 'hero.badgeSeasonT':"Open all year", 'hero.badgeSeason':"prices & calendar for all of 2027", 'hero.badgeBfT':"Breakfast included", 'hero.badgeBf':"included with your stay until 31 Aug",
@@ -1650,7 +1658,7 @@
       'nav.terrain':"Gelände",'nav.map':"Geländeplan", 'nav.rooms':"Zimmer", 'nav.groups':"Gruppen", 'nav.area':"Umgebung entdecken", 'nav.cinema':"Kino Simurg", 'nav.eco':"Ökosystem M&K", 'nav.contact':"Kontakt", 'nav.brandsub':"Mikoszewo · Gästehaus", 'nav.book':"Buchen",
       'hero.h1':"Dom Wypoczynkowy Simurg",
       'hero.lead':"Mikoszewo, an der Weichsel und am Wald — mit Pool, Sportplatz und eigener Küche",
-      'hero.cta':"Preis prüfen und buchen", 'hero.rooms':"Zimmer ansehen",
+      'hero.cta':"Preis prüfen und buchen", 'hero.rooms':"Zimmer ansehen", 'hero.film':"Film ansehen",
       'hero.note':"Bei Direktbuchung zahlen Sie <strong>5 % weniger</strong> als auf Booking.com",
       'hero.engine':"Die Online-Buchung startet mit der Aktivierung der Online-Zahlung. Bis dahin bestätigen Sie Ihren Termin am schnellsten telefonisch: <strong>+48 501 338 585</strong>.",
       'hero.badgeGoogle':"113 Gästebewertungen", 'hero.badgeBooking':"145 Bewertungen · Personal 9,6", 'hero.badgeSeasonT':"Ganzjährig geöffnet", 'hero.badgeSeason':"Preise & Kalender für das ganze Jahr 2027", 'hero.badgeBfT':"Frühstück inklusive", 'hero.badgeBf':"bis 31. Aug. im Preis enthalten",
@@ -2867,6 +2875,14 @@
   start();
 })();
 </script>
+    <!-- FILM Z HERO (etap 4 upiekszen): okno z filmem, start dopiero po kliknieciu -->
+    <div class="film-ov" id="filmPop" role="dialog" aria-modal="true" aria-label="Film o Simurgu">
+      <div class="film-box">
+        <button class="film-x" type="button" id="filmClose" aria-label="Zamknij">×</button>
+        <div class="film-frame"><iframe id="filmFrame" title="Film o Simurgu" data-src="https://www.youtube-nocookie.com/embed/0GSeNW0ZezA?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      </div>
+    </div>
+
     <script>
     /* Etap 3 upiekszen: zwijane sekcje na telefonie (Pokaz wiecej / Pokaz mniej) */
     document.querySelectorAll('.morebtn').forEach(function (b) {
@@ -2879,6 +2895,19 @@
         b.textContent = open ? (d['more.less'] || 'Pokaż mniej') : (d['more.show'] || 'Pokaż więcej');
       });
     });
+    </script>
+    <script>
+    /* Etap 4 upiekszen: film z hero w oknie (start po kliknieciu, stop po zamknieciu) */
+    (function () {
+      var ov = document.getElementById('filmPop'), fr = document.getElementById('filmFrame');
+      if (!ov || !fr) return;
+      function openFilm() { fr.src = fr.getAttribute('data-src'); ov.classList.add('open'); }
+      function closeFilm() { ov.classList.remove('open'); fr.removeAttribute('src'); }
+      document.querySelectorAll('.film-open').forEach(function (b) { b.addEventListener('click', openFilm); });
+      document.getElementById('filmClose').addEventListener('click', closeFilm);
+      ov.addEventListener('click', function (e) { if (e.target === ov) closeFilm(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('open')) closeFilm(); });
+    })();
     </script>
 </body></body>
 </html>
