@@ -3119,5 +3119,21 @@
       });
     })();
     </script>
+<script>
+/* walidacja dat: wyjazd nie wczesniej niz przyjazd (hb-* pasek hero, b-* panel pokoju) */
+(function(){
+  function nextDay(v){ var d=new Date(v+'T12:00:00'); if(isNaN(d)) return v; d.setDate(d.getDate()+1); return d.toISOString().slice(0,10); }
+  function link(a,b){
+    if(!a||!b||a.dataset.dlink) return; a.dataset.dlink='1';
+    function fixOut(){ if(a.value){ b.min=a.value; if(!b.value||b.value<=a.value) b.value=nextDay(a.value); } }
+    a.addEventListener('change',fixOut);
+    b.addEventListener('change',function(){ if(a.value&&b.value&&b.value<=a.value) b.value=nextDay(a.value); });
+    fixOut();
+  }
+  function scan(){ link(document.getElementById('hb-in'),document.getElementById('hb-out')); link(document.getElementById('b-in'),document.getElementById('b-out')); }
+  scan();
+  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></body>
 </html>
